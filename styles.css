@@ -1,0 +1,253 @@
+/* ============================================================
+   KLAIMOR HOSPITAL LAMPHUN (LKM) DESIGN SYSTEM ACCENT
+   Warm Trust: Navy (#003463) + Orange (#ff8f48) + Soft Peach (#fff5ee)
+   Font preserved: Noto Sans Thai & Inter
+============================================================ */
+:root {
+  --color-primary: #ff8f48;
+  --color-secondary: #003463;
+  --color-bg-light: #fff5ee;
+  --color-bg-white: #fffffe;
+
+  --bg-base: #fffaf6;
+  --ink-main: #0f172a;
+  --ink-soft: #475569;
+  --surface-glass: rgba(255, 255, 254, 0.94);
+  --border-soft: rgba(0, 52, 99, 0.10);
+  --shadow-card: 0 12px 28px -22px rgba(0, 52, 99, 0.32), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-hover: 0 20px 44px -22px rgba(0, 52, 99, 0.38), 0 4px 14px -6px rgba(255, 143, 72, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans Thai', 'Inter', system-ui, sans-serif;
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(255, 143, 72, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 100% 2%, rgba(0, 52, 99, 0.08) 0%, transparent 44%),
+    radial-gradient(circle at 92% 78%, rgba(255, 245, 238, 0.95) 0%, transparent 45%),
+    radial-gradient(circle at 6% 88%, rgba(0, 52, 99, 0.05) 0%, transparent 42%);
+  background-attachment: fixed;
+  color: var(--ink-main);
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+}
+
+/* Smooth Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-light);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff8f48, #003463);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #f07427, #00274c);
+}
+
+/* Hide number input spinners */
+.kpi-input::-webkit-inner-spin-button,
+.kpi-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.kpi-input {
+  -moz-appearance: textfield;
+}
+
+/* Glass Surfaces & Cards */
+.header-glass {
+  background: rgba(255, 255, 254, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(0, 52, 99, 0.10);
+  box-shadow: 0 8px 24px -16px rgba(0, 52, 99, 0.24);
+}
+
+.surface-card {
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 52, 99, 0.09);
+  box-shadow: var(--shadow-card);
+}
+
+.card-lift {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.22s ease;
+}
+.card-lift:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 143, 72, 0.35);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Primary Brand & LKM Navy/Orange Accent Elements */
+.brand-text-grad {
+  background: linear-gradient(95deg, #003463 0%, #0a4a82 72%, #c95b14 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tab-pill-active {
+  background: linear-gradient(135deg, #003463 0%, #0b4a82 100%);
+  color: #ffffff !important;
+  box-shadow: 0 8px 18px -6px rgba(0, 52, 99, 0.45);
+}
+
+.btn-excel {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 5px 15px -3px rgba(16, 185, 129, 0.35);
+  transition: all 0.2s ease;
+}
+.btn-excel:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.45);
+  filter: brightness(1.03);
+}
+.btn-excel:disabled {
+  background: #e2e8f0;
+  color: #94a3b8;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff8f48 0%, #eb752a 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px -4px rgba(255, 143, 72, 0.46);
+  transition: all 0.2s ease;
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -4px rgba(255, 143, 72, 0.55);
+  filter: brightness(1.03);
+}
+
+.table-head-grad {
+  background: linear-gradient(90deg, #003463 0%, #0b4a82 100%);
+}
+
+/* Custom Range Slider */
+input[type="range"].ct-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fda4af 0%, #ff8f48 42%, #003463 100%);
+  outline: none;
+}
+input[type="range"].ct-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 3px solid #003463;
+  box-shadow: 0 3px 10px rgba(0, 52, 99, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+input[type="range"].ct-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* Small progress slider in Action Plan table */
+input[type="range"].ap-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  outline: none;
+}
+input[type="range"].ap-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: #ff8f48;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(255, 143, 72, 0.45);
+  cursor: pointer;
+}
+
+/* Subtle animations */
+.fade-up {
+  animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pulse-ring {
+  animation: pulseRing 2.6s ease-in-out infinite;
+}
+@keyframes pulseRing {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 143, 72, 0.32); }
+  50% { box-shadow: 0 0 0 7px rgba(255, 143, 72, 0); }
+}
+
+/* Hero Subtle Pattern (LKM Secondary Navy + Warm Orange Radial Wash) */
+.hero-mesh {
+  background-image:
+    radial-gradient(at 14% 18%, rgba(255, 143, 72, 0.26) 0px, transparent 52%),
+    radial-gradient(at 88% 82%, rgba(255, 255, 255, 0.14) 0px, transparent 48%);
+}
+
+/* Respect Reduced Motion (LKM Design System §6) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card-lift,
+  .btn-excel,
+  .btn-primary,
+  .fade-up,
+  .pulse-ring {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Print Styling for Executive PDF Export */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  header, footer, .no-print, #toast-container {
+    display: none !important;
+  }
+  .surface-card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}
