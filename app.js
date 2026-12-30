@@ -385,7 +385,79 @@ const HOSPITAL_ALIGNMENT = [
   }
 ];
 
-/* ข้อมูลเริ่มต้น: ว่างเปล่า (เพิ่ม KPI / Action Plan เองจากหน้าเว็บ) */
+/* KPI ตั้งต้นปี 2570 จำนวน 47 รายการ (ชุดเดียวกับ kpi-entry.html ไม่รวมตัวเลขตัวอย่างรายเดือน) */
+const SEED_KEY = 'med_support_kpi_seed_2570_v1';
+const SEED_KPIS = [
+  {"id": "BSC-F1", "dept": "DIV", "bsc": "Financial", "name": "ลดต้นทุนที่ควบคุมได้ตามแผน (ระดับฝ่าย)", "target": 100, "unit": "%", "direction": "higher", "agg": "avg", "weight": 12, "baseline": "เริ่มวัดผล", "isRevenue": false, "isCostSaving": false},
+  {"id": "BSC-F2", "dept": "DIV", "bsc": "Financial", "name": "รายได้จาก 9 โครงการบริการตามแผน", "target": 4000000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 10, "baseline": "2,323,660 (4 แผนก)", "isRevenue": false, "isCostSaving": false},
+  {"id": "BSC-F3", "dept": "DIV", "bsc": "Financial", "name": "ลดของหมดอายุตามแผน (แผนกที่เกี่ยวข้อง)", "target": 100, "unit": "%", "direction": "higher", "agg": "avg", "weight": 8, "baseline": "ยา 67,058 บ.", "isRevenue": false, "isCostSaving": false},
+  {"id": "BSC-C1", "dept": "DIV", "bsc": "Customer", "name": "ความพึงพอใจผู้รับบริการภายนอก", "target": 95, "unit": "%", "direction": "higher", "agg": "avg", "weight": 8, "baseline": ">90% (รพ.)", "isRevenue": false, "isCostSaving": false},
+  {"id": "BSC-C2", "dept": "DIV", "bsc": "Customer", "name": "ความพึงพอใจหน่วยงานภายใน", "target": 90, "unit": "%", "direction": "higher", "agg": "avg", "weight": 5, "baseline": "88%", "isRevenue": false, "isCostSaving": false},
+  {"id": "BSC-C3", "dept": "DIV", "bsc": "Customer", "name": "จัดการข้อร้องเรียนภายในเวลาที่กำหนด", "target": 100, "unit": "%", "direction": "higher", "agg": "avg", "weight": 7, "baseline": "100%", "isRevenue": false, "isCostSaving": false},
+  {"id": "BSC-I1", "dept": "DIV", "bsc": "Internal Process", "name": "เหตุรุนแรงที่ป้องกันได้ (Zero Incident)", "target": 0, "unit": "ครั้ง", "direction": "zero", "agg": "sum", "weight": 5, "baseline": "1 ครั้ง (อาหาร)", "isRevenue": false, "isCostSaving": false},
+  {"id": "BSC-I2", "dept": "DIV", "bsc": "Internal Process", "name": "SLA Achievement (บรรลุมาตรฐานเวลาบริการ)", "target": 95, "unit": "%", "direction": "higher", "agg": "avg", "weight": 5, "baseline": "91%", "isRevenue": false, "isCostSaving": false},
+  {"id": "BSC-I3", "dept": "DIV", "bsc": "Internal Process", "name": "Action Plan Achievement (ความสำเร็จแผนงาน)", "target": 90, "unit": "%", "direction": "higher", "agg": "latest", "weight": 10, "baseline": "เริ่มปี 2570", "isRevenue": false, "isCostSaving": false},
+  {"id": "BSC-I4", "dept": "DIV", "bsc": "Internal Process", "name": "ISO LAB Achievement (ความก้าวหน้าตามแผน)", "target": 100, "unit": "%", "direction": "higher", "agg": "latest", "weight": 10, "baseline": "Gap Analysis", "isRevenue": false, "isCostSaving": false},
+  {"id": "BSC-L1", "dept": "DIV", "bsc": "Learning & Growth", "name": "Department KPI Achievement (ผ่านเป้า ≥80%)", "target": 80, "unit": "%", "direction": "higher", "agg": "latest", "weight": 5, "baseline": "78%", "isRevenue": false, "isCostSaving": false},
+  {"id": "BSC-L2", "dept": "DIV", "bsc": "Learning & Growth", "name": "Employee Engagement (ความผูกพันบุคลากร)", "target": 85, "unit": "%", "direction": "higher", "agg": "latest", "weight": 5, "baseline": ">80% (รพ.)", "isRevenue": false, "isCostSaving": false},
+  {"id": "BSC-L3", "dept": "DIV", "bsc": "Learning & Growth", "name": "Competency Development (ผ่านเกณฑ์สมรรถนะ)", "target": 80, "unit": "%", "direction": "higher", "agg": "latest", "weight": 5, "baseline": "72%", "isRevenue": false, "isCostSaving": false},
+  {"id": "BSC-L4", "dept": "DIV", "bsc": "Learning & Growth", "name": "CQI / Innovation (เรื่องต่อแผนก)", "target": 5, "unit": "เรื่อง", "direction": "higher", "agg": "latest", "weight": 5, "baseline": "0 เรื่อง", "isRevenue": false, "isCostSaving": false},
+  {"id": "PHA-R1", "dept": "PHA", "bsc": "Financial", "name": "รายได้โครงการ Vaccine Day", "target": 600000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "ฐานรวม 400,000 บ.", "isRevenue": true, "isCostSaving": false},
+  {"id": "PHA-R2", "dept": "PHA", "bsc": "Financial", "name": "รายได้คลินิกอาหารเสริมและส่งเสริมสุขภาพ", "target": 200000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "บริการขยายใหม่", "isRevenue": true, "isCostSaving": false},
+  {"id": "PHA-C1", "dept": "PHA", "bsc": "Financial", "name": "ผลประหยัดจากการลดต้นทุนยาต่อหน่วย (10%)", "target": 459249.4, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "ABC-VEN Review", "isRevenue": false, "isCostSaving": true},
+  {"id": "PHA-C2", "dept": "PHA", "bsc": "Financial", "name": "ผลประหยัดจากการลดยาหมดอายุ (30%)", "target": 20117.4, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "หมดอายุ 67,058 บ.", "isRevenue": false, "isCostSaving": true},
+  {"id": "PHA-T1", "dept": "PHA", "bsc": "Customer", "name": "ระยะเวลารอรับยา SSO Fast Track", "target": 15, "unit": "นาที", "direction": "lower", "agg": "avg", "weight": 0, "baseline": "20 นาที", "isRevenue": false, "isCostSaving": false},
+  {"id": "PHA-Q1", "dept": "PHA", "bsc": "Internal Process", "name": "อุบัติการณ์แพ้ยาซ้ำ (Medication Safety)", "target": 0, "unit": "ครั้ง", "direction": "zero", "agg": "sum", "weight": 0, "baseline": "0 ครั้ง", "isRevenue": false, "isCostSaving": false},
+  {"id": "PHA-Q2", "dept": "PHA", "bsc": "Internal Process", "name": "อัตราติดตามผู้ป่วยเข้าเกณฑ์ MALA", "target": 95, "unit": "%", "direction": "higher", "agg": "avg", "weight": 0, "baseline": "เริ่มระบบ Q1", "isRevenue": false, "isCostSaving": false},
+  {"id": "LAB-R1", "dept": "LAB", "bsc": "Financial", "name": "รายได้การตรวจ Thyroid & Vitamin D", "target": 200000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "ฐานยังไม่ครบ", "isRevenue": true, "isCostSaving": false},
+  {"id": "LAB-R2", "dept": "LAB", "bsc": "Financial", "name": "รายได้การตรวจ Stool Culture", "target": 100000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "ฐานยังไม่ครบ", "isRevenue": true, "isCostSaving": false},
+  {"id": "LAB-C1", "dept": "LAB", "bsc": "Financial", "name": "ผลประหยัดต้นทุน LAB ภายใน (>10%)", "target": 109847.31, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "ทบทวนน้ำยา", "isRevenue": false, "isCostSaving": true},
+  {"id": "LAB-C2", "dept": "LAB", "bsc": "Financial", "name": "ผลประหยัดต้นทุน LAB Outsource (>10%)", "target": 199644.67, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "เจรจาคู่สัญญา", "isRevenue": false, "isCostSaving": true},
+  {"id": "LAB-C3", "dept": "LAB", "bsc": "Financial", "name": "ผลประหยัดลดเลือดหมดอายุ (30%)", "target": 1800, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "คลังเลือดเดิม", "isRevenue": false, "isCostSaving": true},
+  {"id": "LAB-Q1", "dept": "LAB", "bsc": "Internal Process", "name": "อัตราการปฏิเสธสิ่งส่งตรวจ (Specimen Rejection)", "target": 0.1, "unit": "%", "direction": "lower", "agg": "avg", "weight": 0, "baseline": "0.12%", "isRevenue": false, "isCostSaving": false},
+  {"id": "LAB-Q2", "dept": "LAB", "bsc": "Internal Process", "name": "รายงานผลตรวจผิดพลาด (Result Error)", "target": 0, "unit": "ครั้ง", "direction": "zero", "agg": "sum", "weight": 0, "baseline": "0 ครั้ง", "isRevenue": false, "isCostSaving": false},
+  {"id": "LAB-Q3", "dept": "LAB", "bsc": "Internal Process", "name": "ความพร้อมการรับรอง ISO 15189 & 15190", "target": 100, "unit": "%", "direction": "higher", "agg": "latest", "weight": 0, "baseline": "เป้า พ.ค. 2570", "isRevenue": false, "isCostSaving": false},
+  {"id": "XRY-R1", "dept": "XRY", "bsc": "Financial", "name": "รายได้บริการ CT Scan", "target": 2180000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "ฐานรวม 1,577,000 บ.", "isRevenue": true, "isCostSaving": false},
+  {"id": "XRY-R2", "dept": "XRY", "bsc": "Financial", "name": "รายได้บริการ Mobile X-ray Check Up", "target": 100000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "ตรวจเชิงรุก", "isRevenue": true, "isCostSaving": false},
+  {"id": "XRY-O1", "dept": "XRY", "bsc": "Internal Process", "name": "CT Utilization Rate (อัตราการใช้เครื่อง)", "target": 75, "unit": "%", "direction": "higher", "agg": "avg", "weight": 0, "baseline": "58%", "isRevenue": false, "isCostSaving": false},
+  {"id": "XRY-O2", "dept": "XRY", "bsc": "Customer", "name": "อัตรายกเลิกนัดตรวจ CT Scan", "target": 5, "unit": "%", "direction": "lower", "agg": "avg", "weight": 0, "baseline": "9%", "isRevenue": false, "isCostSaving": false},
+  {"id": "XRY-Q1", "dept": "XRY", "bsc": "Internal Process", "name": "การคัดกรอง Contrast Media Safety ครบถ้วน", "target": 100, "unit": "%", "direction": "higher", "agg": "avg", "weight": 0, "baseline": "96%", "isRevenue": false, "isCostSaving": false},
+  {"id": "XRY-Q2", "dept": "XRY", "bsc": "Internal Process", "name": "ความผิดพลาดระบุตัวตน ผิดคน/ข้าง/ส่วน", "target": 0, "unit": "ครั้ง", "direction": "zero", "agg": "sum", "weight": 0, "baseline": "0 ครั้ง", "isRevenue": false, "isCostSaving": false},
+  {"id": "XRY-C1", "dept": "XRY", "bsc": "Financial", "name": "ลดการใช้วัสดุสิ้นเปลืองตามแผน", "target": 10, "unit": "%", "direction": "higher", "agg": "avg", "weight": 0, "baseline": "0%", "isRevenue": false, "isCostSaving": false},
+  {"id": "PHT-R1", "dept": "PHT", "bsc": "Financial", "name": "รายได้บริการ Shockwave & PMS", "target": 400000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "ฐานรวม 257,110 บ.", "isRevenue": true, "isCostSaving": false},
+  {"id": "PHT-R2", "dept": "PHT", "bsc": "Financial", "name": "รายได้ Corporate Physical Therapy", "target": 120000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "ขยายลูกค้าองค์กร", "isRevenue": true, "isCostSaving": false},
+  {"id": "PHT-T1", "dept": "PHT", "bsc": "Customer", "name": "ระยะเวลารอคอยกายภาพบำบัด (Fast & Friendly)", "target": 12, "unit": "นาที", "direction": "lower", "agg": "avg", "weight": 0, "baseline": "15 นาที", "isRevenue": false, "isCostSaving": false},
+  {"id": "PHT-D1", "dept": "PHT", "bsc": "Learning & Growth", "name": "ปริมาณการใช้กระดาษเวชระเบียนต่อเดือน", "target": 750, "unit": "แผ่น", "direction": "lower", "agg": "avg", "weight": 0, "baseline": "1,500 แผ่น", "isRevenue": false, "isCostSaving": false},
+  {"id": "PHT-Q1", "dept": "PHT", "bsc": "Internal Process", "name": "คัดกรองความปลอดภัย (Digital Screening)", "target": 100, "unit": "%", "direction": "higher", "agg": "avg", "weight": 0, "baseline": "94%", "isRevenue": false, "isCostSaving": false},
+  {"id": "PHT-C1", "dept": "PHT", "bsc": "Customer", "name": "ความพึงพอใจผู้รับบริการกายภาพบำบัด", "target": 95, "unit": "%", "direction": "higher", "agg": "avg", "weight": 0, "baseline": "92%", "isRevenue": false, "isCostSaving": false},
+  {"id": "NUT-R1", "dept": "NUT", "bsc": "Financial", "name": "รายได้บริการอาหารตามสั่ง (Menu Development)", "target": 100000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "89,550 บ.", "isRevenue": true, "isCostSaving": false},
+  {"id": "NUT-C1", "dept": "NUT", "bsc": "Financial", "name": "ผลประหยัดต้นทุนอาหารต่อมื้อ (50→45 บ.)", "target": 45000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "50 บ./มื้อ", "isRevenue": false, "isCostSaving": true},
+  {"id": "NUT-C2", "dept": "NUT", "bsc": "Financial", "name": "ผลประหยัดลดวัตถุดิบหมดอายุ (10%)", "target": 65, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "650 บ./ปี", "isRevenue": false, "isCostSaving": true},
+  {"id": "NUT-T1", "dept": "NUT", "bsc": "Customer", "name": "ระยะเวลารออาหารตามสั่ง", "target": 25, "unit": "นาที", "direction": "lower", "agg": "avg", "weight": 0, "baseline": "35 นาที", "isRevenue": false, "isCostSaving": false},
+  {"id": "NUT-Q1", "dept": "NUT", "bsc": "Internal Process", "name": "อุบัติการณ์ส่งอาหารผู้ป่วยผิดพลาด", "target": 0, "unit": "ครั้ง", "direction": "zero", "agg": "sum", "weight": 0, "baseline": "1 ครั้ง", "isRevenue": false, "isCostSaving": false}
+];
+
+/* เติม KPI ตั้งต้นครั้งเดียวต่อเบราว์เซอร์ รายการที่ผู้ใช้ลบหรือล้างภายหลังจะไม่กลับมาอีก */
+function seedKPIsOnce(data) {
+  try {
+    if (localStorage.getItem(SEED_KEY)) return data;
+    const key = k => `${k.dept}|${String(k.name || '').trim()}`;
+    const ids = new Set(data.kpis.map(k => k.id));
+    const names = new Set(data.kpis.map(key));
+    const missing = SEED_KPIS
+      .filter(k => !ids.has(k.id) && !names.has(key(k)))
+      .map(k => ({ ...k, monthly: Array(12).fill(null) }));
+    const seeded = { ...data, kpis: [...data.kpis, ...missing] };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+    localStorage.setItem(SEED_KEY, '1');
+    return seeded;
+  } catch (err) {
+    console.warn('Could not seed KPIs:', err);
+    return data;
+  }
+}
+
+/* ข้อมูลว่าง (ใช้เมื่อยังไม่มีข้อมูลและเมื่อกดล้างทั้งหมด) */
 function getDefaultData() {
   return { kpis: [], actionPlans: [] };
 }
@@ -393,7 +465,7 @@ function getDefaultData() {
 /* =========================================================================
    2. APPLICATION STATE & STORAGE
 ========================================================================= */
-let appData = loadData();
+let appData = seedKPIsOnce(loadData());
 let userProfile = loadProfile();
 let currentMainTab = 'dashboard';
 let currentDashScope = 'DIV';

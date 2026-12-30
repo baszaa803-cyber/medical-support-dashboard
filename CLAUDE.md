@@ -31,7 +31,8 @@ node scripts/init-db.mjs /path/to/other.sqlite   # same, against another DB
 - `evaluateKPI(kpi, period)` is the single source of KPI scoring (`direction`: higher/lower/zero; `agg`: sum/avg/latest; green ≥100%, yellow ≥90%). For `sum` KPIs the target is prorated by the number of months filled in, not by calendar months.
 - In `kpi.monthly` (12 entries, Jan–Dec), `null` means "not entered" and `0` is a real value. Preserve that distinction everywhere.
 - When an action plan's timeline log is submitted from the timeline, `syncActionPlanFromLogs()` overwrites the plan's status, progress and notes from the latest log.
-- `HOSPITAL_ALIGNMENT` links to KPIs by hardcoded IDs (`BSC-F2`, `PHA-R1`, …). KPIs created in the UI get `KPI-<timestamp>` IDs, so those links resolve only for imported data that uses the original IDs. Dimension 10 is the exception: it uses all non-`DIV` KPIs.
+- `HOSPITAL_ALIGNMENT` links to KPIs by hardcoded IDs (`BSC-F2`, `PHA-R1`, …). The 47 `SEED_KPIS` carry these IDs; KPIs created in the UI get `KPI-<timestamp>` IDs and never match. Dimension 10 is the exception: it uses all non-`DIV` KPIs.
+- `seedKPIsOnce()` merges `SEED_KPIS` into localStorage once per browser (flag `SEED_KEY`), so later deletes and resets stick. The same KPI list is embedded in `kpi-entry.html`; keep both in step.
 
 ### Standalone KPI entry page (`kpi-entry.html`)
 
