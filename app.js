@@ -3,7 +3,7 @@
 /* =========================================================================
    1. CONSTANTS & MASTER DATA (ข้อมูลจริงจากแผนกลยุทธ์ปี 2570)
 ========================================================================= */
-const STORAGE_KEY = 'med_support_dashboard_2027_v4';
+/* STORAGE_KEY, SEED_KPIS, evaluateKPI และการอ่านข้อมูล อยู่ใน kpi-core.js (ใช้ร่วมกับ kpi-entry.html) */
 const PROFILE_KEY = 'med_support_profile_2027_v3';
 const MONTHS_TH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 const MONTHS_FULL_TH = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
@@ -385,87 +385,11 @@ const HOSPITAL_ALIGNMENT = [
   }
 ];
 
-/* KPI ตั้งต้นปี 2570 จำนวน 47 รายการ (ชุดเดียวกับ kpi-entry.html ไม่รวมตัวเลขตัวอย่างรายเดือน) */
-const SEED_KEY = 'med_support_kpi_seed_2570_v1';
-const SEED_KPIS = [
-  {"id": "BSC-F1", "dept": "DIV", "bsc": "Financial", "name": "ลดต้นทุนที่ควบคุมได้ตามแผน (ระดับฝ่าย)", "target": 100, "unit": "%", "direction": "higher", "agg": "avg", "weight": 12, "baseline": "เริ่มวัดผล", "isRevenue": false, "isCostSaving": false},
-  {"id": "BSC-F2", "dept": "DIV", "bsc": "Financial", "name": "รายได้จาก 9 โครงการบริการตามแผน", "target": 4000000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 10, "baseline": "2,323,660 (4 แผนก)", "isRevenue": false, "isCostSaving": false},
-  {"id": "BSC-F3", "dept": "DIV", "bsc": "Financial", "name": "ลดของหมดอายุตามแผน (แผนกที่เกี่ยวข้อง)", "target": 100, "unit": "%", "direction": "higher", "agg": "avg", "weight": 8, "baseline": "ยา 67,058 บ.", "isRevenue": false, "isCostSaving": false},
-  {"id": "BSC-C1", "dept": "DIV", "bsc": "Customer", "name": "ความพึงพอใจผู้รับบริการภายนอก", "target": 95, "unit": "%", "direction": "higher", "agg": "avg", "weight": 8, "baseline": ">90% (รพ.)", "isRevenue": false, "isCostSaving": false},
-  {"id": "BSC-C2", "dept": "DIV", "bsc": "Customer", "name": "ความพึงพอใจหน่วยงานภายใน", "target": 90, "unit": "%", "direction": "higher", "agg": "avg", "weight": 5, "baseline": "88%", "isRevenue": false, "isCostSaving": false},
-  {"id": "BSC-C3", "dept": "DIV", "bsc": "Customer", "name": "จัดการข้อร้องเรียนภายในเวลาที่กำหนด", "target": 100, "unit": "%", "direction": "higher", "agg": "avg", "weight": 7, "baseline": "100%", "isRevenue": false, "isCostSaving": false},
-  {"id": "BSC-I1", "dept": "DIV", "bsc": "Internal Process", "name": "เหตุรุนแรงที่ป้องกันได้ (Zero Incident)", "target": 0, "unit": "ครั้ง", "direction": "zero", "agg": "sum", "weight": 5, "baseline": "1 ครั้ง (อาหาร)", "isRevenue": false, "isCostSaving": false},
-  {"id": "BSC-I2", "dept": "DIV", "bsc": "Internal Process", "name": "SLA Achievement (บรรลุมาตรฐานเวลาบริการ)", "target": 95, "unit": "%", "direction": "higher", "agg": "avg", "weight": 5, "baseline": "91%", "isRevenue": false, "isCostSaving": false},
-  {"id": "BSC-I3", "dept": "DIV", "bsc": "Internal Process", "name": "Action Plan Achievement (ความสำเร็จแผนงาน)", "target": 90, "unit": "%", "direction": "higher", "agg": "latest", "weight": 10, "baseline": "เริ่มปี 2570", "isRevenue": false, "isCostSaving": false},
-  {"id": "BSC-I4", "dept": "DIV", "bsc": "Internal Process", "name": "ISO LAB Achievement (ความก้าวหน้าตามแผน)", "target": 100, "unit": "%", "direction": "higher", "agg": "latest", "weight": 10, "baseline": "Gap Analysis", "isRevenue": false, "isCostSaving": false},
-  {"id": "BSC-L1", "dept": "DIV", "bsc": "Learning & Growth", "name": "Department KPI Achievement (ผ่านเป้า ≥80%)", "target": 80, "unit": "%", "direction": "higher", "agg": "latest", "weight": 5, "baseline": "78%", "isRevenue": false, "isCostSaving": false},
-  {"id": "BSC-L2", "dept": "DIV", "bsc": "Learning & Growth", "name": "Employee Engagement (ความผูกพันบุคลากร)", "target": 85, "unit": "%", "direction": "higher", "agg": "latest", "weight": 5, "baseline": ">80% (รพ.)", "isRevenue": false, "isCostSaving": false},
-  {"id": "BSC-L3", "dept": "DIV", "bsc": "Learning & Growth", "name": "Competency Development (ผ่านเกณฑ์สมรรถนะ)", "target": 80, "unit": "%", "direction": "higher", "agg": "latest", "weight": 5, "baseline": "72%", "isRevenue": false, "isCostSaving": false},
-  {"id": "BSC-L4", "dept": "DIV", "bsc": "Learning & Growth", "name": "CQI / Innovation (เรื่องต่อแผนก)", "target": 5, "unit": "เรื่อง", "direction": "higher", "agg": "latest", "weight": 5, "baseline": "0 เรื่อง", "isRevenue": false, "isCostSaving": false},
-  {"id": "PHA-R1", "dept": "PHA", "bsc": "Financial", "name": "รายได้โครงการ Vaccine Day", "target": 600000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "ฐานรวม 400,000 บ.", "isRevenue": true, "isCostSaving": false},
-  {"id": "PHA-R2", "dept": "PHA", "bsc": "Financial", "name": "รายได้คลินิกอาหารเสริมและส่งเสริมสุขภาพ", "target": 200000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "บริการขยายใหม่", "isRevenue": true, "isCostSaving": false},
-  {"id": "PHA-C1", "dept": "PHA", "bsc": "Financial", "name": "ผลประหยัดจากการลดต้นทุนยาต่อหน่วย (10%)", "target": 459249.4, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "ABC-VEN Review", "isRevenue": false, "isCostSaving": true},
-  {"id": "PHA-C2", "dept": "PHA", "bsc": "Financial", "name": "ผลประหยัดจากการลดยาหมดอายุ (30%)", "target": 20117.4, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "หมดอายุ 67,058 บ.", "isRevenue": false, "isCostSaving": true},
-  {"id": "PHA-T1", "dept": "PHA", "bsc": "Customer", "name": "ระยะเวลารอรับยา SSO Fast Track", "target": 15, "unit": "นาที", "direction": "lower", "agg": "avg", "weight": 0, "baseline": "20 นาที", "isRevenue": false, "isCostSaving": false},
-  {"id": "PHA-Q1", "dept": "PHA", "bsc": "Internal Process", "name": "อุบัติการณ์แพ้ยาซ้ำ (Medication Safety)", "target": 0, "unit": "ครั้ง", "direction": "zero", "agg": "sum", "weight": 0, "baseline": "0 ครั้ง", "isRevenue": false, "isCostSaving": false},
-  {"id": "PHA-Q2", "dept": "PHA", "bsc": "Internal Process", "name": "อัตราติดตามผู้ป่วยเข้าเกณฑ์ MALA", "target": 95, "unit": "%", "direction": "higher", "agg": "avg", "weight": 0, "baseline": "เริ่มระบบ Q1", "isRevenue": false, "isCostSaving": false},
-  {"id": "LAB-R1", "dept": "LAB", "bsc": "Financial", "name": "รายได้การตรวจ Thyroid & Vitamin D", "target": 200000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "ฐานยังไม่ครบ", "isRevenue": true, "isCostSaving": false},
-  {"id": "LAB-R2", "dept": "LAB", "bsc": "Financial", "name": "รายได้การตรวจ Stool Culture", "target": 100000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "ฐานยังไม่ครบ", "isRevenue": true, "isCostSaving": false},
-  {"id": "LAB-C1", "dept": "LAB", "bsc": "Financial", "name": "ผลประหยัดต้นทุน LAB ภายใน (>10%)", "target": 109847.31, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "ทบทวนน้ำยา", "isRevenue": false, "isCostSaving": true},
-  {"id": "LAB-C2", "dept": "LAB", "bsc": "Financial", "name": "ผลประหยัดต้นทุน LAB Outsource (>10%)", "target": 199644.67, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "เจรจาคู่สัญญา", "isRevenue": false, "isCostSaving": true},
-  {"id": "LAB-C3", "dept": "LAB", "bsc": "Financial", "name": "ผลประหยัดลดเลือดหมดอายุ (30%)", "target": 1800, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "คลังเลือดเดิม", "isRevenue": false, "isCostSaving": true},
-  {"id": "LAB-Q1", "dept": "LAB", "bsc": "Internal Process", "name": "อัตราการปฏิเสธสิ่งส่งตรวจ (Specimen Rejection)", "target": 0.1, "unit": "%", "direction": "lower", "agg": "avg", "weight": 0, "baseline": "0.12%", "isRevenue": false, "isCostSaving": false},
-  {"id": "LAB-Q2", "dept": "LAB", "bsc": "Internal Process", "name": "รายงานผลตรวจผิดพลาด (Result Error)", "target": 0, "unit": "ครั้ง", "direction": "zero", "agg": "sum", "weight": 0, "baseline": "0 ครั้ง", "isRevenue": false, "isCostSaving": false},
-  {"id": "LAB-Q3", "dept": "LAB", "bsc": "Internal Process", "name": "ความพร้อมการรับรอง ISO 15189 & 15190", "target": 100, "unit": "%", "direction": "higher", "agg": "latest", "weight": 0, "baseline": "เป้า พ.ค. 2570", "isRevenue": false, "isCostSaving": false},
-  {"id": "XRY-R1", "dept": "XRY", "bsc": "Financial", "name": "รายได้บริการ CT Scan", "target": 2180000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "ฐานรวม 1,577,000 บ.", "isRevenue": true, "isCostSaving": false},
-  {"id": "XRY-R2", "dept": "XRY", "bsc": "Financial", "name": "รายได้บริการ Mobile X-ray Check Up", "target": 100000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "ตรวจเชิงรุก", "isRevenue": true, "isCostSaving": false},
-  {"id": "XRY-O1", "dept": "XRY", "bsc": "Internal Process", "name": "CT Utilization Rate (อัตราการใช้เครื่อง)", "target": 75, "unit": "%", "direction": "higher", "agg": "avg", "weight": 0, "baseline": "58%", "isRevenue": false, "isCostSaving": false},
-  {"id": "XRY-O2", "dept": "XRY", "bsc": "Customer", "name": "อัตรายกเลิกนัดตรวจ CT Scan", "target": 5, "unit": "%", "direction": "lower", "agg": "avg", "weight": 0, "baseline": "9%", "isRevenue": false, "isCostSaving": false},
-  {"id": "XRY-Q1", "dept": "XRY", "bsc": "Internal Process", "name": "การคัดกรอง Contrast Media Safety ครบถ้วน", "target": 100, "unit": "%", "direction": "higher", "agg": "avg", "weight": 0, "baseline": "96%", "isRevenue": false, "isCostSaving": false},
-  {"id": "XRY-Q2", "dept": "XRY", "bsc": "Internal Process", "name": "ความผิดพลาดระบุตัวตน ผิดคน/ข้าง/ส่วน", "target": 0, "unit": "ครั้ง", "direction": "zero", "agg": "sum", "weight": 0, "baseline": "0 ครั้ง", "isRevenue": false, "isCostSaving": false},
-  {"id": "XRY-C1", "dept": "XRY", "bsc": "Financial", "name": "ลดการใช้วัสดุสิ้นเปลืองตามแผน", "target": 10, "unit": "%", "direction": "higher", "agg": "avg", "weight": 0, "baseline": "0%", "isRevenue": false, "isCostSaving": false},
-  {"id": "PHT-R1", "dept": "PHT", "bsc": "Financial", "name": "รายได้บริการ Shockwave & PMS", "target": 400000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "ฐานรวม 257,110 บ.", "isRevenue": true, "isCostSaving": false},
-  {"id": "PHT-R2", "dept": "PHT", "bsc": "Financial", "name": "รายได้ Corporate Physical Therapy", "target": 120000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "ขยายลูกค้าองค์กร", "isRevenue": true, "isCostSaving": false},
-  {"id": "PHT-T1", "dept": "PHT", "bsc": "Customer", "name": "ระยะเวลารอคอยกายภาพบำบัด (Fast & Friendly)", "target": 12, "unit": "นาที", "direction": "lower", "agg": "avg", "weight": 0, "baseline": "15 นาที", "isRevenue": false, "isCostSaving": false},
-  {"id": "PHT-D1", "dept": "PHT", "bsc": "Learning & Growth", "name": "ปริมาณการใช้กระดาษเวชระเบียนต่อเดือน", "target": 750, "unit": "แผ่น", "direction": "lower", "agg": "avg", "weight": 0, "baseline": "1,500 แผ่น", "isRevenue": false, "isCostSaving": false},
-  {"id": "PHT-Q1", "dept": "PHT", "bsc": "Internal Process", "name": "คัดกรองความปลอดภัย (Digital Screening)", "target": 100, "unit": "%", "direction": "higher", "agg": "avg", "weight": 0, "baseline": "94%", "isRevenue": false, "isCostSaving": false},
-  {"id": "PHT-C1", "dept": "PHT", "bsc": "Customer", "name": "ความพึงพอใจผู้รับบริการกายภาพบำบัด", "target": 95, "unit": "%", "direction": "higher", "agg": "avg", "weight": 0, "baseline": "92%", "isRevenue": false, "isCostSaving": false},
-  {"id": "NUT-R1", "dept": "NUT", "bsc": "Financial", "name": "รายได้บริการอาหารตามสั่ง (Menu Development)", "target": 100000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "89,550 บ.", "isRevenue": true, "isCostSaving": false},
-  {"id": "NUT-C1", "dept": "NUT", "bsc": "Financial", "name": "ผลประหยัดต้นทุนอาหารต่อมื้อ (50→45 บ.)", "target": 45000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "50 บ./มื้อ", "isRevenue": false, "isCostSaving": true},
-  {"id": "NUT-C2", "dept": "NUT", "bsc": "Financial", "name": "ผลประหยัดลดวัตถุดิบหมดอายุ (10%)", "target": 65, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 0, "baseline": "650 บ./ปี", "isRevenue": false, "isCostSaving": true},
-  {"id": "NUT-T1", "dept": "NUT", "bsc": "Customer", "name": "ระยะเวลารออาหารตามสั่ง", "target": 25, "unit": "นาที", "direction": "lower", "agg": "avg", "weight": 0, "baseline": "35 นาที", "isRevenue": false, "isCostSaving": false},
-  {"id": "NUT-Q1", "dept": "NUT", "bsc": "Internal Process", "name": "อุบัติการณ์ส่งอาหารผู้ป่วยผิดพลาด", "target": 0, "unit": "ครั้ง", "direction": "zero", "agg": "sum", "weight": 0, "baseline": "1 ครั้ง", "isRevenue": false, "isCostSaving": false}
-];
-
-/* เติม KPI ตั้งต้นครั้งเดียวต่อเบราว์เซอร์ รายการที่ผู้ใช้ลบหรือล้างภายหลังจะไม่กลับมาอีก */
-function seedKPIsOnce(data) {
-  try {
-    if (localStorage.getItem(SEED_KEY)) return data;
-    const key = k => `${k.dept}|${String(k.name || '').trim()}`;
-    const ids = new Set(data.kpis.map(k => k.id));
-    const names = new Set(data.kpis.map(key));
-    const missing = SEED_KPIS
-      .filter(k => !ids.has(k.id) && !names.has(key(k)))
-      .map(k => ({ ...k, monthly: Array(12).fill(null) }));
-    const seeded = { ...data, kpis: [...data.kpis, ...missing] };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
-    localStorage.setItem(SEED_KEY, '1');
-    return seeded;
-  } catch (err) {
-    console.warn('Could not seed KPIs:', err);
-    return data;
-  }
-}
-
-/* ข้อมูลว่าง (ใช้เมื่อยังไม่มีข้อมูลและเมื่อกดล้างทั้งหมด) */
-function getDefaultData() {
-  return { kpis: [], actionPlans: [] };
-}
-
 /* =========================================================================
    2. APPLICATION STATE & STORAGE
 ========================================================================= */
-let appData = seedKPIsOnce(loadData());
+let appData = loadSharedData();
+kpiDataSource = () => appData;
 let userProfile = loadProfile();
 let currentMainTab = 'dashboard';
 let currentDashScope = 'DIV';
@@ -489,6 +413,7 @@ let apEditingLogId = {};        // { [apId]: logId | null }
 let chartInstances = {};
 let deptSelectedKPI = {};       // { [deptCode]: kpiId }
 let confirmCallback = null;
+let confirmCancelCallback = null;
 
 // Google Sheets Integration runtime state (in-memory)
 let gsheetConfig = { ...DEFAULT_GSHEET_CONFIG };
@@ -508,24 +433,11 @@ let gsheetProcessing = false;
 let gsheetDebounceTimers = {};
 let gsheetPollTimer = null;
 
-function loadData() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.kpis) && Array.isArray(parsed.actionPlans)) {
-        return parsed;
-      }
-    }
-  } catch (err) {
-    console.warn('Could not load saved data:', err);
-  }
-  return getDefaultData();
-}
-
 function saveData(label = 'บันทึกแล้ว') {
   try {
+    recordAPProgress();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    markGSheetUnsynced();
     const now = new Date();
     const t = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     const ft = document.getElementById('footer-last-saved');
@@ -535,11 +447,45 @@ function saveData(label = 'บันทึกแล้ว') {
   }
 }
 
-/* Silent Backend Activity Logger (POST /api/activity-logs) */
+/* จดความคืบหน้าของแผนประจำเดือนปัจจุบัน เพื่อให้ BSC-I3 ของเดือนก่อนๆ ไม่เปลี่ยนตามค่าล่าสุด */
+function recordAPProgress() {
+  const m = planMonthOf();
+  appData.actionPlans.forEach(a => { a.progressByMonth = { ...a.progressByMonth, [m]: getAPProgress(a) }; });
+}
+
+/* แท็บอื่นหรือหน้า kpi-entry.html แก้ข้อมูล: โหลดตาม เพื่อไม่ให้แท็บนี้เขียนทับด้วยข้อมูลเก่า */
+window.addEventListener('storage', e => {
+  if (e.key !== STORAGE_KEY || !e.newValue) return;
+  try {
+    const next = JSON.parse(e.newValue);
+    if (!Array.isArray(next.kpis) || !Array.isArray(next.actionPlans)) return;
+    appData = next;
+  } catch (_) { return; }
+  updateNavCounts();
+  const active = document.activeElement;
+  const typing = active && ['INPUT', 'TEXTAREA'].includes(active.tagName);
+  if (currentMainTab === 'kpi-entry' && typing) document.querySelectorAll('tr[data-kpi-row]').forEach(tr => refreshKPIRow(tr.dataset.kpiRow));
+  else if (!typing) renderCurrentTab();
+});
+
+/* บันทึกกิจกรรม: เก็บในเบราว์เซอร์เสมอ และส่งไป /api/activity-logs เฉพาะเมื่อมีเซิร์ฟเวอร์ (GitHub Pages ไม่มี) */
+const ACTIVITY_LOG_KEY = 'med_support_activity_log_v1';
+const ACTIVITY_LOG_MAX = 300;
+let backendLogAvailable = !/\.github\.io$/i.test(window.location.hostname);
+function getActivityLogs() {
+  try {
+    const list = JSON.parse(localStorage.getItem(ACTIVITY_LOG_KEY));
+    return Array.isArray(list) ? list : [];
+  } catch (_) { return []; }
+}
 const backendLogTimers = {};
 function logBackendActivity(action, entityType, entityId = '', detail = '', options = {}) {
-  if (!window.location || !/^https?:$/i.test(window.location.protocol)) return;
   const send = () => {
+    try {
+      const entry = { at: new Date().toISOString(), author: userProfile?.name || 'ผู้ใช้งาน', action, entityType, entityId, detail };
+      localStorage.setItem(ACTIVITY_LOG_KEY, JSON.stringify([entry, ...getActivityLogs()].slice(0, ACTIVITY_LOG_MAX)));
+    } catch (_) {}
+    if (!backendLogAvailable || !/^https?:$/i.test(window.location.protocol)) return;
     fetch('/api/activity-logs', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -551,7 +497,7 @@ function logBackendActivity(action, entityType, entityId = '', detail = '', opti
         entityId: entityId || null,
         detail: detail || null
       })
-    }).catch(() => {});
+    }).then(res => { if (res.status === 404 || res.status === 405) backendLogAvailable = false; }).catch(() => {});
   };
   const debounceKey = options.debounceKey;
   const delay = options.delay || 0;
@@ -585,16 +531,21 @@ function saveUserProfile(e) {
   userProfile = { name, dept };
   try { localStorage.setItem(PROFILE_KEY, JSON.stringify(userProfile)); } catch (_) {}
   updateProfileChip();
-  if (dept !== 'ALL' && DEPARTMENTS[dept]) {
-    currentKPIEntryDept = dept;
-    const apFilter = document.getElementById('ap-filter-dept');
-    if (apFilter) apFilter.value = dept;
-  }
+  applyProfileDept();
   closeModal('modal-user-profile');
   logBackendActivity('USER_UPDATE', 'User', dept, `ตั้งชื่อผู้บันทึก: ${name} (แผนก: ${dept})`);
   showToast(`บันทึกข้อมูลผู้ใช้งาน: ${name}`);
   if (currentMainTab === 'kpi-entry') renderKPIEntrySection();
   if (currentMainTab === 'action-plan') renderActionPlans();
+  syncRoute();
+}
+
+/* ตั้งตัวกรองแผนกของแท็บ 2 และ 3 ตามแผนกประจำตัว */
+function applyProfileDept() {
+  const dept = DEPARTMENTS[userProfile.dept] ? userProfile.dept : 'ALL';
+  currentKPIEntryDept = dept;
+  const apFilter = document.getElementById('ap-filter-dept');
+  if (apFilter) apFilter.value = dept;
 }
 
 function openUserProfileModal() {
@@ -645,63 +596,6 @@ function getPerspectiveStyle(perspective) {
   if (perspective === 'Customer') return { badge: 'bg-amber-50 text-amber-700 border-amber-200', iconBg: 'bg-amber-100 text-amber-600', grad: 'from-amber-400 to-orange-500', bar: 'from-amber-400 to-orange-500', accentText: 'text-amber-700', softCard: 'hover:border-amber-300' };
   if (perspective === 'Internal Process') return { badge: 'bg-violet-50 text-violet-700 border-violet-200', iconBg: 'bg-violet-100 text-violet-600', grad: 'from-violet-400 to-indigo-500', bar: 'from-violet-400 to-indigo-500', accentText: 'text-violet-700', softCard: 'hover:border-violet-300' };
   return { badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', iconBg: 'bg-emerald-100 text-emerald-600', grad: 'from-emerald-400 to-teal-500', bar: 'from-emerald-400 to-teal-500', accentText: 'text-emerald-700', softCard: 'hover:border-emerald-300' };
-}
-
-function getMonthIndicesForPeriod(period) {
-  if (period === 'YTD') return [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-  if (period === 'Q1') return [0, 1, 2];
-  if (period === 'Q2') return [3, 4, 5];
-  if (period === 'Q3') return [6, 7, 8];
-  if (period === 'Q4') return [9, 10, 11];
-  const idx = parseInt(period, 10);
-  return (!isNaN(idx) && idx >= 0 && idx <= 11) ? [idx] : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-}
-
-/* ประเมินผล KPI รายช่วงเวลา (YTD / Q1–Q4 / เดือน) */
-function evaluateKPI(kpi, period = 'YTD') {
-  const monthly = Array.isArray(kpi.monthly) ? kpi.monthly : [];
-  const indices = getMonthIndicesForPeriod(period);
-  const valid = indices
-    .map(i => ({ i, v: monthly[i] }))
-    .filter(item => item.v !== null && item.v !== undefined && item.v !== '' && !isNaN(Number(item.v)))
-    .map(item => ({ i: item.i, v: Number(item.v) }));
-
-  if (valid.length === 0) {
-    return { actual: null, expectedTarget: Number(kpi.target) || 0, pct: 0, status: 'none', count: 0 };
-  }
-
-  let actual = 0;
-  if (kpi.agg === 'sum') {
-    actual = valid.reduce((s, x) => s + x.v, 0);
-  } else if (kpi.agg === 'latest') {
-    actual = valid[valid.length - 1].v;
-  } else {
-    actual = valid.reduce((s, x) => s + x.v, 0) / valid.length;
-  }
-
-  const fullTarget = Number(kpi.target) || 0;
-  let expectedTarget = fullTarget;
-  if (kpi.agg === 'sum' && kpi.direction !== 'zero') {
-    expectedTarget = (fullTarget / 12) * valid.length;
-  }
-
-  let pct = 0;
-  let status = 'none';
-  if (kpi.direction === 'zero') {
-    pct = actual === 0 ? 100 : 0;
-    status = actual === 0 ? 'green' : 'red';
-  } else if (kpi.direction === 'lower') {
-    if (actual <= 0) pct = 100;
-    else if (expectedTarget > 0) pct = (expectedTarget / actual) * 100;
-    else pct = 0;
-    status = pct >= 100 ? 'green' : pct >= 90 ? 'yellow' : 'red';
-  } else {
-    if (expectedTarget > 0) pct = (actual / expectedTarget) * 100;
-    else pct = actual >= 0 ? 100 : 0;
-    status = pct >= 100 ? 'green' : pct >= 90 ? 'yellow' : 'red';
-  }
-
-  return { actual, expectedTarget, pct: Math.max(0, pct), status, count: valid.length };
 }
 
 function getStatusBadge(status, labelOverride = null) {
@@ -801,9 +695,14 @@ function closeModal(id) {
   el.classList.add('hidden');
   el.classList.remove('flex');
   if (id === 'modal-alignment-detail') activeAlignmentIdx = -1;
+  if (id === 'modal-confirm' && confirmCancelCallback) {
+    const cancel = confirmCancelCallback;
+    confirmCancelCallback = null;
+    cancel();
+  }
 }
 
-function openConfirm(title, message, okLabel, onConfirm, iconClass = 'fa-triangle-exclamation', color = 'rose') {
+function openConfirm(title, message, okLabel, onConfirm, iconClass = 'fa-triangle-exclamation', color = 'rose', onCancel = null) {
   document.getElementById('confirm-title').textContent = title;
   document.getElementById('confirm-message').textContent = message;
   const btn = document.getElementById('confirm-ok-btn');
@@ -817,7 +716,9 @@ function openConfirm(title, message, okLabel, onConfirm, iconClass = 'fa-triangl
     : 'w-14 h-14 mx-auto rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center text-2xl border border-rose-100';
   iw.innerHTML = `<i class="fa-solid ${iconClass}"></i>`;
   confirmCallback = onConfirm;
+  confirmCancelCallback = onCancel;
   btn.onclick = () => {
+    confirmCancelCallback = null;
     closeModal('modal-confirm');
     if (typeof confirmCallback === 'function') confirmCallback();
   };
@@ -895,10 +796,68 @@ function switchMainTab(tab) {
       btn.classList.add('text-slate-600', 'hover:text-teal-700', 'hover:bg-white/80');
     }
   });
-  if (tab === 'dashboard') renderDashboard();
-  if (tab === 'kpi-entry') renderKPIEntrySection();
-  if (tab === 'action-plan') renderActionPlans();
+  renderCurrentTab();
+  syncRoute();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderCurrentTab() {
+  if (currentMainTab === 'dashboard') renderDashboard();
+  if (currentMainTab === 'kpi-entry') renderKPIEntrySection();
+  if (currentMainTab === 'action-plan') renderActionPlans();
+}
+
+/* URL จำหน้า: #dashboard/PHA/Q1, #kpi/PHA, #plans/PHA */
+const ROUTE_TABS = { dashboard: 'dashboard', kpi: 'kpi-entry', plans: 'action-plan' };
+let routeReady = false;
+let routeTimer = null;
+
+function currentRoute() {
+  if (currentMainTab === 'dashboard') {
+    const period = document.getElementById('dash-period-select')?.value || 'YTD';
+    return `#dashboard/${currentDashScope}${period === 'YTD' ? '' : `/${period}`}`;
+  }
+  if (currentMainTab === 'kpi-entry') return `#kpi/${currentKPIEntryDept}`;
+  return `#plans/${document.getElementById('ap-filter-dept')?.value || 'ALL'}`;
+}
+
+/* รวมการเปลี่ยนหลายอย่างในคลิกเดียวให้เป็นประวัติรายการเดียว ปุ่มย้อนกลับจึงถอยทีละหน้า */
+function syncRoute() {
+  if (!routeReady) return;
+  clearTimeout(routeTimer);
+  routeTimer = setTimeout(() => {
+    const route = currentRoute();
+    if (window.location.hash !== route) history.pushState(null, '', route);
+  }, 0);
+}
+
+function applyRoute() {
+  const [name, dept, period] = window.location.hash.replace(/^#/, '').split('/');
+  const tab = Object.hasOwn(ROUTE_TABS, name) ? ROUTE_TABS[name] : null;
+  if (!tab) return false;
+  if (tab === 'dashboard') {
+    currentDashScope = DEPARTMENTS[dept] ? dept : 'DIV';
+    const sel = document.getElementById('dash-period-select');
+    sel.value = period || 'YTD';
+    if (sel.selectedIndex < 0) sel.value = 'YTD';
+  } else {
+    const code = DEPARTMENTS[dept] ? dept : 'ALL';
+    if (tab === 'kpi-entry') currentKPIEntryDept = code;
+    else document.getElementById('ap-filter-dept').value = code;
+  }
+  switchMainTab(tab);
+  return true;
+}
+window.addEventListener('popstate', applyRoute);
+
+/* ปุ่มกลับไป Dashboard ของแผนกที่กำลังกรองอยู่ในแท็บ 2 และ 3 */
+function goToDeptDashboard(code) {
+  currentDashScope = DEPARTMENTS[code] ? code : 'DIV';
+  switchMainTab('dashboard');
+}
+function updateBackButton(id, code) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = `Dashboard ${(DEPARTMENTS[code] || DEPARTMENTS.DIV).shortName}`;
 }
 
 /* =========================================================================
@@ -907,6 +866,7 @@ function switchMainTab(tab) {
 function setDashScope(code) {
   currentDashScope = code;
   renderDashboard();
+  syncRoute();
 }
 
 function renderDashScopePills() {
@@ -1039,7 +999,7 @@ function renderDivisionDashboard(period) {
             <span class="px-2.5 py-0.5 rounded-full bg-[#ff8f48]/25 border border-[#ff8f48]/45 text-[11px] font-bold">
               5 แผนก • 6 กลยุทธ์ • ${totalAP} Action Plans
             </span>
-            <a href="#hospital-alignment-anchor" class="no-print px-2.5 py-0.5 rounded-full bg-white/95 hover:bg-white text-[#003463] text-[11px] font-extrabold transition shadow-sm inline-flex items-center gap-1">
+            <a href="#hospital-alignment-anchor" onclick="event.preventDefault(); document.getElementById('hospital-alignment-anchor').scrollIntoView();" class="no-print px-2.5 py-0.5 rounded-full bg-white/95 hover:bg-white text-[#003463] text-[11px] font-extrabold transition shadow-sm inline-flex items-center gap-1">
               <i class="fa-solid fa-hospital text-[#ff8f48]"></i>ดู Alignment 11 ด้าน
             </a>
           </div>
@@ -1184,7 +1144,7 @@ function renderDivisionDashboard(period) {
         const g = bscGroups[p.key] || { earned: 0, max: 0, items: [] };
         const pct = g.max > 0 ? (g.earned / g.max) * 100 : 0;
         return `
-          <a href="#bsc-table-anchor" class="surface-card card-lift rounded-2xl p-4 block">
+          <a href="#bsc-table-anchor" onclick="event.preventDefault(); document.getElementById('bsc-table-anchor').scrollIntoView();" class="surface-card card-lift rounded-2xl p-4 block">
             <div class="flex items-center justify-between mb-2.5">
               <span class="text-xs font-bold text-slate-800 flex items-center gap-2">
                 <span class="w-8 h-8 rounded-xl ${p.bg} ${p.text} flex items-center justify-center"><i class="fa-solid ${p.icon}"></i></span>
@@ -1518,18 +1478,49 @@ function setAlignmentStatusFilter(status) {
   renderHospitalAlignmentSection(period);
 }
 
+/* ด้าน Alignment ของ KPI: ใช้ค่าที่เลือกในฟอร์ม ถ้ายังไม่เคยเลือกใช้ผังตั้งต้นใน HOSPITAL_ALIGNMENT */
+function getKPIAlignCodes(kpi) {
+  if (Array.isArray(kpi.alignCodes)) return kpi.alignCodes;
+  return HOSPITAL_ALIGNMENT.filter(i => i.relatedKpiIds.includes(kpi.id)).map(i => i.code);
+}
+
 /* ดึงรายการ KPI ที่เชื่อมโยงกับเป้าหมายโรงพยาบาลแต่ละด้าน (ข้อ #10 ดึง KPI รายแผนกทั้งหมดแบบไดนามิก) */
 function getAlignmentRelatedKPIs(item) {
   if (!item) return [];
-  const seen = new Set();
-  const source = item.no === 10
-    ? appData.kpis.filter(k => k.dept !== 'DIV')
-    : (item.relatedKpiIds || []).map(id => appData.kpis.find(k => k.id === id)).filter(Boolean);
-  return source.filter(k => {
-    if (!k || seen.has(k.id)) return false;
-    seen.add(k.id);
-    return true;
-  });
+  if (item.no === 10) return appData.kpis.filter(k => k.dept !== 'DIV');
+  const rank = k => { const i = item.relatedKpiIds.indexOf(k.id); return i < 0 ? 999 : i; };
+  return appData.kpis.filter(k => getKPIAlignCodes(k).includes(item.code)).sort((a, b) => rank(a) - rank(b));
+}
+
+/* ด้าน Alignment ของ Action Plan = ด้านที่เลือกเอง + ด้านของ KPI ที่เลือก (รหัส AP-01…AP-34 เดิมยังใช้ผังตั้งต้นได้) */
+function getAPOwnAlignCodes(ap) {
+  if (Array.isArray(ap.alignCodes)) return ap.alignCodes;
+  return HOSPITAL_ALIGNMENT.filter(i => i.relatedApIds.includes(ap.id)).map(i => i.code);
+}
+function getAPAlignCodes(ap) {
+  const own = getAPOwnAlignCodes(ap);
+  const viaKPI = getAPKPIs(ap).flatMap(getKPIAlignCodes);
+  return HOSPITAL_ALIGNMENT.map(i => i.code).filter(c => own.includes(c) || viaKPI.includes(c));
+}
+function getAPKPIs(ap) {
+  return (ap.kpiIds || []).map(id => appData.kpis.find(k => k.id === id)).filter(Boolean);
+}
+
+/* รายการช่องเลือกในฟอร์ม KPI และ Action Plan */
+function buildCheckList(name, options, selected) {
+  if (!options.length) return '<div class="text-slate-400 font-semibold">ไม่มีรายการให้เลือก</div>';
+  return options.map(o => `
+    <label class="flex items-start gap-2 font-medium text-slate-700 cursor-pointer">
+      <input type="checkbox" name="${name}" value="${escapeHtml(o.value)}" ${selected.includes(o.value) ? 'checked' : ''} class="mt-0.5 rounded border-teal-300 text-teal-600 focus:ring-teal-400" />
+      <span><strong>${escapeHtml(o.value)}</strong> ${escapeHtml(o.label)}</span>
+    </label>`).join('');
+}
+function getCheckedValues(name) {
+  return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(el => el.value);
+}
+function renderAlignmentPicker(boxId, name, selected, includeDeptKPI) {
+  document.getElementById(boxId).innerHTML = buildCheckList(name,
+    HOSPITAL_ALIGNMENT.filter(i => includeDeptKPI || i.no !== 10).map(i => ({ value: i.code, label: i.hospKpi })), selected);
 }
 
 /* สรุปจำนวนและรายชื่อ KPI ที่ผ่านเป้า / ยังไม่ผ่านเป้า (เฝ้าระวัง + ต่ำกว่าเป้า) / รอข้อมูล */
@@ -2022,9 +2013,7 @@ function renderAlignmentModalContent() {
   const barWarnW = (warningCount / totalForBar) * 100;
   const barFailW = (failedCount / totalForBar) * 100;
 
-  const linkedAPs = (item.relatedApIds || [])
-    .map(id => appData.actionPlans.find(a => a.id === id))
-    .filter(Boolean);
+  const linkedAPs = appData.actionPlans.filter(a => getAPAlignCodes(a).includes(item.code));
 
   const makeKPITable = (rows, emptyMsg) => {
     if (rows.length === 0) {
@@ -2303,7 +2292,7 @@ function renderAlignmentModalContent() {
           <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
             <i class="fa-solid fa-gauge-high text-sky-500"></i>สรุป KPI ที่ผ่านเป้า vs ยังไม่ผ่านเป้า (${escapeHtml(periodLabel)})
           </h4>
-          <button type="button" onclick="closeModal('modal-alignment-detail'); switchMainTab('kpi-entry'); setKPIEntryDept('${deptFilterActive !== 'ALL' ? deptFilterActive : 'ALL'}');"
+          <button type="button" onclick="closeModal('modal-alignment-detail'); switchMainTab('kpi-entry'); setKPIEntryDept('${deptFilterActive}');"
             class="text-[11px] font-bold text-sky-600 hover:underline">
             ไปแก้ไขตัวเลขในแท็บ 2 <i class="fa-solid fa-arrow-right text-[9px]"></i>
           </button>
@@ -2404,6 +2393,7 @@ function renderAlignmentModalContent() {
         <h4 class="font-extrabold text-slate-900 flex items-center gap-2">
           <i class="fa-solid fa-list-check text-emerald-500"></i>Action Plan ที่รองรับ (${linkedAPs.length} แผนงาน)
         </h4>
+        ${linkedAPs.length ? '' : '<div class="p-4 text-center text-[11px] font-semibold text-slate-400 bg-white rounded-2xl border border-slate-200">ยังไม่มีแผนงานที่เชื่อมโยง เลือกด้าน Alignment หรือ KPI ที่เกี่ยวข้องได้ในฟอร์ม Action Plan</div>'}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
           ${linkedAPs.map(ap => {
             const d = DEPARTMENTS[ap.dept] || DEPARTMENTS.DIV;
@@ -2503,8 +2493,12 @@ function buildDivisionCharts(period, revKPIs, costKPIs, totalRevTarget) {
   // 1. Monthly Revenue vs Cost Saving
   const ctx1 = document.getElementById('chart-monthly-finance');
   if (ctx1) {
-    const monthlyRev = MONTHS_TH.map((_, i) => revKPIs.reduce((s, k) => s + (Number(k.monthly?.[i]) || 0), 0));
-    const monthlyCost = MONTHS_TH.map((_, i) => costKPIs.reduce((s, k) => s + (Number(k.monthly?.[i]) || 0), 0));
+    const sumMonthly = kpis => {
+      const rows = kpis.map(getScoredMonthly);
+      return MONTHS_TH.map((_, i) => rows.reduce((s, r) => s + (Number(r[i]) || 0), 0));
+    };
+    const monthlyRev = sumMonthly(revKPIs);
+    const monthlyCost = sumMonthly(costKPIs);
     const avgTarget = totalRevTarget / 12;
     chartInstances.fin = new Chart(ctx1, {
       type: 'bar',
@@ -2911,7 +2905,7 @@ function renderDepartmentDashboard(deptCode, period) {
   if (selKPI && typeof Chart !== 'undefined') {
     const ctx = document.getElementById('chart-dept-trend');
     if (ctx) {
-      const vals = MONTHS_TH.map((_, i) => selKPI.monthly?.[i] ?? null);
+      const vals = getScoredMonthly(selKPI);
       const refVal = selKPI.agg === 'sum' && selKPI.direction !== 'zero' ? (Number(selKPI.target) || 0) / 12 : (Number(selKPI.target) || 0);
       chartInstances.deptTrend = new Chart(ctx, {
         type: 'line',
@@ -2967,6 +2961,7 @@ function renderDepartmentDashboard(deptCode, period) {
 function setKPIEntryDept(code) {
   currentKPIEntryDept = code;
   renderKPIEntrySection();
+  syncRoute();
 }
 
 function renderKPIEntrySection() {
@@ -2988,7 +2983,70 @@ function renderKPIEntrySection() {
         }">${p.label}</button>
     `).join('');
   }
+  updateBackButton('kpi-back-label', currentKPIEntryDept);
+  document.getElementById('kpi-entry-full-link').href = `kpi-entry.html#${currentKPIEntryDept}`;
   renderKPIEntryTable();
+}
+
+/* ค่าและสถานะของช่องเดือนหนึ่งช่อง ใช้ทั้งตอนสร้างตารางและตอนปรับค่าในที่เดิม */
+const KPI_INPUT_CLASS = 'kpi-input w-full min-w-[54px] px-1.5 py-1.5 rounded-lg border focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-200 text-right font-semibold tabular-nums text-[11px] outline-none transition ';
+function getMonthCell(kpi, m, derived) {
+  const own = kpi.monthly?.[m] ?? null;
+  if (derived[m] !== null) {
+    return {
+      value: derived[m], auto: true, tone: 'border-transparent bg-sky-50 text-sky-800 cursor-default',
+      title: `คำนวณอัตโนมัติ: ${getDerivedInfo(kpi).source}${own !== null ? ` (ค่าที่เคยกรอกเอง ${own} ยังเก็บไว้)` : ''}`
+    };
+  }
+  const issue = checkKPIValue(kpi, own);
+  if (!issue) return { value: own ?? '', auto: false, tone: 'border-transparent hover:border-teal-200 bg-slate-50/70', title: '' };
+  const open = getUnconfirmedIssue(kpi, m);
+  return open
+    ? { value: own, auto: false, tone: 'border-rose-300 bg-rose-50 text-rose-700', title: `ตรวจสอบค่า: ${issue.message}${issue.level === 'block' ? ' (ยังไม่นับคะแนน)' : ''}` }
+    : { value: own, auto: false, tone: 'border-amber-300 bg-amber-50/70', title: `ยืนยันแล้ว: ${issue.message}` };
+}
+function buildKPIReviewHTML(kpi, derived) {
+  return MONTHS_TH.map((label, m) => {
+    const issue = derived[m] === null ? getUnconfirmedIssue(kpi, m) : null;
+    return issue ? `<button type="button" onclick="reviewKPIMonth('${kpi.id}', ${m})" title="${escapeHtml(issue.message)}"
+      class="px-1.5 py-0.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[9px] font-bold transition"><i class="fa-solid fa-triangle-exclamation mr-0.5"></i>ตรวจสอบ ${label}</button>` : '';
+  }).join('');
+}
+function buildKPIStatusHTML(kpi, ev) {
+  return getStatusBadge(ev.status, ev.status === 'none' ? null : (kpi.direction === 'zero' ? (ev.actual === 0 ? 'ผ่าน (0)' : 'เกิดเหตุ') : Math.round(ev.pct) + '%'));
+}
+
+/* ปรับแถวในที่เดิม ไม่สร้างใหม่ เพื่อไม่ให้เคอร์เซอร์หลุดจากช่องที่กำลังกรอก */
+function refreshKPIRow(kpiId) {
+  const kpi = appData.kpis.find(k => k.id === kpiId);
+  const tr = document.querySelector(`tr[data-kpi-row="${kpiId}"]`);
+  if (!kpi || !tr) return;
+  const derived = getDerivedMonthly(kpi);
+  tr.querySelectorAll('input[data-month]').forEach(input => {
+    const cell = getMonthCell(kpi, Number(input.dataset.month), derived);
+    if (input !== document.activeElement) input.value = cell.value;
+    input.readOnly = cell.auto;
+    input.title = cell.title;
+    input.className = KPI_INPUT_CLASS + cell.tone;
+  });
+  const ev = evaluateKPI(kpi, 'YTD');
+  document.getElementById(`ytd-${kpiId}`).textContent = ev.actual !== null ? formatNumber(ev.actual, kpi.unit) : '-';
+  document.getElementById(`status-${kpiId}`).innerHTML = buildKPIStatusHTML(kpi, ev);
+  document.getElementById(`review-${kpiId}`).innerHTML = buildKPIReviewHTML(kpi, derived);
+}
+
+function renderKPIEntryStats(list) {
+  const statsEl = document.getElementById('kpi-entry-stats');
+  if (!statsEl) return;
+  const n = { green: 0, yellow: 0, red: 0, none: 0 };
+  list.forEach(k => { n[evaluateKPI(k, 'YTD').status]++; });
+  statsEl.innerHTML = `
+    <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">แสดง ${list.length} ตัวชี้วัด</span>
+    <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">ผ่านเป้า ${n.green}</span>
+    <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">เฝ้าระวัง ${n.yellow}</span>
+    <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">ต่ำกว่าเป้า ${n.red}</span>
+    <span class="px-2.5 py-1 rounded-full bg-white text-slate-500 border border-slate-200">รอข้อมูล ${n.none}</span>
+  `;
 }
 
 function renderKPIEntryTable() {
@@ -3004,21 +3062,7 @@ function renderKPIEntryTable() {
     return true;
   });
 
-  // Micro stats
-  const statsEl = document.getElementById('kpi-entry-stats');
-  if (statsEl) {
-    const g = filtered.filter(k => evaluateKPI(k, 'YTD').status === 'green').length;
-    const y = filtered.filter(k => evaluateKPI(k, 'YTD').status === 'yellow').length;
-    const r = filtered.filter(k => evaluateKPI(k, 'YTD').status === 'red').length;
-    const n = filtered.filter(k => evaluateKPI(k, 'YTD').status === 'none').length;
-    statsEl.innerHTML = `
-      <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">แสดง ${filtered.length} ตัวชี้วัด</span>
-      <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">ผ่านเป้า ${g}</span>
-      <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">เฝ้าระวัง ${y}</span>
-      <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">ต่ำกว่าเป้า ${r}</span>
-      <span class="px-2.5 py-1 rounded-full bg-white text-slate-500 border border-slate-200">รอข้อมูล ${n}</span>
-    `;
-  }
+  renderKPIEntryStats(filtered);
 
   const tbody = document.getElementById('kpi-entry-tbody');
   if (!tbody) return;
@@ -3030,6 +3074,8 @@ function renderKPIEntryTable() {
   tbody.innerHTML = filtered.map((k, rowIdx) => {
     const d = DEPARTMENTS[k.dept] || DEPARTMENTS.DIV;
     const ev = evaluateKPI(k, 'YTD');
+    const info = getDerivedInfo(k);
+    const derived = getDerivedMonthly(k);
     return `
       <tr class="hover:bg-teal-50/40 transition group" data-kpi-row="${k.id}">
         <td class="py-2.5 px-3 sticky left-0 bg-white group-hover:bg-teal-50/70 z-10 border-r border-teal-100">
@@ -3042,7 +3088,9 @@ function renderKPIEntryTable() {
                 ${k.weight ? `<span class="text-teal-600 font-bold">• น้ำหนัก ${k.weight}</span>` : ''}
                 ${k.isRevenue ? '<span class="text-sky-600 font-bold">• รายได้</span>' : ''}
                 ${k.isCostSaving ? '<span class="text-emerald-600 font-bold">• ลดต้นทุน</span>' : ''}
+                ${info ? `<span class="text-sky-600 font-bold" title="${escapeHtml(info.source)}">• คำนวณอัตโนมัติ</span>` : ''}
               </div>
+              <div id="review-${k.id}" class="flex flex-wrap gap-1 mt-0.5">${buildKPIReviewHTML(k, derived)}</div>
             </div>
           </div>
         </td>
@@ -3051,15 +3099,15 @@ function renderKPIEntryTable() {
           <div class="text-[9px] text-slate-400">${k.agg === 'sum' ? 'ผลรวม' : k.agg === 'latest' ? 'ล่าสุด' : 'เฉลี่ย'}</div>
         </td>
         ${Array.from({ length: 12 }, (_, mIdx) => {
-          const val = (Array.isArray(k.monthly) && k.monthly[mIdx] !== null && k.monthly[mIdx] !== undefined) ? k.monthly[mIdx] : '';
+          const cell = getMonthCell(k, mIdx, derived);
           return `
             <td class="p-1">
-              <input type="number" step="any" value="${val}"
+              <input type="number" step="any" value="${cell.value}" ${cell.auto ? 'readonly' : ''} title="${escapeHtml(cell.title)}"
                 data-row="${rowIdx}" data-month="${mIdx}"
-                onchange="updateKPIMonth('${k.id}', ${mIdx}, this.value)"
+                onchange="commitKPIInput(this, '${k.id}', ${mIdx})"
                 onkeydown="handleKPIEnterKey(event, ${rowIdx}, ${mIdx})"
                 placeholder="-"
-                class="kpi-input w-full min-w-[54px] px-1.5 py-1.5 rounded-lg border border-transparent hover:border-teal-200 focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-200 bg-slate-50/70 text-right font-semibold tabular-nums text-[11px] outline-none transition" />
+                class="${KPI_INPUT_CLASS}${cell.tone}" />
             </td>
           `;
         }).join('')}
@@ -3067,7 +3115,7 @@ function renderKPIEntryTable() {
           ${ev.actual !== null ? formatNumber(ev.actual, k.unit) : '-'}
         </td>
         <td class="py-2 px-2 text-center bg-sky-50/40" id="status-${k.id}">
-          ${getStatusBadge(ev.status, ev.status === 'none' ? null : (k.direction === 'zero' ? (ev.actual === 0 ? 'ผ่าน (0)' : 'เกิดเหตุ') : Math.round(ev.pct) + '%'))}
+          ${buildKPIStatusHTML(k, ev)}
         </td>
         <td class="py-2 px-2 text-center bg-sky-50/40">
           <div class="flex items-center justify-center gap-1">
@@ -3090,30 +3138,65 @@ function handleKPIEnterKey(e, rowIdx, mIdx) {
   if (e.key === 'Enter') {
     e.preventDefault();
     e.target.blur();
+    if (!document.getElementById('modal-confirm').classList.contains('hidden')) return; // กำลังถามยืนยันค่าผิดปกติ
     const next = document.querySelector(`input[data-row="${rowIdx + 1}"][data-month="${mIdx}"]`);
     if (next) next.focus();
   }
 }
 
-function updateKPIMonth(kpiId, monthIdx, rawVal) {
+function commitKPIInput(input, kpiId, monthIdx) {
+  if (input.validity.badInput) {
+    showToast('ตัวเลขไม่ถูกต้อง ช่องนี้ยังไม่ถูกบันทึก', 'warning');
+    input.value = '';
+    refreshKPIRow(kpiId);
+    return;
+  }
+  updateKPIMonth(kpiId, monthIdx, input.value);
+}
+
+/* confirmed = ผู้ใช้กดยืนยันค่าที่ระบบเตือนว่าผิดปกติแล้ว */
+function updateKPIMonth(kpiId, monthIdx, rawVal, confirmed = false) {
   const kpi = appData.kpis.find(k => k.id === kpiId);
   if (!kpi) return;
-  if (!Array.isArray(kpi.monthly)) kpi.monthly = Array(12).fill(null);
+  if (getDerivedMonthly(kpi)[monthIdx] !== null) { refreshKPIRow(kpiId); return; }
   const trimmed = String(rawVal ?? '').trim();
-  kpi.monthly[monthIdx] = trimmed === '' ? null : parseFloat(trimmed);
+  const val = trimmed === '' ? null : parseFloat(trimmed);
+  if (Number.isNaN(val)) { refreshKPIRow(kpiId); return; }
+
+  const issue = checkKPIValue(kpi, val);
+  if (issue && !confirmed) {
+    openConfirm(
+      'ตรวจสอบตัวเลขก่อนบันทึก',
+      `${kpi.name} เดือน ${MONTHS_TH[monthIdx]} = ${val.toLocaleString('th-TH', { maximumFractionDigits: 4 })} ${kpi.unit || ''}: ${issue.message} ถ้ากดยกเลิก ช่องนี้จะกลับเป็นค่าเดิม`,
+      'ยืนยันค่านี้',
+      () => updateKPIMonth(kpiId, monthIdx, val, true),
+      'fa-triangle-exclamation', 'rose',
+      () => refreshKPIRow(kpiId)
+    );
+    return;
+  }
+
+  if (!Array.isArray(kpi.monthly)) kpi.monthly = Array(12).fill(null);
+  kpi.monthly[monthIdx] = val;
+  const marks = { ...kpi.confirmedMonths };
+  if (issue) marks[monthIdx] = val; else delete marks[monthIdx];
+  kpi.confirmedMonths = marks;
   saveData('อัปเดต KPI แล้ว');
 
-  const ev = evaluateKPI(kpi, 'YTD');
-  const ytdEl = document.getElementById(`ytd-${kpiId}`);
-  const stEl = document.getElementById(`status-${kpiId}`);
-  if (ytdEl) ytdEl.textContent = ev.actual !== null ? formatNumber(ev.actual, kpi.unit) : '-';
-  if (stEl) stEl.innerHTML = getStatusBadge(ev.status, ev.status === 'none' ? null : (kpi.direction === 'zero' ? (ev.actual === 0 ? 'ผ่าน (0)' : 'เกิดเหตุ') : Math.round(ev.pct) + '%'));
-  const valText = (kpi.monthly[monthIdx] === null || Number.isNaN(kpi.monthly[monthIdx])) ? 'ล้างค่า' : String(kpi.monthly[monthIdx]);
-  logBackendActivity('UPDATE_KPI_MONTH', 'KPI', kpi.id, `${kpi.name} (${kpi.dept}) • ${MONTHS_TH[monthIdx]} = ${valText}`, {
+  refreshKPIRow(kpiId);
+  appData.kpis.filter(getDerivedInfo).forEach(k => refreshKPIRow(k.id));
+  renderKPIEntryStats([...document.querySelectorAll('tr[data-kpi-row]')].map(tr => appData.kpis.find(k => k.id === tr.dataset.kpiRow)).filter(Boolean));
+  logBackendActivity('UPDATE_KPI_MONTH', 'KPI', kpi.id, `${kpi.name} (${kpi.dept}) • ${MONTHS_TH[monthIdx]} = ${val === null ? 'ล้างค่า' : val}`, {
     debounceKey: `KPI_${kpi.id}_${monthIdx}`,
     delay: 700
   });
-  queueGSheetKPIUpsert(kpi, `${MONTHS_TH[monthIdx]} = ${kpi.monthly[monthIdx] === null ? '-' : kpi.monthly[monthIdx]}`, false);
+  queueGSheetKPIUpsert(kpi, `${MONTHS_TH[monthIdx]} = ${val === null ? '-' : val}`, false);
+}
+
+/* ยืนยันค่าผิดปกติที่บันทึกไว้ก่อนหน้านี้ */
+function reviewKPIMonth(kpiId, monthIdx) {
+  const kpi = appData.kpis.find(k => k.id === kpiId);
+  if (kpi) updateKPIMonth(kpiId, monthIdx, kpi.monthly?.[monthIdx]);
 }
 
 function openAddKPIModal() {
@@ -3130,6 +3213,7 @@ function openAddKPIModal() {
   document.getElementById('kpi-baseline').value = '';
   document.getElementById('kpi-is-revenue').checked = false;
   document.getElementById('kpi-is-cost').checked = false;
+  renderAlignmentPicker('kpi-align-list', 'kpi-align', [], false);
   openModal('modal-kpi');
 }
 
@@ -3149,6 +3233,7 @@ function openEditKPIModal(id) {
   document.getElementById('kpi-baseline').value = k.baseline || '';
   document.getElementById('kpi-is-revenue').checked = Boolean(k.isRevenue);
   document.getElementById('kpi-is-cost').checked = Boolean(k.isCostSaving);
+  renderAlignmentPicker('kpi-align-list', 'kpi-align', getKPIAlignCodes(k), false);
   openModal('modal-kpi');
 }
 
@@ -3166,7 +3251,8 @@ function saveKPIForm(e) {
     weight: parseFloat(document.getElementById('kpi-weight').value) || 0,
     baseline: document.getElementById('kpi-baseline').value.trim() || '-',
     isRevenue: document.getElementById('kpi-is-revenue').checked,
-    isCostSaving: document.getElementById('kpi-is-cost').checked
+    isCostSaving: document.getElementById('kpi-is-cost').checked,
+    alignCodes: getCheckedValues('kpi-align')
   };
   if (id) {
     const idx = appData.kpis.findIndex(k => k.id === id);
@@ -3198,6 +3284,7 @@ function deleteKPI(id) {
     saveData('ลบ KPI แล้ว');
     logBackendActivity('DELETE_KPI', 'KPI', id, `ลบ KPI: ${k.name} (${k.dept})`);
     enqueueGSheetRequest('deleteKPI', { kpiId: id, kpiName: k.name, detail: `ลบ KPI แผนก ${k.dept}` });
+    queueGSheetDerivedUpserts();
     updateNavCounts();
     renderKPIEntrySection();
     showToast('ลบ KPI เรียบร้อยแล้ว');
@@ -3208,18 +3295,21 @@ function openClearMonthlyModal() {
   const scopeLabel = currentKPIEntryDept === 'ALL' ? 'ทุกแผนกทั้งหมด' : `แผนก ${currentKPIEntryDept}`;
   openConfirm(
     'ล้างตัวเลขรายเดือน?',
-    `ระบบจะล้างเฉพาะตัวเลขในช่อง ม.ค.–ธ.ค. ของ${scopeLabel} เพื่อเริ่มกรอกข้อมูลจริง (ชื่อ KPI และเป้าหมายจะยังคงอยู่ครบ)`,
+    `ระบบจะล้างเฉพาะตัวเลขในช่อง ม.ค.–ธ.ค. ของ${scopeLabel} เพื่อเริ่มกรอกข้อมูลจริง (ชื่อ KPI และเป้าหมายจะยังคงอยู่ครบ ส่วน KPI ระดับฝ่ายที่คำนวณอัตโนมัติจะเปลี่ยนตามข้อมูลแผนก)`,
     'ล้างตัวเลข',
     () => {
       const deptScope = currentKPIEntryDept;
       appData.kpis.forEach(k => {
         if (deptScope === 'ALL' || k.dept === deptScope) {
           k.monthly = Array(12).fill(null);
+          k.confirmedMonths = {};
         }
       });
       saveData('ล้างตัวเลขรายเดือนแล้ว');
       logBackendActivity('CLEAR_MONTHLY', 'KPI', deptScope, `ล้างตัวเลขรายเดือน (${scopeLabel})`);
       enqueueGSheetRequest('clearKPIMonthly', { dept: deptScope, detail: `ล้างตัวเลขรายเดือน (${scopeLabel})` });
+      gsheetDerivedSent = {};
+      queueGSheetDerivedUpserts();
       renderKPIEntryTable();
       showToast('ล้างตัวเลขรายเดือนเรียบร้อยแล้ว พร้อมกรอกข้อมูลจริง');
     }
@@ -3314,6 +3404,7 @@ function getFilteredActionPlans() {
 }
 
 function renderActionPlans() {
+  updateBackButton('ap-back-label', document.getElementById('ap-filter-dept')?.value);
   const list = getFilteredActionPlans();
   const total = list.length;
   const avgProg = total ? Math.round(list.reduce((s, a) => s + (Number(a.progress) || 0), 0) / total) : 0;
@@ -3513,6 +3604,15 @@ function buildExpandedTimelineHTML(ap) {
   `;
 }
 
+function buildAPLinksHTML(ap) {
+  const kpis = getAPKPIs(ap).map(k => `<span title="${escapeHtml(k.name)}">${escapeHtml(k.id)}</span>`);
+  const dims = HOSPITAL_ALIGNMENT.filter(i => getAPAlignCodes(ap).includes(i.code)).map(i => `<span title="${escapeHtml(i.hospKpi)}">${i.code}</span>`);
+  if (!kpis.length && !dims.length) return '<div class="text-[11px] text-slate-400 mt-1"><i class="fa-solid fa-link-slash mr-1"></i>ยังไม่ได้เชื่อมโยง KPI หรือด้าน Alignment</div>';
+  return `<div class="text-[11px] text-slate-500 mt-1"><i class="fa-solid fa-link text-sky-500 mr-1"></i>${[
+    kpis.length ? `KPI: ${kpis.join(', ')}` : '', dims.length ? `Alignment: ${dims.join(', ')}` : ''
+  ].filter(Boolean).join(' • ')}</div>`;
+}
+
 function buildAPTableHTML(list) {
   if (list.length === 0) {
     return `<div class="surface-card rounded-3xl py-16 text-center text-slate-400 font-semibold text-sm">ไม่พบแผนงานตามเงื่อนไขที่กรอง</div>`;
@@ -3564,6 +3664,7 @@ function buildAPTableHTML(list) {
                       ${ap.isIT ? '<span class="px-1.5 py-0.5 rounded-md bg-violet-50 text-violet-700 border border-violet-200 text-[9px] font-bold"><i class="fa-solid fa-microchip mr-0.5"></i>IT</span>' : ''}
                     </div>
                     <div class="text-[11px] text-slate-600 mt-1"><strong>KR:</strong> ${escapeHtml(ap.kr || '-')}</div>
+                    ${buildAPLinksHTML(ap)}
                     ${ap.notes ? `<div class="text-[11px] text-slate-500 mt-1"><i class="fa-regular fa-comment-dots text-teal-500 mr-1"></i>${escapeHtml(ap.notes)}</div>` : ''}
                     <button type="button" onclick="toggleAPExpand('${ap.id}')"
                       class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold border transition ${
@@ -3775,6 +3876,15 @@ function toggleModalTimelineMonth() {
   if (wrap) wrap.classList.toggle('hidden', !cb?.checked);
 }
 
+/* รายการ KPI ในฟอร์มแผนงาน: ของแผนกที่เลือกและระดับฝ่าย รวมตัวที่เลือกไว้แล้ว */
+function renderAPKPIPicker(selected = getCheckedValues('ap-kpi')) {
+  const dept = document.getElementById('ap-dept').value;
+  const list = appData.kpis
+    .filter(k => k.dept === dept || k.dept === 'DIV' || selected.includes(k.id))
+    .sort((a, b) => (b.dept === dept) - (a.dept === dept));
+  document.getElementById('ap-kpi-list').innerHTML = buildCheckList('ap-kpi', list.map(k => ({ value: k.id, label: k.name })), selected);
+}
+
 function openActionPlanModal(id = null) {
   const mSel = document.getElementById('ap-log-month');
   if (mSel && mSel.options.length === 0) {
@@ -3802,6 +3912,8 @@ function openActionPlanModal(id = null) {
     document.getElementById('ap-flagship').checked = Boolean(ap.flagship);
     document.getElementById('ap-is-it').checked = Boolean(ap.isIT);
     document.getElementById('ap-notes').value = ap.notes || '';
+    renderAPKPIPicker(ap.kpiIds || []);
+    renderAlignmentPicker('ap-align-list', 'ap-align', getAPOwnAlignCodes(ap), true);
   } else {
     document.getElementById('modal-ap-title').innerHTML = '<i class="fa-solid fa-plus-circle"></i> เพิ่ม Action Plan ใหม่';
     document.getElementById('ap-id').value = '';
@@ -3819,6 +3931,8 @@ function openActionPlanModal(id = null) {
     document.getElementById('ap-flagship').checked = false;
     document.getElementById('ap-is-it').checked = false;
     document.getElementById('ap-notes').value = '';
+    renderAPKPIPicker([]);
+    renderAlignmentPicker('ap-align-list', 'ap-align', [], true);
   }
   openModal('modal-action-plan');
 }
@@ -3827,8 +3941,11 @@ function saveActionPlanForm(e) {
   e.preventDefault();
   const id = document.getElementById('ap-id').value.trim();
   const notes = document.getElementById('ap-notes').value.trim();
-  const prog = Math.max(0, Math.min(100, Number(document.getElementById('ap-progress').value) || 0));
-  const status = document.getElementById('ap-status').value;
+  // เสร็จสิ้น = 100% และ 100% = เสร็จสิ้น เหมือนการปรับในตาราง
+  let status = document.getElementById('ap-status').value;
+  let prog = Math.max(0, Math.min(100, Number(document.getElementById('ap-progress').value) || 0));
+  if (status === 'Completed') prog = 100;
+  else if (prog >= 100) status = 'Completed';
 
   const obj = {
     dept: document.getElementById('ap-dept').value,
@@ -3842,6 +3959,8 @@ function saveActionPlanForm(e) {
     progress: prog,
     flagship: document.getElementById('ap-flagship').checked,
     isIT: document.getElementById('ap-is-it').checked,
+    kpiIds: getCheckedValues('ap-kpi'),
+    alignCodes: getCheckedValues('ap-align'),
     notes
   };
 
@@ -3888,6 +4007,7 @@ function deleteActionPlan(id) {
     saveData('ลบ Action Plan แล้ว');
     logBackendActivity('DELETE_AP', 'ActionPlan', id, `ลบ Action Plan: ${ap.title} (${ap.dept})`);
     enqueueGSheetRequest('deleteAP', { apId: id, apTitle: ap.title, detail: `ลบ Action Plan แผนก ${ap.dept}` });
+    queueGSheetDerivedUpserts();
     updateNavCounts();
     renderActionPlans();
     showToast('ลบ Action Plan เรียบร้อยแล้ว');
@@ -3921,12 +4041,12 @@ function buildKPISheetAOA(includeData = true) {
   const headers = [
     'รหัส KPI', 'แผนก', 'มุมมอง BSC', 'ชื่อตัวชี้วัด (KPI)', 'เป้าหมาย 2570', 'หน่วยวัด',
     'ทิศทางเป้าหมาย', 'วิธีคำนวณ', 'น้ำหนักคะแนน', 'ปีฐาน 2569',
-    ...MONTHS_TH, 'ผล YTD', 'สถานะ', 'รายได้โครงการ', 'ผลประหยัดต้นทุน'
+    ...MONTHS_TH, 'ผล YTD', 'สถานะ', 'รายได้โครงการ', 'ผลประหยัดต้นทุน', 'ด้าน Alignment'
   ];
   const rows = appData.kpis.map(k => {
     const ev = evaluateKPI(k, 'YTD');
     const months = includeData
-      ? Array.from({ length: 12 }, (_, i) => (k.monthly?.[i] !== null && k.monthly?.[i] !== undefined ? k.monthly[i] : ''))
+      ? getEffectiveMonthly(k).map(v => v ?? '')
       : Array(12).fill('');
     return [
       k.id, k.dept, k.bsc, k.name, k.target, k.unit || '',
@@ -3936,7 +4056,8 @@ function buildKPISheetAOA(includeData = true) {
       includeData && ev.actual !== null ? ev.actual : '',
       includeData ? ev.status : '',
       k.isRevenue ? 'Yes' : 'No',
-      k.isCostSaving ? 'Yes' : 'No'
+      k.isCostSaving ? 'Yes' : 'No',
+      getKPIAlignCodes(k).join(', ')
     ];
   });
   return [headers, ...rows];
@@ -3946,7 +4067,7 @@ function buildAPSheetAOA(includeProgress = true) {
   const headers = [
     'รหัสแผนงาน', 'แผนก', 'กลยุทธ์', 'ชื่อโครงการ / Action Plan', 'ผลลัพธ์ (Key Result)',
     'ผู้รับผิดชอบ', 'ช่วงเวลา', 'ความสำคัญ', 'สถานะ', 'ความคืบหน้า (%)',
-    'Flagship', 'IT/Digital', 'หมายเหตุ / ความคืบหน้าล่าสุด'
+    'Flagship', 'IT/Digital', 'หมายเหตุ / ความคืบหน้าล่าสุด', 'KPI ที่เกี่ยวข้อง', 'ด้าน Alignment'
   ];
   const rows = appData.actionPlans.map(a => [
     a.id, a.dept, a.strategy, a.title, a.kr || '', a.owner || '', a.quarter || 'Q1-Q4', a.priority || 'High',
@@ -3954,7 +4075,9 @@ function buildAPSheetAOA(includeProgress = true) {
     includeProgress ? Number(a.progress) || 0 : 0,
     a.flagship ? 'Yes' : 'No',
     a.isIT ? 'Yes' : 'No',
-    includeProgress ? (a.notes || '') : ''
+    includeProgress ? (a.notes || '') : '',
+    getAPKPIs(a).map(k => k.id).join(', '),
+    getAPAlignCodes(a).join(', ')
   ]);
   return [headers, ...rows];
 }
@@ -4051,15 +4174,18 @@ function exportFullWorkbookXLSX() {
     ['2. ActionPlan_2570', 'แผนงานตามกลยุทธ์ S1–S6, ช่วงเวลา Q1–Q4, สถานะ Not Started / In Progress / At Risk / Completed'],
     ['3. Timeline_Logs', 'บันทึกความคืบหน้ารายเดือนย้อนหลังของแต่ละแผนงาน'],
     ['4. Hospital_Alignment_11', 'ตารางสรุปเชื่อมโยงเป้าหมายโรงพยาบาล 11 ด้าน (สำหรับนำเสนอผู้บริหาร)'],
-    ['5. รหัสแผนก', 'DIV, PHA, LAB, XRY, PHT, NUT']
+    ['5. Activity_Log', `ประวัติการแก้ไขในเบราว์เซอร์นี้ (ล่าสุดไม่เกิน ${ACTIVITY_LOG_MAX} รายการ)`],
+    ['6. รหัสแผนก', 'DIV, PHA, LAB, XRY, PHT, NUT']
   ];
   XLSX.utils.book_append_sheet(wb, makeSheet(buildKPISheetAOA(true), [12, 8, 18, 42, 14, 10, 12, 10, 10, 18, ...Array(12).fill(10), 12, 10, 13, 14]), 'KPI_2570');
   XLSX.utils.book_append_sheet(wb, makeSheet(buildAPSheetAOA(true), [11, 8, 8, 38, 36, 22, 11, 11, 14, 14, 10, 10, 42]), 'ActionPlan_2570');
   XLSX.utils.book_append_sheet(wb, makeSheet(buildTimelineSheetAOA(), [16, 11, 8, 34, 8, 12, 13, 13, 22, 48]), 'Timeline_Logs');
   XLSX.utils.book_append_sheet(wb, makeSheet(buildAlignmentSheetAOA(period), [8, 8, 16, 30, 16, 44, 16, 16, 22, 11, 16, 10, 14, 12, 15, 50, 56, 48]), 'Hospital_Alignment_11');
+  const logs = getActivityLogs().map(l => [new Date(l.at).toLocaleString('th-TH'), l.author, l.action, l.entityType, l.entityId, l.detail]);
+  XLSX.utils.book_append_sheet(wb, makeSheet([['วันเวลา', 'ผู้บันทึก', 'การดำเนินการ', 'หมวดข้อมูล', 'รหัส/รายการ', 'รายละเอียด'], ...logs], [22, 24, 20, 14, 18, 70]), 'Activity_Log');
   XLSX.utils.book_append_sheet(wb, makeSheet(guide, [24, 90]), 'คำแนะนำ');
   XLSX.writeFile(wb, `MedSupport_2027_FullData_${new Date().toISOString().slice(0, 10)}.xlsx`);
-  showToast('ส่งออกสมุดงาน Excel ครบ 5 ชีตเรียบร้อยแล้ว');
+  showToast('ส่งออกสมุดงาน Excel ครบ 6 ชีตเรียบร้อยแล้ว');
 }
 
 function exportKPIsToCSV() {
@@ -4090,13 +4216,21 @@ function importAllJSON(event) {
     try {
       const parsed = JSON.parse(ev.target.result);
       if (!Array.isArray(parsed.kpis) || !Array.isArray(parsed.actionPlans)) throw new Error('Invalid format');
-      appData = { kpis: parsed.kpis, actionPlans: parsed.actionPlans };
-      saveData('กู้คืน JSON แล้ว');
-      logBackendActivity('IMPORT_JSON', 'System', 'backup-json', `นำเข้าข้อมูลจากไฟล์ JSON (KPI ${appData.kpis.length}, Action Plan ${appData.actionPlans.length})`);
-      pushAllToGSheet(false, 'กู้คืนข้อมูลจากไฟล์ JSON');
-      updateNavCounts();
-      switchMainTab(currentMainTab);
-      showToast('กู้คืนข้อมูลจากไฟล์ JSON เรียบร้อยแล้ว');
+      const next = normalizeData(parsed);
+      openConfirm(
+        'กู้คืนข้อมูลจากไฟล์นี้?',
+        `ข้อมูลปัจจุบัน (KPI ${appData.kpis.length}, แผนงาน ${appData.actionPlans.length}) จะถูกแทนที่ด้วยข้อมูลในไฟล์ (KPI ${next.kpis.length}, แผนงาน ${next.actionPlans.length}) เรียกคืนไม่ได้ ควรกดสำรองข้อมูลไว้ก่อน`,
+        'แทนที่ข้อมูล',
+        () => {
+          appData = { kpis: next.kpis, actionPlans: next.actionPlans };
+          saveData('กู้คืน JSON แล้ว');
+          logBackendActivity('IMPORT_JSON', 'System', 'backup-json', `นำเข้าข้อมูลจากไฟล์ JSON (KPI ${appData.kpis.length}, Action Plan ${appData.actionPlans.length})`);
+          pushAllToGSheet(false, 'กู้คืนข้อมูลจากไฟล์ JSON');
+          updateNavCounts();
+          switchMainTab(currentMainTab);
+          showToast('กู้คืนข้อมูลจากไฟล์ JSON เรียบร้อยแล้ว');
+        }
+      );
     } catch (_) {
       showToast('ไฟล์ JSON ไม่ถูกต้อง กรุณาตรวจสอบไฟล์สำรอง', 'error');
     }
@@ -4162,6 +4296,54 @@ function renderGSheetLogs() {
       <span class="text-[10px] text-slate-400 tabular-nums shrink-0">${escapeHtml(l.time)}</span>
     </div>
   `).join('');
+}
+
+/* จำการตั้งค่าไว้ในเบราว์เซอร์นี้ enabled = เชื่อมต่อให้อัตโนมัติเมื่อเปิดหน้า */
+function saveGSheetConfig(enabled) {
+  try { localStorage.setItem(GSHEET_CONFIG_KEY, JSON.stringify({ ...gsheetConfig, enabled })); } catch (_) {}
+}
+function loadGSheetConfig() {
+  try {
+    const c = JSON.parse(localStorage.getItem(GSHEET_CONFIG_KEY));
+    if (!c || !isValidGSheetUrl(c.webAppUrl)) return true;
+    gsheetConfig = {
+      sheetName: String(c.sheetName || DEFAULT_GSHEET_CONFIG.sheetName), webAppUrl: c.webAppUrl,
+      autoSync: Boolean(c.autoSync), pollSeconds: Number(c.pollSeconds) || 0
+    };
+    gsheetState.sheetName = gsheetConfig.sheetName;
+    return c.enabled !== false;
+  } catch (_) { return true; }
+}
+
+/* ข้อมูลในเครื่องที่ยังไม่ขึ้น Sheet ต้องไม่ถูกทับด้วยการดึงอัตโนมัติ */
+let gsheetInSync = false; // รอบนี้เคยตรงกับ Sheet ทั้งชุดแล้ว (ดึงหรือส่งทั้งหมดสำเร็จ)
+function hasGSheetUnsynced() {
+  try { return Boolean(localStorage.getItem(GSHEET_DIRTY_KEY)); } catch (_) { return true; }
+}
+function markGSheetInSync() {
+  gsheetInSync = true;
+  try { localStorage.removeItem(GSHEET_DIRTY_KEY); } catch (_) {}
+}
+
+/* รับข้อมูลจาก Sheet โดยคงฟิลด์ที่ Sheet ไม่มี (โค้ด Code.gs รุ่นเก่า) และค่าระดับฝ่ายที่กรอกเองไว้ */
+function applyGSheetData(res) {
+  const src = normalizeData({ kpis: res.kpis || [], actionPlans: res.actionPlans || [] });
+  const keep = (next, old, fields) => {
+    if (old) fields.forEach(f => { if (next[f] === undefined && old[f] !== undefined) next[f] = old[f]; });
+    return next;
+  };
+  const oldKPIs = new Map(appData.kpis.map(k => [k.id, k]));
+  const oldAPs = new Map(appData.actionPlans.map(a => [a.id, a]));
+  if (src.actionPlans.length) appData.actionPlans = src.actionPlans.map(a => keep(a, oldAPs.get(a.id), ['kpiIds', 'alignCodes', 'progressByMonth']));
+  if (src.kpis.length) {
+    appData.kpis = src.kpis.map(k => keep(k, oldKPIs.get(k.id), ['alignCodes', 'confirmedMonths']));
+    // ช่องที่คำนวณอัตโนมัติใน Sheet เป็นผลคำนวณ ไม่ใช่ค่าที่กรอกเอง จึงไม่นำมาทับค่าที่กรอกไว้
+    appData.kpis.filter(getDerivedInfo).forEach(k => {
+      const old = oldKPIs.get(k.id);
+      const derived = getDerivedMonthly(k);
+      k.monthly = k.monthly.map((v, m) => derived[m] === null ? v : (old?.monthly?.[m] ?? null));
+    });
+  }
 }
 
 function updateGSheetNamePreview(val) {
@@ -4269,6 +4451,7 @@ function switchGSheetTab(tab) {
 function updateGSheetPrefs() {
   gsheetConfig.autoSync = Boolean(document.getElementById('gs-autosync-checkbox')?.checked);
   gsheetConfig.pollSeconds = Number(document.getElementById('gs-poll-select')?.value) || 0;
+  if (gsheetConfig.webAppUrl) saveGSheetConfig(gsheetState.connected);
   restartGSheetPolling();
   updateGSheetUI();
 }
@@ -4284,7 +4467,7 @@ function restartGSheetPolling() {
         const el = document.getElementById(id);
         return el && !el.classList.contains('hidden');
       });
-      if (tag === 'input' || tag === 'textarea' || tag === 'select' || anyModalOpen || gsheetProcessing) return;
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || anyModalOpen || gsheetProcessing || hasGSheetUnsynced()) return;
       pullFromGSheet(true);
     }, sec * 1000);
   }
@@ -4343,6 +4526,9 @@ async function connectGSheetFromForm() {
     gsheetState.sheetId = res.sheetId || '';
     gsheetState.sheetUrl = res.sheetUrl || '';
     gsheetState.sheetName = res.sheetName || nameInput;
+    saveGSheetConfig(true);
+    gsheetInSync = false;
+    markGSheetUnsynced(); // ข้อมูลในเครื่องกับใน Sheet ยังไม่ได้เทียบกัน ห้ามดึงทับจนกว่าผู้ใช้จะเลือก
     gsheetState.lastSyncAt = Date.now();
     addGSheetLog('เชื่อมต่อ', `เชื่อมต่อไฟล์ "${gsheetState.sheetName}" สำเร็จ (KPI ${res.counts?.kpis || 0}, แผนงาน ${res.counts?.actionPlans || 0})`, true);
     restartGSheetPolling();
@@ -4354,7 +4540,7 @@ async function connectGSheetFromForm() {
       showToast('เชื่อมต่อสำเร็จ! กำลังส่งข้อมูลชุดเริ่มต้นขึ้น Google Sheet...');
       await pushAllToGSheet(false, 'ส่งข้อมูลตั้งต้นขึ้นไฟล์ใหม่');
     } else {
-      showToast(`เชื่อมต่อ "${gsheetState.sheetName}" เรียบร้อยแล้ว`);
+      showToast(`เชื่อมต่อ "${gsheetState.sheetName}" แล้ว กรุณาเลือก "บันทึกข้อมูลทั้งหมดขึ้น Sheet" หรือ "ดึงข้อมูลจาก Sheet"`);
     }
   } catch (err) {
     gsheetState.connected = false;
@@ -4379,6 +4565,7 @@ function disconnectGSheet() {
       gsheetState.sheetUrl = '';
       gsheetState.lastError = '';
       gsheetQueue = [];
+      saveGSheetConfig(false);
       if (gsheetPollTimer) { clearInterval(gsheetPollTimer); gsheetPollTimer = null; }
       addGSheetLog('ตัดการเชื่อมต่อ', 'หยุดการซิงค์กับ Google Sheet แล้ว', true);
       updateGSheetUI();
@@ -4392,7 +4579,8 @@ function buildKPIPayload(kpi) {
   const statusText = ev.status === 'green' ? 'บรรลุเป้า' : ev.status === 'yellow' ? 'เฝ้าระวัง' : ev.status === 'red' ? 'ต่ำกว่าเป้า' : 'รอข้อมูล';
   return {
     ...kpi,
-    monthly: Array.from({ length: 12 }, (_, i) => (kpi.monthly?.[i] !== null && kpi.monthly?.[i] !== undefined && kpi.monthly?.[i] !== '' ? Number(kpi.monthly[i]) : '')),
+    monthly: getEffectiveMonthly(kpi).map(v => isFilled(v) ? Number(v) : ''),
+    alignCodes: getKPIAlignCodes(kpi),
     ytd: ev.actual !== null ? ev.actual : '',
     statusText
   };
@@ -4409,11 +4597,34 @@ function enqueueGSheetRequest(action, payload = {}, quiet = false) {
   processGSheetQueue();
 }
 
+/* KPI ระดับฝ่ายเปลี่ยนตามข้อมูลแผนก/แผนงาน ส่งเฉพาะตัวที่ค่าเปลี่ยนจริง */
+let gsheetDerivedSent = {};
+function queueGSheetDerivedUpserts() {
+  if (!gsheetState.connected || !gsheetConfig.autoSync) return;
+  clearTimeout(gsheetDebounceTimers.DERIVED);
+  gsheetDebounceTimers.DERIVED = setTimeout(() => {
+    delete gsheetDebounceTimers.DERIVED;
+    appData.kpis.filter(getDerivedInfo).forEach(k => {
+      const payload = buildKPIPayload(k);
+      const sig = JSON.stringify([payload.monthly, payload.ytd]);
+      if (gsheetDerivedSent[k.id] === sig) return;
+      gsheetDerivedSent[k.id] = sig;
+      enqueueGSheetRequest('upsertKPI', { kpi: payload, detail: 'คำนวณอัตโนมัติจากข้อมูลแผนก' }, true);
+    });
+    finishGSheetSync();
+  }, 900);
+}
+function finishGSheetSync() {
+  if (gsheetInSync && !gsheetProcessing && gsheetQueue.length === 0 && Object.keys(gsheetDebounceTimers).length === 0) markGSheetInSync();
+}
+
 function queueGSheetKPIUpsert(kpi, detail = '', immediate = false) {
   if (!gsheetState.connected || !gsheetConfig.autoSync || !kpi) return;
+  queueGSheetDerivedUpserts();
   const key = `KPI_${kpi.id}`;
   if (gsheetDebounceTimers[key]) { clearTimeout(gsheetDebounceTimers[key]); delete gsheetDebounceTimers[key]; }
   const send = () => {
+    delete gsheetDebounceTimers[key];
     const latest = appData.kpis.find(k => k.id === kpi.id) || kpi;
     enqueueGSheetRequest('upsertKPI', { kpi: buildKPIPayload(latest), detail }, true);
   };
@@ -4423,9 +4634,11 @@ function queueGSheetKPIUpsert(kpi, detail = '', immediate = false) {
 
 function queueGSheetAPUpsert(ap, detail = '', immediate = false) {
   if (!gsheetState.connected || !gsheetConfig.autoSync || !ap) return;
+  queueGSheetDerivedUpserts();
   const key = `AP_${ap.id}`;
   if (gsheetDebounceTimers[key]) { clearTimeout(gsheetDebounceTimers[key]); delete gsheetDebounceTimers[key]; }
   const send = () => {
+    delete gsheetDebounceTimers[key];
     const latest = appData.actionPlans.find(a => a.id === ap.id) || ap;
     enqueueGSheetRequest('upsertAP', { ap: latest, detail }, true);
   };
@@ -4450,6 +4663,7 @@ async function processGSheetQueue() {
       const msg = job.payload.detail || `ดำเนินการ ${job.action} สำเร็จ`;
       addGSheetLog('ซิงค์อัตโนมัติ', msg, true);
     } catch (err) {
+      gsheetInSync = false; // มีรายการที่ส่งไม่สำเร็จ ต้องส่งทั้งหมดใหม่ก่อนจึงจะดึงอัตโนมัติได้
       gsheetState.status = 'error';
       gsheetState.lastError = err.message;
       addGSheetLog('ซิงค์ผิดพลาด', `${job.action}: ${err.message}`, false);
@@ -4458,6 +4672,7 @@ async function processGSheetQueue() {
   }
 
   gsheetProcessing = false;
+  finishGSheetSync();
   if (gsheetState.status !== 'error') gsheetState.status = gsheetState.connected ? 'connected' : 'disconnected';
   updateGSheetUI();
 }
@@ -4472,6 +4687,7 @@ async function pushAllToGSheet(showFeedback = true, reason = 'บันทึก
   }
   gsheetState.status = 'syncing';
   updateGSheetUI();
+  const snapshot = JSON.stringify(appData);
   try {
     const res = await gsheetFetchPOST({
       action: 'syncAll',
@@ -4483,6 +4699,8 @@ async function pushAllToGSheet(showFeedback = true, reason = 'บันทึก
     gsheetState.lastSyncAt = Date.now();
     gsheetState.status = 'connected';
     gsheetState.lastError = '';
+    gsheetInSync = true;
+    if (snapshot === JSON.stringify(appData)) markGSheetInSync();
     if (res.sheetUrl) gsheetState.sheetUrl = res.sheetUrl;
     if (res.sheetName) gsheetState.sheetName = res.sheetName;
     addGSheetLog('บันทึกทั้งหมด', `อัปเดต "${gsheetState.sheetName}" เรียบร้อย (KPI ${appData.kpis.length} • แผนงาน ${appData.actionPlans.length})`, true);
@@ -4518,18 +4736,17 @@ async function pullFromGSheet(silent = false) {
   if (!silent) { gsheetState.status = 'syncing'; updateGSheetUI(); }
   try {
     const res = await gsheetFetchGET('getAll');
-    if (Array.isArray(res.kpis) && res.kpis.length > 0) appData.kpis = res.kpis;
-    if (Array.isArray(res.actionPlans) && res.actionPlans.length > 0) appData.actionPlans = res.actionPlans;
+    if (silent && hasGSheetUnsynced()) return; // ผู้ใช้แก้ข้อมูลระหว่างรอ
+    applyGSheetData(res);
     if (res.sheetUrl) gsheetState.sheetUrl = res.sheetUrl;
     if (res.sheetName) gsheetState.sheetName = res.sheetName;
     gsheetState.lastSyncAt = Date.now();
     gsheetState.status = 'connected';
     gsheetState.lastError = '';
     saveData('ดึงจาก Google Sheet แล้ว');
+    markGSheetInSync();
     updateNavCounts();
-    if (currentMainTab === 'dashboard') renderDashboard();
-    else if (currentMainTab === 'kpi-entry') renderKPIEntrySection();
-    else if (currentMainTab === 'action-plan') renderActionPlans();
+    renderCurrentTab();
     addGSheetLog('ดึงข้อมูล', `โหลดจาก "${gsheetState.sheetName}" แล้ว (KPI ${appData.kpis.length} • แผนงาน ${appData.actionPlans.length})`, true);
     if (!silent) showToast(`ดึงข้อมูลล่าสุดจาก "${gsheetState.sheetName}" สำเร็จ`);
   } catch (err) {
@@ -4577,8 +4794,8 @@ function getAppsScriptCode(sheetName) {
     "var PROP_SHEET_ID = 'MED_SUPPORT_SHEET_ID_2027';",
     "var MONTHS_TH = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];",
     '',
-    "var KPI_HEADERS = ['รหัส KPI','แผนก','มุมมอง BSC','ชื่อตัวชี้วัด (KPI)','เป้าหมาย 2570','หน่วยวัด','ทิศทางเป้าหมาย','วิธีคำนวณ','น้ำหนักคะแนน','ปีฐาน 2569','ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.','ผล YTD','สถานะ','รายได้โครงการ','ผลประหยัดต้นทุน'];",
-    "var AP_HEADERS = ['รหัสแผนงาน','แผนก','กลยุทธ์','ชื่อโครงการ / Action Plan','ผลลัพธ์ (Key Result)','ผู้รับผิดชอบ','ช่วงเวลา','ความสำคัญ','สถานะ','ความคืบหน้า (%)','Flagship','IT/Digital','หมายเหตุ / ความคืบหน้าล่าสุด'];",
+    "var KPI_HEADERS = ['รหัส KPI','แผนก','มุมมอง BSC','ชื่อตัวชี้วัด (KPI)','เป้าหมาย 2570','หน่วยวัด','ทิศทางเป้าหมาย','วิธีคำนวณ','น้ำหนักคะแนน','ปีฐาน 2569','ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.','ผล YTD','สถานะ','รายได้โครงการ','ผลประหยัดต้นทุน','ด้าน Alignment','ค่าที่ยืนยันแล้ว'];",
+    "var AP_HEADERS = ['รหัสแผนงาน','แผนก','กลยุทธ์','ชื่อโครงการ / Action Plan','ผลลัพธ์ (Key Result)','ผู้รับผิดชอบ','ช่วงเวลา','ความสำคัญ','สถานะ','ความคืบหน้า (%)','Flagship','IT/Digital','หมายเหตุ / ความคืบหน้าล่าสุด','KPI ที่เกี่ยวข้อง','ด้าน Alignment','ความคืบหน้ารายเดือน'];",
     "var TL_HEADERS = ['รหัสบันทึก','รหัสแผนงาน','แผนก','ชื่อโครงการ / Action Plan','เดือน','วันที่บันทึก','สถานะ','ความคืบหน้า (%)','ผู้บันทึก','รายละเอียดความคืบหน้า'];",
     "var ALIGN_HEADERS = ['ลำดับ','รหัส','มุมมอง BSC','Hospital KPI 2027','เป้าหมาย รพ.','บทบาทและเป้าหมายฝ่ายสนับสนุนฯ','น้ำหนัก BSC','ประเภทพิเศษ','แผนกหลัก','KPI อ้างอิง','ผลจริงล่าสุด','สถานะหลัก','จำนวน KPI เชื่อมโยง','ผ่านเป้า (ตัว)','ยังไม่ผ่านเป้า (ตัว)','รายชื่อ KPI ที่ยังไม่ผ่านเป้า','กลไกการผลักดัน','ข้อสังเกตเชิงบริหาร'];",
     "var LOG_HEADERS = ['วันเวลา (ไทย)','ผู้บันทึก','การดำเนินการ','หมวดข้อมูล','รหัส/รายการ','รายละเอียด'];",
@@ -4616,11 +4833,14 @@ function getAppsScriptCode(sheetName) {
     '  if (!sh) {',
     '    sh = ss.insertSheet(tabName);',
     '  }',
+    '  if (sh.getMaxColumns() < headers.length) sh.insertColumnsAfter(sh.getMaxColumns(), headers.length - sh.getMaxColumns());',
     '  if (sh.getLastRow() === 0) {',
     '    sh.getRange(1, 1, 1, headers.length).setValues([headers]);',
     "    sh.getRange(1, 1, 1, headers.length).setFontWeight('bold').setFontColor('#FFFFFF').setBackground(bgColor || '#0f766e').setVerticalAlignment('middle');",
     '    sh.setRowHeight(1, 30);',
     '    sh.setFrozenRows(1);',
+    "  } else if (String(sh.getRange(1, headers.length).getValue()) !== headers[headers.length - 1]) {",
+    '    sh.getRange(1, 1, 1, headers.length).setValues([headers]);',
     '  }',
     '  return sh;',
     '}',
@@ -4679,6 +4899,25 @@ function getAppsScriptCode(sheetName) {
     'function yesNo_(b) { return b ? "Yes" : "No"; }',
     'function parseYesNo_(v) { var s = String(v || "").toLowerCase().trim(); return s === "yes" || s === "true" || s === "1" || s === "ใช่"; }',
     '',
+    '/** รายการรหัส: ว่าง = ไม่เคยกำหนด, none = กำหนดว่าไม่มี */',
+    "function listToCell_(a) { return Array.isArray(a) ? safeCell_(a.join(', ') || 'none') : ''; }",
+    'function cellToList_(v) {',
+    "  var s = String(v || '').trim();",
+    '  if (!s) return undefined;',
+    "  return s === 'none' ? [] : s.split(',').map(function(x) { return x.trim(); }).filter(String);",
+    '}',
+    '/** ค่าต่อเดือน เช่น "m0=5; m3=7" (m0 = ม.ค.) */',
+    'function mapToCell_(o) {',
+    "  return Object.keys(o || {}).map(function(k) { return 'm' + k + '=' + o[k]; }).join('; ');",
+    '}',
+    'function cellToMap_(v) {',
+    "  var s = String(v || '').trim();",
+    '  if (!s) return undefined;',
+    '  var out = {};',
+    "  s.split(';').forEach(function(p) { var x = p.trim().match(/^m(\\d+)=(.+)$/); if (x) out[x[1]] = Number(x[2]); });",
+    '  return out;',
+    '}',
+    '',
     'function kpiToRow_(k) {',
     '  var m = Array.isArray(k.monthly) ? k.monthly : [];',
     '  var months = [];',
@@ -4692,7 +4931,7 @@ function getAppsScriptCode(sheetName) {
     "    Number(k.weight) || 0, safeCell_(k.baseline || '-'),",
     '    months[0], months[1], months[2], months[3], months[4], months[5], months[6], months[7], months[8], months[9], months[10], months[11],',
     "    (k.ytd === null || k.ytd === undefined || k.ytd === '') ? '' : k.ytd,",
-    "    safeCell_(k.statusText || ''), yesNo_(k.isRevenue), yesNo_(k.isCostSaving)",
+    "    safeCell_(k.statusText || ''), yesNo_(k.isRevenue), yesNo_(k.isCostSaving), listToCell_(k.alignCodes), mapToCell_(k.confirmedMonths)",
     '  ];',
     '}',
     '',
@@ -4700,7 +4939,8 @@ function getAppsScriptCode(sheetName) {
     '  return [',
     "    safeCell_(a.id), safeCell_(a.dept || 'DIV'), safeCell_(a.strategy || 'S1'), safeCell_(a.title),",
     "    safeCell_(a.kr || '-'), safeCell_(a.owner || ''), safeCell_(a.quarter || 'Q1-Q4'), safeCell_(a.priority || 'High'),",
-    "    safeCell_(a.status || 'Not Started'), Number(a.progress) || 0, yesNo_(a.flagship), yesNo_(a.isIT), safeCell_(a.notes || '')",
+    "    safeCell_(a.status || 'Not Started'), Number(a.progress) || 0, yesNo_(a.flagship), yesNo_(a.isIT), safeCell_(a.notes || ''),",
+    "    listToCell_(a.kpiIds), listToCell_(a.alignCodes), mapToCell_(a.progressByMonth)",
     '  ];',
     '}',
     '',
@@ -4727,7 +4967,8 @@ function getAppsScriptCode(sheetName) {
     "        id: String(r[0] || ('KPI-' + i)), dept: String(r[1] || 'DIV'), bsc: String(r[2] || 'Financial'), name: String(r[3] || ''),",
     "        target: Number(r[4]) || 0, unit: String(r[5] || ''), direction: dirToCode_(r[6]), agg: String(r[7] || 'avg'),",
     "        weight: Number(r[8]) || 0, baseline: String(r[9] || '-'), monthly: monthly,",
-    '        isRevenue: parseYesNo_(r[24]), isCostSaving: parseYesNo_(r[25])',
+    '        isRevenue: parseYesNo_(r[24]), isCostSaving: parseYesNo_(r[25]),',
+    '        alignCodes: cellToList_(r[26]), confirmedMonths: cellToMap_(r[27])',
     '      });',
     '    }',
     '  }',
@@ -4762,6 +5003,7 @@ function getAppsScriptCode(sheetName) {
     "        kr: String(ar[4] || '-'), owner: String(ar[5] || ''), quarter: String(ar[6] || 'Q1-Q4'), priority: String(ar[7] || 'High'),",
     "        status: String(ar[8] || 'Not Started'), progress: Number(ar[9]) || 0,",
     "        flagship: parseYesNo_(ar[10]), isIT: parseYesNo_(ar[11]), notes: String(ar[12] || ''),",
+    '        kpiIds: cellToList_(ar[13]), alignCodes: cellToList_(ar[14]), progressByMonth: cellToMap_(ar[15]),',
     '        monthlyLogs: logsByAp[id] || []',
     '      });',
     '    }',
@@ -4913,16 +5155,23 @@ function getAppsScriptCode(sheetName) {
 }
 
 async function initGSheetIntegration() {
+  let autoConnect = loadGSheetConfig();
   try {
     const params = new URLSearchParams(window.location.search);
-    const paramUrl = params.get('sheetUrl');
+    const paramUrl = params.get('sheetUrl')?.trim();
     if (paramUrl && isValidGSheetUrl(paramUrl)) {
-      gsheetConfig.webAppUrl = paramUrl.trim();
+      autoConnect = true;
+      if (paramUrl !== gsheetConfig.webAppUrl) {
+        // เปลี่ยนไปใช้ Sheet อื่น: เก็บข้อมูลในเครื่องไว้ก่อน ให้ผู้ใช้เลือกเองว่าจะส่งหรือดึง
+        gsheetConfig.webAppUrl = paramUrl;
+        saveGSheetConfig(true);
+        if (appData.actionPlans.length || appData.kpis.some(k => (k.monthly || []).some(isFilled))) markGSheetUnsynced();
+      }
     }
   } catch (_) {}
   updateGSheetUI();
 
-  if (gsheetConfig.webAppUrl && isValidGSheetUrl(gsheetConfig.webAppUrl)) {
+  if (autoConnect && gsheetConfig.webAppUrl && isValidGSheetUrl(gsheetConfig.webAppUrl)) {
     gsheetState.status = 'syncing';
     updateGSheetUI();
     try {
@@ -4934,13 +5183,19 @@ async function initGSheetIntegration() {
       gsheetState.sheetName = res.sheetName || gsheetConfig.sheetName;
       gsheetState.lastSyncAt = Date.now();
       if ((res.counts?.kpis || 0) > 0 || (res.counts?.actionPlans || 0) > 0) {
-        const full = await gsheetFetchGET('getAll');
-        if (Array.isArray(full.kpis) && full.kpis.length > 0) appData.kpis = full.kpis;
-        if (Array.isArray(full.actionPlans) && full.actionPlans.length > 0) appData.actionPlans = full.actionPlans;
+        const full = hasGSheetUnsynced() ? null : await gsheetFetchGET('getAll');
+        if (full && !hasGSheetUnsynced()) {
+          applyGSheetData(full);
+          saveData('ดึงจาก Google Sheet แล้ว');
+          markGSheetInSync();
+          addGSheetLog('เชื่อมต่ออัตโนมัติ', `โหลดข้อมูลจาก "${gsheetState.sheetName}" เรียบร้อย`, true);
+        } else {
+          addGSheetLog('เชื่อมต่ออัตโนมัติ', 'ไม่ได้ดึงข้อมูล เพราะในเครื่องนี้มีการแก้ไขที่ยังไม่ขึ้น Sheet', true);
+          showToast('มีการแก้ไขในเครื่องที่ยังไม่ขึ้น Google Sheet เปิดปุ่ม Google Sheet เพื่อเลือกส่งขึ้นหรือดึงลง', 'warning');
+        }
       }
       updateNavCounts();
-      renderDashboard();
-      addGSheetLog('เชื่อมต่ออัตโนมัติ', `โหลดข้อมูลจาก "${gsheetState.sheetName}" เรียบร้อย`, true);
+      renderCurrentTab();
       restartGSheetPolling();
     } catch (err) {
       gsheetState.status = 'error';
@@ -4958,7 +5213,11 @@ window.addEventListener('load', () => {
   try {
     updateProfileChip();
     updateNavCounts();
-    renderDashboard();
+    applyProfileDept();
+    if (!applyRoute()) renderDashboard();
+    routeReady = true;
+    history.replaceState(null, '', currentRoute());
+    if (legacyMergedCells) showToast(`รวมตัวเลข ${legacyMergedCells} ช่องจากหน้าลงข้อมูลแยกเข้ามาแล้ว`);
     initGSheetIntegration();
   } catch (err) {
     console.error('Initialization error:', err);

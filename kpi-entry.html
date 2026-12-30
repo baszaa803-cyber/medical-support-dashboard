@@ -85,6 +85,8 @@ td.m { padding: 5px 3px; }
 .cell:hover { border-color: var(--teal); }
 .cell:focus { outline: 3px solid #7dd3fc; outline-offset: 0; border-color: var(--sky); }
 .cell[aria-invalid=true] { border: 2px solid #be123c; background: #fff1f2; }
+.cell.auto { background: #e0f2fe; color: #075985; }
+.cell.odd { border: 2px solid #f43f5e; background: #fff1f2; }
 .ytd { font-weight: 700; min-width: 105px; }
 .badge { display: inline-block; min-width: 92px; padding: 4px 10px; border-radius: 9px; text-align: center; line-height: 1.3; font-size: 12.5px; }
 .badge b { display: block; font-size: 14.5px; }
@@ -140,6 +142,7 @@ dialog h2 { margin: 0; font-size: 19px; line-height: 1.4; }
       <p>พิมพ์ตัวเลขในช่องเดือน แล้วกด Enter หรือคลิกออกเพื่อคำนวณ ช่องที่ไม่มีข้อมูลให้เว้นว่าง ถ้าไม่มีเหตุการณ์ให้กรอก 0</p>
     </div>
     <div class="actions">
+      <a class="btn" id="back" href="index.html"></a>
       <button class="btn" id="btn-import">นำเข้า .xlsx</button>
       <button class="btn" id="btn-xlsx">ส่งออก .xlsx</button>
       <button class="btn" id="btn-csv">CSV</button>
@@ -150,11 +153,6 @@ dialog h2 { margin: 0; font-size: 19px; line-height: 1.4; }
   </header>
 
   <div class="notice error" id="save-error" role="alert" hidden></div>
-  <div class="notice" id="sample" hidden>
-    <span id="sample-text"></span>
-    <button class="link" id="sample-hide">ซ่อนข้อความนี้</button>
-  </div>
-
   <section class="card filters" aria-label="ตัวกรอง">
     <div class="depts" id="depts" role="group" aria-label="เลือกแผนก"></div>
     <div class="fields">
@@ -237,61 +235,11 @@ dialog h2 { margin: 0; font-size: 19px; line-height: 1.4; }
 
 <div id="toast" popover="manual" role="status"></div>
 
-<script type="application/json" id="seed">
-[
-{"id": "BSC-F1", "dept": "DIV", "bsc": "Financial", "name": "ลดต้นทุนที่ควบคุมได้ตามแผน (ระดับฝ่าย)", "target": 100, "unit": "%", "direction": "higher", "agg": "avg", "weight": 12, "baseline": "เริ่มวัดผล", "m": [96, 98, 100]},
-{"id": "BSC-F2", "dept": "DIV", "bsc": "Financial", "name": "รายได้จาก 9 โครงการบริการตามแผน", "target": 4000000, "unit": "บาท", "direction": "higher", "agg": "sum", "weight": 10, "baseline": "2,323,660 (4 แผนก)", "m": [312000, 341000, 368500]},
-{"id": "BSC-F3", "dept": "DIV", "bsc": "Financial", "name": "ลดของหมดอายุตามแผน (แผนกที่เกี่ยวข้อง)", "target": 100, "unit": "%", "direction": "higher", "agg": "avg", "weight": 8, "baseline": "ยา 67,058 บ.", "m": [95, 100, 100]},
-{"id": "BSC-C1", "dept": "DIV", "bsc": "Customer", "name": "ความพึงพอใจผู้รับบริการภายนอก", "target": 95, "unit": "%", "direction": "higher", "agg": "avg", "weight": 8, "baseline": ">90% (รพ.)", "m": [94.8, 95.6, 96.2]},
-{"id": "BSC-C2", "dept": "DIV", "bsc": "Customer", "name": "ความพึงพอใจหน่วยงานภายใน", "target": 90, "unit": "%", "direction": "higher", "agg": "avg", "weight": 5, "baseline": "88%", "m": [90.5, 91.2, 92.4]},
-{"id": "BSC-C3", "dept": "DIV", "bsc": "Customer", "name": "จัดการข้อร้องเรียนภายในเวลาที่กำหนด", "target": 100, "unit": "%", "direction": "higher", "agg": "avg", "weight": 7, "baseline": "100%", "m": [100, 100, 100]},
-{"id": "BSC-I1", "dept": "DIV", "bsc": "Internal Process", "name": "เหตุรุนแรงที่ป้องกันได้ (Zero Incident)", "target": 0, "unit": "ครั้ง", "direction": "zero", "agg": "sum", "weight": 5, "baseline": "1 ครั้ง (อาหาร)", "m": [0, 0, 0]},
-{"id": "BSC-I2", "dept": "DIV", "bsc": "Internal Process", "name": "SLA Achievement (บรรลุมาตรฐานเวลาบริการ)", "target": 95, "unit": "%", "direction": "higher", "agg": "avg", "weight": 5, "baseline": "91%", "m": [93.8, 95.1, 96]},
-{"id": "BSC-I3", "dept": "DIV", "bsc": "Internal Process", "name": "Action Plan Achievement (ความสำเร็จแผนงาน)", "target": 90, "unit": "%", "direction": "higher", "agg": "latest", "weight": 10, "baseline": "เริ่มปี 2570", "m": [22, 34, 46]},
-{"id": "BSC-I4", "dept": "DIV", "bsc": "Internal Process", "name": "ISO LAB Achievement (ความก้าวหน้าตามแผน)", "target": 100, "unit": "%", "direction": "higher", "agg": "latest", "weight": 10, "baseline": "Gap Analysis", "m": [35, 55, 72]},
-{"id": "BSC-L1", "dept": "DIV", "bsc": "Learning & Growth", "name": "Department KPI Achievement (ผ่านเป้า ≥80%)", "target": 80, "unit": "%", "direction": "higher", "agg": "latest", "weight": 5, "baseline": "78%", "m": [80, 82, 85]},
-{"id": "BSC-L2", "dept": "DIV", "bsc": "Learning & Growth", "name": "Employee Engagement (ความผูกพันบุคลากร)", "target": 85, "unit": "%", "direction": "higher", "agg": "latest", "weight": 5, "baseline": ">80% (รพ.)", "m": [84, 85, 86.5]},
-{"id": "BSC-L3", "dept": "DIV", "bsc": "Learning & Growth", "name": "Competency Development (ผ่านเกณฑ์สมรรถนะ)", "target": 80, "unit": "%", "direction": "higher", "agg": "latest", "weight": 5, "baseline": "72%", "m": [76, 80, 84]},
-{"id": "BSC-L4", "dept": "DIV", "bsc": "Learning & Growth", "name": "CQI / Innovation (เรื่องต่อแผนก)", "target": 5, "unit": "เรื่อง", "direction": "higher", "agg": "latest", "weight": 5, "baseline": "0 เรื่อง", "m": [1, 2, 4]},
-{"id": "PHA-R1", "dept": "PHA", "bsc": "Financial", "name": "รายได้โครงการ Vaccine Day", "target": 600000, "unit": "บาท", "direction": "higher", "agg": "sum", "baseline": "ฐานรวม 400,000 บ.", "isRevenue": true, "m": [42000, 51000, 58000]},
-{"id": "PHA-R2", "dept": "PHA", "bsc": "Financial", "name": "รายได้คลินิกอาหารเสริมและส่งเสริมสุขภาพ", "target": 200000, "unit": "บาท", "direction": "higher", "agg": "sum", "baseline": "บริการขยายใหม่", "isRevenue": true, "m": [14500, 17800, 19200]},
-{"id": "PHA-C1", "dept": "PHA", "bsc": "Financial", "name": "ผลประหยัดจากการลดต้นทุนยาต่อหน่วย (10%)", "target": 459249.4, "unit": "บาท", "direction": "higher", "agg": "sum", "baseline": "ABC-VEN Review", "isCostSaving": true, "m": [38500, 41200, 42800]},
-{"id": "PHA-C2", "dept": "PHA", "bsc": "Financial", "name": "ผลประหยัดจากการลดยาหมดอายุ (30%)", "target": 20117.4, "unit": "บาท", "direction": "higher", "agg": "sum", "baseline": "หมดอายุ 67,058 บ.", "isCostSaving": true, "m": [1700, 1850, 2100]},
-{"id": "PHA-T1", "dept": "PHA", "bsc": "Customer", "name": "ระยะเวลารอรับยา SSO Fast Track", "target": 15, "unit": "นาที", "direction": "lower", "agg": "avg", "baseline": "20 นาที", "m": [15.8, 14.5, 13.8]},
-{"id": "PHA-Q1", "dept": "PHA", "bsc": "Internal Process", "name": "อุบัติการณ์แพ้ยาซ้ำ (Medication Safety)", "target": 0, "unit": "ครั้ง", "direction": "zero", "agg": "sum", "baseline": "0 ครั้ง", "m": [0, 0, 0]},
-{"id": "PHA-Q2", "dept": "PHA", "bsc": "Internal Process", "name": "อัตราติดตามผู้ป่วยเข้าเกณฑ์ MALA", "target": 95, "unit": "%", "direction": "higher", "agg": "avg", "baseline": "เริ่มระบบ Q1", "m": [93, 95.5, 96.8]},
-{"id": "LAB-R1", "dept": "LAB", "bsc": "Financial", "name": "รายได้การตรวจ Thyroid & Vitamin D", "target": 200000, "unit": "บาท", "direction": "higher", "agg": "sum", "baseline": "ฐานยังไม่ครบ", "isRevenue": true, "m": [16500, 18200, 20400]},
-{"id": "LAB-R2", "dept": "LAB", "bsc": "Financial", "name": "รายได้การตรวจ Stool Culture", "target": 100000, "unit": "บาท", "direction": "higher", "agg": "sum", "baseline": "ฐานยังไม่ครบ", "isRevenue": true, "m": [7200, 8900, 9800]},
-{"id": "LAB-C1", "dept": "LAB", "bsc": "Financial", "name": "ผลประหยัดต้นทุน LAB ภายใน (>10%)", "target": 109847.31, "unit": "บาท", "direction": "higher", "agg": "sum", "baseline": "ทบทวนน้ำยา", "isCostSaving": true, "m": [8900, 9400, 10200]},
-{"id": "LAB-C2", "dept": "LAB", "bsc": "Financial", "name": "ผลประหยัดต้นทุน LAB Outsource (>10%)", "target": 199644.67, "unit": "บาท", "direction": "higher", "agg": "sum", "baseline": "เจรจาคู่สัญญา", "isCostSaving": true, "m": [16200, 17500, 18400]},
-{"id": "LAB-C3", "dept": "LAB", "bsc": "Financial", "name": "ผลประหยัดลดเลือดหมดอายุ (30%)", "target": 1800, "unit": "บาท", "direction": "higher", "agg": "sum", "baseline": "คลังเลือดเดิม", "isCostSaving": true, "m": [150, 200, 180]},
-{"id": "LAB-Q1", "dept": "LAB", "bsc": "Internal Process", "name": "อัตราการปฏิเสธสิ่งส่งตรวจ (Specimen Rejection)", "target": 0.1, "unit": "%", "direction": "lower", "agg": "avg", "baseline": "0.12%", "m": [0.11, 0.09, 0.08]},
-{"id": "LAB-Q2", "dept": "LAB", "bsc": "Internal Process", "name": "รายงานผลตรวจผิดพลาด (Result Error)", "target": 0, "unit": "ครั้ง", "direction": "zero", "agg": "sum", "baseline": "0 ครั้ง", "m": [0, 0, 0]},
-{"id": "LAB-Q3", "dept": "LAB", "bsc": "Internal Process", "name": "ความพร้อมการรับรอง ISO 15189 & 15190", "target": 100, "unit": "%", "direction": "higher", "agg": "latest", "baseline": "เป้า พ.ค. 2570", "m": [35, 55, 72]},
-{"id": "XRY-R1", "dept": "XRY", "bsc": "Financial", "name": "รายได้บริการ CT Scan", "target": 2180000, "unit": "บาท", "direction": "higher", "agg": "sum", "baseline": "ฐานรวม 1,577,000 บ.", "isRevenue": true, "m": [176000, 188500, 201000]},
-{"id": "XRY-R2", "dept": "XRY", "bsc": "Financial", "name": "รายได้บริการ Mobile X-ray Check Up", "target": 100000, "unit": "บาท", "direction": "higher", "agg": "sum", "baseline": "ตรวจเชิงรุก", "isRevenue": true, "m": [6500, 9200, 11500]},
-{"id": "XRY-O1", "dept": "XRY", "bsc": "Internal Process", "name": "CT Utilization Rate (อัตราการใช้เครื่อง)", "target": 75, "unit": "%", "direction": "higher", "agg": "avg", "baseline": "58%", "m": [64, 70, 74]},
-{"id": "XRY-O2", "dept": "XRY", "bsc": "Customer", "name": "อัตรายกเลิกนัดตรวจ CT Scan", "target": 5, "unit": "%", "direction": "lower", "agg": "avg", "baseline": "9%", "m": [6.2, 5.1, 4.4]},
-{"id": "XRY-Q1", "dept": "XRY", "bsc": "Internal Process", "name": "การคัดกรอง Contrast Media Safety ครบถ้วน", "target": 100, "unit": "%", "direction": "higher", "agg": "avg", "baseline": "96%", "m": [100, 100, 100]},
-{"id": "XRY-Q2", "dept": "XRY", "bsc": "Internal Process", "name": "ความผิดพลาดระบุตัวตน ผิดคน/ข้าง/ส่วน", "target": 0, "unit": "ครั้ง", "direction": "zero", "agg": "sum", "baseline": "0 ครั้ง", "m": [0, 0, 0]},
-{"id": "XRY-C1", "dept": "XRY", "bsc": "Financial", "name": "ลดการใช้วัสดุสิ้นเปลืองตามแผน", "target": 10, "unit": "%", "direction": "higher", "agg": "avg", "baseline": "0%", "m": [8.5, 9.8, 10.6]},
-{"id": "PHT-R1", "dept": "PHT", "bsc": "Financial", "name": "รายได้บริการ Shockwave & PMS", "target": 400000, "unit": "บาท", "direction": "higher", "agg": "sum", "baseline": "ฐานรวม 257,110 บ.", "isRevenue": true, "m": [32400, 36800, 38900]},
-{"id": "PHT-R2", "dept": "PHT", "bsc": "Financial", "name": "รายได้ Corporate Physical Therapy", "target": 120000, "unit": "บาท", "direction": "higher", "agg": "sum", "baseline": "ขยายลูกค้าองค์กร", "isRevenue": true, "m": [8500, 10200, 12000]},
-{"id": "PHT-T1", "dept": "PHT", "bsc": "Customer", "name": "ระยะเวลารอคอยกายภาพบำบัด (Fast & Friendly)", "target": 12, "unit": "นาที", "direction": "lower", "agg": "avg", "baseline": "15 นาที", "m": [13.2, 12.1, 11.4]},
-{"id": "PHT-D1", "dept": "PHT", "bsc": "Learning & Growth", "name": "ปริมาณการใช้กระดาษเวชระเบียนต่อเดือน", "target": 750, "unit": "แผ่น", "direction": "lower", "agg": "avg", "baseline": "1,500 แผ่น", "m": [1100, 820, 680]},
-{"id": "PHT-Q1", "dept": "PHT", "bsc": "Internal Process", "name": "คัดกรองความปลอดภัย (Digital Screening)", "target": 100, "unit": "%", "direction": "higher", "agg": "avg", "baseline": "94%", "m": [98, 99.5, 100]},
-{"id": "PHT-C1", "dept": "PHT", "bsc": "Customer", "name": "ความพึงพอใจผู้รับบริการกายภาพบำบัด", "target": 95, "unit": "%", "direction": "higher", "agg": "avg", "baseline": "92%", "m": [94.5, 95.8, 96.4]},
-{"id": "NUT-R1", "dept": "NUT", "bsc": "Financial", "name": "รายได้บริการอาหารตามสั่ง (Menu Development)", "target": 100000, "unit": "บาท", "direction": "higher", "agg": "sum", "baseline": "89,550 บ.", "isRevenue": true, "m": [8400, 9100, 9700]},
-{"id": "NUT-C1", "dept": "NUT", "bsc": "Financial", "name": "ผลประหยัดต้นทุนอาหารต่อมื้อ (50→45 บ.)", "target": 45000, "unit": "บาท", "direction": "higher", "agg": "sum", "baseline": "50 บ./มื้อ", "isCostSaving": true, "m": [3800, 4100, 4250]},
-{"id": "NUT-C2", "dept": "NUT", "bsc": "Financial", "name": "ผลประหยัดลดวัตถุดิบหมดอายุ (10%)", "target": 65, "unit": "บาท", "direction": "higher", "agg": "sum", "baseline": "650 บ./ปี", "isCostSaving": true, "m": [6, 6, 7]},
-{"id": "NUT-T1", "dept": "NUT", "bsc": "Customer", "name": "ระยะเวลารออาหารตามสั่ง", "target": 25, "unit": "นาที", "direction": "lower", "agg": "avg", "baseline": "35 นาที", "m": [28, 25.5, 24]},
-{"id": "NUT-Q1", "dept": "NUT", "bsc": "Internal Process", "name": "อุบัติการณ์ส่งอาหารผู้ป่วยผิดพลาด", "target": 0, "unit": "ครั้ง", "direction": "zero", "agg": "sum", "baseline": "1 ครั้ง", "m": [0, 0, 0]}
-]
-</script>
+<script src="kpi-core.js?v=20261230"></script>
 <script>
 'use strict';
 /* ---------- ค่าคงที่ ---------- */
-const STORAGE_KEY = 'med_support_kpi_entry_2570_v1';
+// ข้อมูล สูตรคะแนน และการตรวจค่าผิดปกติ มาจาก kpi-core.js ชุดเดียวกับ Dashboard
 const MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 const DEPTS = { DIV: 'ระดับฝ่าย', PHA: 'เภสัชกรรม', LAB: 'ห้องปฏิบัติการ', XRY: 'รังสีวินิจฉัย', PHT: 'กายภาพบำบัด', NUT: 'โภชนาการ' };
 const BSC = { 'Financial': 'การเงิน', 'Customer': 'ผู้รับบริการ', 'Internal Process': 'กระบวนการภายใน', 'Learning & Growth': 'การเรียนรู้และพัฒนา' };
@@ -307,7 +255,7 @@ const deptLabel = d => d === 'DIV' ? DEPTS.DIV : 'แผนก' + DEPTS[d];
 
 /* ---------- ตัวเลขและการคำนวณ ---------- */
 // ตัดเศษคลาดเคลื่อนของเลขฐานสอง (เช่น 0.1+0.2) เพื่อไม่ให้ค่าที่เท่าเป้าพอดีถูกตัดสินผิด ไม่ใช่การปัดเศษผลงาน
-const clean = x => Number(x.toPrecision(12));
+const clean = cleanFloat;
 
 // คืน null = ว่าง, NaN = ไม่ใช่ตัวเลข
 function parseNum(raw) {
@@ -320,17 +268,8 @@ function parseNum(raw) {
 }
 
 function evaluate(k) {
-  const v = k.monthly.filter(x => x !== null);
-  const n = v.length;
-  if (!n) return { ytd: null, expected: null, pct: null, status: 'none' };
-  const sum = v.reduce((a, b) => a + b, 0);
-  const ytd = clean(k.agg === 'sum' ? sum : k.agg === 'latest' ? v[n - 1] : sum / n);
-  const expected = k.agg === 'sum' && k.direction !== 'zero' ? clean(k.target / 12 * n) : k.target;
-  let pct;
-  if (k.direction === 'zero') pct = ytd === 0 ? 100 : 0;
-  else if (k.direction === 'lower') pct = ytd <= 0 ? 100 : clean(expected / ytd * 100);
-  else pct = expected > 0 ? clean(ytd / expected * 100) : 0;
-  return { ytd, expected, pct, status: pct >= 100 ? 'green' : pct >= 90 ? 'yellow' : 'red' };
+  const e = evaluateKPI(k, 'YTD');
+  return { ytd: e.actual, pct: e.pct, status: e.status };
 }
 
 // ปัด 1 ตำแหน่ง แต่ไม่ให้ปัดข้ามเส้นตัดสิน 100 และ 90
@@ -349,41 +288,27 @@ function badge(k, e) {
 const ytdText = e => e.ytd === null ? '–' : fmt(e.ytd);
 
 /* ---------- ข้อมูลและการบันทึก ---------- */
-function seedState() {
-  const kpis = JSON.parse($('seed').textContent).map(({ m, ...k }) => ({
-    weight: 0, isRevenue: false, isCostSaving: false, ...k, monthly: [...m, ...Array(12 - m.length).fill(null)]
-  }));
-  return { kpis, sample: Object.keys(DEPTS), savedAt: null };
-}
-const validState = s => s && Array.isArray(s.kpis) && Array.isArray(s.sample) &&
-  s.kpis.every(k => k && typeof k.id === 'string' && DEPTS[k.dept] && Array.isArray(k.monthly) && k.monthly.length === 12);
-
 let state = null;
 let loadProblem = '';
 function loadState() {
-  let raw = null;
-  try {
-    raw = localStorage.getItem(STORAGE_KEY);
-    if (raw === null) return seedState();
-    const s = JSON.parse(raw);
-    if (validState(s)) return s;
-    throw new Error('invalid');
-  } catch (_) {
-    if (raw === null) loadProblem = 'เบราว์เซอร์นี้ไม่อนุญาตให้บันทึกข้อมูล ตัวเลขที่กรอกจะหายเมื่อปิดหน้า กรุณาส่งออก .xlsx ก่อนปิด';
-    else {
-      // เก็บข้อมูลเดิมที่อ่านไม่ได้ไว้ ไม่เขียนทับ
-      try { localStorage.setItem(STORAGE_KEY + '_unreadable_' + Date.now(), raw); } catch (_) {}
-      loadProblem = 'อ่านข้อมูลที่บันทึกไว้ไม่ได้ จึงแสดงข้อมูลตั้งต้นแทน ข้อมูลเดิมถูกเก็บสำรองไว้ในเบราว์เซอร์ กรุณาแจ้งผู้ดูแลระบบก่อนกรอกต่อ';
-    }
-    return seedState();
-  }
+  try { localStorage.setItem('med_support_test', '1'); localStorage.removeItem('med_support_test'); }
+  catch (_) { loadProblem = 'เบราว์เซอร์นี้ไม่อนุญาตให้บันทึกข้อมูล ตัวเลขที่กรอกจะหายเมื่อปิดหน้า กรุณาส่งออก .xlsx ก่อนปิด'; }
+  return { ...shapeData(loadSharedData()), savedAt: null };
 }
+// ใช้เฉพาะรูปแบบ KPI ที่ครบ 12 เดือน ส่วน Action Plan และฟิลด์อื่นส่งต่อโดยไม่แก้
+const shapeData = d => ({ ...d, kpis: normalizeData({ kpis: d.kpis, actionPlans: [] }).kpis });
+kpiDataSource = () => state;
 function save() {
   const prev = state.savedAt;
   state.savedAt = Date.now();
   let ok = true;
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-  catch (_) { ok = false; state.savedAt = prev; }
+  try {
+    // หน้านี้แก้เฉพาะ KPI ส่วนอื่นอ่านค่าล่าสุดก่อนเขียนกลับ เพื่อไม่ทับ Action Plan ที่แก้ใน Dashboard
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const latest = raw ? JSON.parse(raw) : { actionPlans: state.actionPlans };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...latest, kpis: state.kpis }));
+    markGSheetUnsynced();
+  } catch (_) { ok = false; state.savedAt = prev; }
   showProblem(ok ? '' : 'บันทึกไม่สำเร็จ ตัวเลขล่าสุดอยู่บนหน้าจอเท่านั้น กรุณาส่งออก .xlsx เก็บไว้ก่อนปิดหน้านี้');
   renderSaved(!ok);
   return ok;
@@ -417,23 +342,44 @@ function render() {
     return `<button data-dept="${d}" aria-pressed="${filter.dept === d}">${d === 'ALL' ? 'ทั้งหมด' : DEPTS[d]} <span class="num">(${n})</span></button>`;
   }).join('');
   $('rows').innerHTML = shown.map(rowHTML).join('');
+  fillRows();
   $('scroll').hidden = !shown.length;
   $('empty').hidden = !!shown.length;
   renderSummary();
-  renderSample();
+  $('back').href = `index.html#dashboard/${filter.dept === 'ALL' ? 'DIV' : filter.dept}`;
+  $('back').textContent = `กลับ Dashboard ${filter.dept === 'ALL' ? DEPTS.DIV : DEPTS[filter.dept]}`;
 }
 function rowHTML(k) {
   const e = evaluate(k);
+  const info = getDerivedInfo(k);
   const target = k.direction === 'zero' ? '= 0' : (k.direction === 'lower' ? '≤ ' : '≥ ') + fmt(k.target);
   return `<tr data-id="${esc(k.id)}">
-    <th scope="row">${esc(k.name)}<span class="meta">${esc(deptLabel(k.dept))} · ${BSC[k.bsc]}</span></th>
+    <th scope="row">${esc(k.name)}<span class="meta">${esc(deptLabel(k.dept))} · ${BSC[k.bsc]}${info ? ` · <span title="${esc(info.source)}">คำนวณอัตโนมัติ</span>` : ''}</span></th>
     <td class="r num">${target} ${esc(k.unit)}<span class="meta">YTD: ${AGGS[k.agg]}</span></td>
-    ${k.monthly.map((v, i) => `<td class="m"><input class="cell num" data-m="${i}" inputmode="decimal" autocomplete="off" value="${v ?? ''}" aria-label="${esc(k.name)} ${MONTHS[i]}"></td>`).join('')}
+    ${MONTHS.map((m, i) => `<td class="m"><input class="cell num" data-m="${i}" inputmode="decimal" autocomplete="off" aria-label="${esc(k.name)} ${m}"></td>`).join('')}
     <td class="r num ytd">${ytdText(e)}</td>
     <td class="c st">${badge(k, e)}</td>
     <td class="c" style="white-space:nowrap"><button class="row-btn" data-act="edit" aria-label="แก้ไข ${esc(k.name)}">แก้ไข</button><button class="row-btn del" data-act="del" aria-label="ลบ ${esc(k.name)}">ลบ</button></td>
   </tr>`;
 }
+// ใส่ค่าและสีของช่องเดือน โดยไม่สร้างแถวใหม่ เคอร์เซอร์จึงไม่หลุด
+function fillRow(tr) {
+  const k = byId(tr.dataset.id);
+  const derived = getDerivedMonthly(k);
+  tr.querySelectorAll('.cell').forEach(c => {
+    const i = +c.dataset.m, auto = derived[i] !== null;
+    const issue = auto ? null : getUnconfirmedIssue(k, i);
+    if (c !== document.activeElement || auto) c.value = auto ? derived[i] : k.monthly[i] ?? '';
+    c.readOnly = auto;
+    c.classList.toggle('auto', auto);
+    c.classList.toggle('odd', !!issue);
+    c.title = auto ? `คำนวณอัตโนมัติ: ${getDerivedInfo(k).source}` : issue ? `ตรวจสอบค่า: ${issue.message}${issue.level === 'block' ? ' (ยังไม่นับคะแนน)' : ''} กด Enter ในช่องนี้เพื่อยืนยัน` : '';
+  });
+  const e = evaluate(k);
+  tr.querySelector('.ytd').textContent = ytdText(e);
+  tr.querySelector('.st').innerHTML = badge(k, e);
+}
+const fillRows = () => [...$('rows').children].forEach(fillRow);
 function renderSummary() {
   const c = { green: 0, yellow: 0, red: 0, none: 0 };
   shown.forEach(k => c[evaluate(k).status]++);
@@ -443,11 +389,6 @@ function renderSummary() {
   const moved = filter.status ? shown.filter(k => evaluate(k).status !== filter.status).length : 0;
   $('stale').hidden = !moved;
   $('stale').textContent = `มี ${moved} รายการที่สถานะเปลี่ยนแล้ว ยังแสดงไว้จนกว่าจะเลือกตัวกรองใหม่`;
-}
-function renderSample() {
-  const left = state.sample.filter(d => state.kpis.some(k => k.dept === d));
-  $('sample').hidden = !left.length;
-  $('sample-text').textContent = `ตัวเลข ม.ค.–มี.ค. ของ${left.length === 6 ? 'ทุกแผนก' : left.map(d => DEPTS[d]).join(', ')}เป็นข้อมูลตัวอย่าง ก่อนกรอกจริงให้เลือกแผนกของท่าน แล้วกดปุ่ม "ล้างตัวเลข"`;
 }
 let toastTimer;
 function toast(text, bad) {
@@ -462,7 +403,8 @@ function toast(text, bad) {
 }
 
 /* ---------- กรอกตัวเลขในตาราง ---------- */
-function commit(input) {
+function commit(input, review) {
+  if (input.readOnly) return true;
   const tr = input.closest('tr');
   const k = byId(tr.dataset.id);
   const i = +input.dataset.m;
@@ -474,14 +416,25 @@ function commit(input) {
   }
   input.removeAttribute('aria-invalid');
   input.value = v ?? '';
-  if (v === k.monthly[i]) return true;
+  const issue = checkKPIValue(k, v);
+  const same = v === k.monthly[i];
+  if (same && !(review && getUnconfirmedIssue(k, i))) return true;
+  if (issue) {
+    if (review === 'leave') return false; // กำลังปิดหน้า ถามยืนยันไม่ได้ จึงไม่บันทึกค่าผิดปกติ
+    confirmBox('ตรวจสอบตัวเลขก่อนบันทึก', `${k.name} เดือน ${MONTHS[i]} = ${fmt(v)} ${k.unit}: ${issue.message} ถ้ากดยกเลิก ช่องนี้จะกลับเป็นค่าเดิม`, 'ยืนยันค่านี้',
+      () => { setMonth(k, i, v, true); moveTo(input, 1); }, () => { input.value = k.monthly[i] ?? ''; fillRow(tr); });
+    return false;
+  }
+  setMonth(k, i, v, false);
+  return true;
+}
+function setMonth(k, i, v, confirmed) {
   k.monthly[i] = v;
-  const e = evaluate(k);
-  tr.querySelector('.ytd').textContent = ytdText(e);
-  tr.querySelector('.st').innerHTML = badge(k, e);
+  k.confirmedMonths = { ...k.confirmedMonths };
+  if (confirmed) k.confirmedMonths[i] = v; else delete k.confirmedMonths[i];
+  fillRows();
   renderSummary();
   save();
-  return true;
 }
 function moveTo(input, step) {
   let tr = input.closest('tr');
@@ -495,7 +448,7 @@ $('rows').addEventListener('keydown', e => {
   if (!t.matches('.cell') || e.isComposing) return;
   if (e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     e.preventDefault();
-    if (commit(t)) moveTo(t, e.key === 'ArrowUp' || e.shiftKey ? -1 : 1);
+    if (commit(t, true)) moveTo(t, e.key === 'ArrowUp' || e.shiftKey ? -1 : 1);
   } else if (e.key === 'Escape') {
     t.value = byId(t.closest('tr').dataset.id).monthly[t.dataset.m] ?? '';
     t.removeAttribute('aria-invalid');
@@ -503,21 +456,30 @@ $('rows').addEventListener('keydown', e => {
   }
 });
 // ปิดหรือรีเฟรชหน้าขณะเคอร์เซอร์ยังอยู่ในช่อง
-addEventListener('pagehide', () => { const a = document.activeElement; if (a?.matches('.cell')) commit(a); });
+addEventListener('pagehide', () => { const a = document.activeElement; if (a?.matches('.cell')) commit(a, 'leave'); });
 // แท็บอื่นแก้ข้อมูล: โหลดตาม เพื่อไม่ให้แท็บนี้เขียนทับด้วยข้อมูลเก่า
 addEventListener('storage', e => {
   if (e.key !== STORAGE_KEY || !e.newValue) return;
-  try { const s = JSON.parse(e.newValue); if (validState(s)) { state = s; render(); renderSaved(); } } catch (_) {}
+  try {
+    const d = JSON.parse(e.newValue);
+    if (!Array.isArray(d.kpis) || !Array.isArray(d.actionPlans)) return;
+    const sameRows = d.kpis.map(k => k.id).join() === state.kpis.map(k => k.id).join();
+    state = { ...shapeData(d), savedAt: state.savedAt };
+    if (sameRows && document.activeElement?.matches('.cell')) { shown = shown.map(k => byId(k.id)); fillRows(); renderSummary(); }
+    else render();
+  } catch (_) {}
 });
 
 /* ---------- ยืนยัน ลบ ล้าง ---------- */
-let onConfirm = null;
-function confirmBox(title, text, ok, fn) {
+let onConfirm = null, onCancel = null;
+function confirmBox(title, text, ok, fn, cancel = null) {
+  if ($('dlg-confirm').open) return;
   $('c-title').textContent = title; $('c-text').textContent = text; $('c-ok').textContent = ok;
-  onConfirm = fn;
+  onConfirm = fn; onCancel = cancel;
   $('dlg-confirm').showModal();
 }
-$('c-ok').onclick = () => { $('dlg-confirm').close(); onConfirm(); };
+$('c-ok').onclick = () => { onCancel = null; $('dlg-confirm').close(); onConfirm(); };
+$('dlg-confirm').addEventListener('close', () => { const f = onCancel; onCancel = null; f?.(); });
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 
 $('rows').addEventListener('click', e => {
@@ -538,15 +500,13 @@ $('btn-clear').onclick = () => {
   const cells = list.reduce((s, k) => s + k.monthly.filter(v => v !== null).length, 0);
   if (!cells) return toast(`${who}ไม่มีตัวเลขรายเดือนให้ล้าง`);
   confirmBox(`ล้างตัวเลขของ${who}?`,
-    `ตัวเลข ม.ค.–ธ.ค. ของ${who}จะถูกล้างทั้งหมด ${cells} ช่อง จาก ${list.length} ตัวชี้วัด รวมรายการที่ไม่แสดงเพราะตัวกรองอื่น เรียกคืนไม่ได้ ชื่อตัวชี้วัดและเป้าหมายยังอยู่ครบ`,
+    `ตัวเลข ม.ค.–ธ.ค. ของ${who}จะถูกล้างทั้งหมด ${cells} ช่อง จาก ${list.length} ตัวชี้วัด รวมรายการที่ไม่แสดงเพราะตัวกรองอื่น เรียกคืนไม่ได้ ชื่อตัวชี้วัดและเป้าหมายยังอยู่ครบ KPI ที่คำนวณอัตโนมัติจะเปลี่ยนตามข้อมูลแผนก`,
     `ล้างตัวเลข${who}`, () => {
-      list.forEach(k => k.monthly = Array(12).fill(null));
-      state.sample = d === 'ALL' ? [] : state.sample.filter(x => x !== d);
+      list.forEach(k => { k.monthly = Array(12).fill(null); k.confirmedMonths = {}; });
       const ok = save(); render();
       if (ok) toast(`ล้างตัวเลขของ${who}แล้ว`);
     });
 };
-$('sample-hide').onclick = () => { state.sample = []; save(); renderSample(); };
 
 /* ---------- ฟอร์มเพิ่ม/แก้ไข ---------- */
 const form = $('kpi-form');
@@ -619,7 +579,7 @@ form.onsubmit = e => {
 /* ---------- ส่งออก ---------- */
 const table = () => [HEADERS, ...state.kpis.map(k => {
   const e = evaluate(k);
-  return [k.id, k.dept, k.bsc, k.name, k.target, k.unit, DIRS[k.direction], AGGS[k.agg], k.weight, k.baseline, ...k.monthly.map(v => v ?? ''),
+  return [k.id, k.dept, k.bsc, k.name, k.target, k.unit, DIRS[k.direction], AGGS[k.agg], k.weight, k.baseline, ...getEffectiveMonthly(k).map(v => v ?? ''),
     e.ytd ?? '', STATUS[e.status], k.isRevenue ? 'ใช่' : 'ไม่ใช่', k.isCostSaving ? 'ใช่' : 'ไม่ใช่'];
 })];
 const fileName = ext => {
@@ -702,7 +662,7 @@ function planImport(sheets) {
   }
   if (missing.length) throw new Error(missing.length === need.length ? 'ไม่พบหัวตารางตามรูปแบบไฟล์ที่ส่งออกจากหน้านี้' : 'ไฟล์ขาดคอลัมน์: ' + missing.join(', '));
 
-  const plan = { add: [], edit: [], same: 0, skip: [], cleared: 0 };
+  const plan = { add: [], edit: [], same: 0, skip: [], odd: [], cleared: 0 };
   const used = new Set();
   const nameKey = k => k.dept + '|' + norm(k.name);
   for (let r = head + 1; r < rows.length; r++) {
@@ -730,6 +690,12 @@ function planImport(sheets) {
     const keys = old ? [old.id] : [id, nameKey(k)].filter(Boolean);
     if (keys.some(x => used.has(x))) { skip('ซ้ำกับแถวก่อนหน้าในไฟล์'); continue; }
     keys.forEach(x => used.add(x));
+    // ช่องที่คำนวณอัตโนมัติในไฟล์เป็นผลคำนวณ ไม่ใช่ค่าที่กรอกเอง
+    getDerivedMonthly({ ...k, id: old?.id || id }).forEach((d, i) => { if (d !== null) k.monthly[i] = old?.monthly[i] ?? null; });
+    MONTHS.forEach((m, i) => {
+      const issue = v => checkKPIValue(k, v);
+      if (issue(k.monthly[i]) && k.monthly[i] !== old?.monthly[i]) plan.odd.push(`${k.name} ${m} = ${fmt(k.monthly[i])}: ${issue(k.monthly[i]).message}`);
+    });
     if (!old) { plan.add.push({ id, ...k }); continue; }
     const cells = k.monthly.filter((v, i) => v !== old.monthly[i]).length;
     if (!cells && FIELDS.every(f => k[f] === old[f])) { plan.same++; continue; }
@@ -755,7 +721,7 @@ $('file').onchange = async e => {
     $('i-body').innerHTML = `<p>ไฟล์ ${esc(file.name)}</p>
       <div class="counts"><span>เพิ่มใหม่ <b class="num">${p.add.length}</b> รายการ</span><span>แก้ไข <b class="num">${p.edit.length}</b> รายการ</span><span>เหมือนเดิม <b class="num">${p.same}</b> รายการ</span><span>ข้าม <b class="num">${p.skip.length}</b> รายการ</span></div>
       ${p.cleared ? `<p class="warn">ตัวเลขที่กรอกไว้แล้ว ${p.cleared} ช่องจะกลายเป็นช่องว่าง เพราะในไฟล์เว้นว่างหรือใส่ "-"</p>` : ''}
-      ${list('รายการที่ข้ามและไม่ถูกนำเข้า', p.skip)}${list('รายการที่จะเพิ่ม', p.add.map(k => `${k.name} (${DEPTS[k.dept]})`))}${list('รายการที่จะแก้ไข', p.edit.map(k => `${k.name} (${DEPTS[k.dept]})`))}
+      ${list('ค่าที่ควรตรวจสอบ (นำเข้าได้ แต่จะแสดงสีแดงจนกว่าจะยืนยัน)', p.odd)}${list('รายการที่ข้ามและไม่ถูกนำเข้า', p.skip)}${list('รายการที่จะเพิ่ม', p.add.map(k => `${k.name} (${DEPTS[k.dept]})`))}${list('รายการที่จะแก้ไข', p.edit.map(k => `${k.name} (${DEPTS[k.dept]})`))}
       <p class="hint">KPI ที่ไม่มีในไฟล์จะคงอยู่เหมือนเดิม ผล YTD และสถานะจะคำนวณใหม่ทั้งหมด</p>`;
     $('i-ok').disabled = !p.add.length && !p.edit.length;
     $('dlg-import').showModal();
@@ -785,6 +751,7 @@ $('depts').onclick = e => {
   const b = e.target.closest('[data-dept]');
   if (!b) return;
   filter.dept = b.dataset.dept;
+  history.replaceState(null, '', '#' + filter.dept);
   render();
   $('depts').querySelector(`[data-dept=${filter.dept}]`).focus();
 };
@@ -797,9 +764,11 @@ $('reset-filter').onclick = () => { resetFilters(); render(); };
 $('head').innerHTML = '<th scope="col">ตัวชี้วัด / แผนก</th><th scope="col">เป้าหมาย 2570</th>' +
   MONTHS.map(m => `<th scope="col" class="c">${m}</th>`).join('') + '<th scope="col">ผล YTD</th><th scope="col" class="c">สถานะ</th><th scope="col" class="c">จัดการ</th>';
 state = loadState();
+if (DEPTS[location.hash.slice(1)]) filter.dept = location.hash.slice(1);
 showProblem(loadProblem);
 renderSaved();
 render();
+if (legacyMergedCells) toast(`รวมตัวเลข ${legacyMergedCells} ช่องที่เคยกรอกในหน้านี้เข้ากับ Dashboard แล้ว`);
 </script>
 </body>
 </html>

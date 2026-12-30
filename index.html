@@ -131,6 +131,27 @@
 
       <!-- Subtle Status & Profile Strip -->
       <div class="border-t border-[#003463]/10 py-1.5 flex flex-wrap items-center justify-end gap-2 text-[11px]">
+        <button type="button" onclick="openGSheetModal()"
+          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 font-semibold transition shadow-sm">
+          <i class="fa-solid fa-table text-[#ff8f48] text-[10px]"></i>
+          <span>Google Sheet</span>
+        </button>
+        <button type="button" onclick="exportAllJSON()"
+          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 font-semibold transition shadow-sm">
+          <i class="fa-solid fa-download text-[#ff8f48] text-[10px]"></i>
+          <span>สำรองข้อมูล</span>
+        </button>
+        <button type="button" onclick="document.getElementById('import-json-input').click()"
+          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 font-semibold transition shadow-sm">
+          <i class="fa-solid fa-upload text-[#ff8f48] text-[10px]"></i>
+          <span>กู้คืนข้อมูล</span>
+        </button>
+        <input type="file" id="import-json-input" accept=".json,application/json" onchange="importAllJSON(event)" class="hidden" aria-label="เลือกไฟล์สำรอง .json" />
+        <button type="button" onclick="openResetModal()"
+          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 font-semibold transition shadow-sm">
+          <i class="fa-solid fa-trash text-[#ff8f48] text-[10px]"></i>
+          <span>ล้างข้อมูลทั้งหมด</span>
+        </button>
         <button type="button" onclick="openUserProfileModal()"
           class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 font-semibold transition shadow-sm">
           <i class="fa-solid fa-user-pen text-[#ff8f48] text-[10px]"></i>
@@ -157,7 +178,7 @@
           <div class="flex items-center gap-2 bg-[#fff5ee] border border-[#ff8f48]/35 rounded-2xl px-3.5 py-1.5 shadow-sm">
             <i class="fa-regular fa-calendar-check text-[#ff8f48] text-sm"></i>
             <span class="text-xs font-semibold text-[#003463]">ช่วงเวลา:</span>
-            <select id="dash-period-select" onchange="renderDashboard()"
+            <select id="dash-period-select" onchange="renderDashboard(); syncRoute();"
               class="bg-transparent text-xs font-bold text-slate-800 focus:outline-none cursor-pointer">
               <option value="YTD">สะสมทั้งปี (YTD)</option>
               <option value="Q1">ไตรมาส 1 (ม.ค.–มี.ค.)</option>
@@ -211,6 +232,14 @@
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="goToDeptDashboard(currentKPIEntryDept)"
+              class="px-3.5 py-2 rounded-xl bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-left text-[#ff8f48]"></i> <span id="kpi-back-label">Dashboard</span>
+            </button>
+            <a href="kpi-entry.html" id="kpi-entry-full-link"
+              class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-file-import text-sky-500"></i> นำเข้า .xlsx (หน้าลงข้อมูลเต็ม)
+            </a>
             <button type="button" onclick="exportKPIsToXLSX()"
               class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition flex items-center gap-1.5">
               <i class="fa-solid fa-file-excel"></i> ส่งออก .xlsx
@@ -312,6 +341,10 @@
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="goToDeptDashboard(document.getElementById('ap-filter-dept').value)"
+              class="px-3.5 py-2 rounded-xl bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-left text-[#ff8f48]"></i> <span id="ap-back-label">Dashboard</span>
+            </button>
             <!-- View Toggle -->
             <div class="bg-[#fff5ee] border border-[#ff8f48]/25 p-1 rounded-xl flex items-center">
               <button type="button" onclick="setActionPlanView('table')" id="ap-view-table-btn"
@@ -345,7 +378,7 @@
             <input type="text" id="ap-search" oninput="renderActionPlans()" placeholder="ค้นหาโครงการ, Key Result, ผู้รับผิดชอบ..."
               class="w-full pl-8 pr-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-400" />
           </div>
-          <select id="ap-filter-dept" onchange="renderActionPlans()"
+          <select id="ap-filter-dept" onchange="renderActionPlans(); syncRoute();"
             class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-400">
             <option value="ALL">ทุกแผนก</option>
             <option value="DIV">ระดับฝ่าย (DIV)</option>
@@ -531,6 +564,11 @@
             <span>นับเป็นตัวชี้วัด "ผลประหยัดต้นทุน"</span>
           </label>
         </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">เชื่อมโยงเป้าหมายโรงพยาบาล (Alignment)</label>
+          <div id="kpi-align-list" class="max-h-36 overflow-y-auto space-y-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white"></div>
+          <p class="text-[11px] text-slate-500 mt-1">ด้าน H-10 Department KPI รวม KPI รายแผนกทุกตัวให้อัตโนมัติ</p>
+        </div>
         <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
           <button type="button" onclick="closeModal('modal-kpi')"
             class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">
@@ -570,7 +608,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block font-bold text-slate-700 mb-1">แผนก</label>
-            <select id="ap-dept" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-400 font-semibold">
+            <select id="ap-dept" onchange="renderAPKPIPicker()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-400 font-semibold">
               <option value="DIV">ระดับฝ่าย (DIV)</option>
               <option value="PHA">เภสัชกรรม (PHA)</option>
               <option value="LAB">ห้องปฏิบัติการ (LAB)</option>
@@ -649,6 +687,16 @@
           <label class="block font-bold text-slate-700 mb-1">หมายเหตุ / ความคืบหน้าล่าสุด</label>
           <textarea id="ap-notes" rows="2" placeholder="ระบุความก้าวหน้า อุปสรรค หรือสิ่งที่ต้องสนับสนุน..."
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-400"></textarea>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">KPI ที่เกี่ยวข้อง</label>
+          <div id="ap-kpi-list" class="max-h-36 overflow-y-auto space-y-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white"></div>
+          <p class="text-[11px] text-slate-500 mt-1">แสดง KPI ของแผนกที่เลือกและระดับฝ่าย</p>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">เชื่อมโยงเป้าหมายโรงพยาบาล (Alignment)</label>
+          <div id="ap-align-list" class="max-h-36 overflow-y-auto space-y-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white"></div>
+          <p class="text-[11px] text-slate-500 mt-1">ด้านของ KPI ที่เลือกไว้ข้างบนจะเชื่อมโยงให้อัตโนมัติ</p>
         </div>
         <!-- Optional: Append to Monthly Timeline -->
         <div class="bg-teal-50/70 border border-teal-100 rounded-2xl p-3 space-y-2">
@@ -981,6 +1029,7 @@
   </div>
 
   <!-- ==================== APPLICATION SCRIPT ==================== -->
-  <script src="app.js"></script>
+  <script src="kpi-core.js?v=20261230"></script>
+  <script src="app.js?v=20261230"></script>
 </body>
 </html>

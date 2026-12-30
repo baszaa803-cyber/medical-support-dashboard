@@ -16,6 +16,7 @@ const MAX_BODY_BYTES = 64 * 1024;
 const ALLOWED_STATIC_FILES = new Set([
   '/index.html',
   '/app.js',
+  '/kpi-core.js',
   '/kpi-entry.html',
   '/styles.css'
 ]);
