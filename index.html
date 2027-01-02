@@ -21,7 +21,8 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <!-- SheetJS (xlsx) สำหรับส่งออกไฟล์ Excel (.xlsx) -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"
+    integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
 
   <script>
     tailwind.config = {
@@ -36,33 +37,13 @@
             secondary: '#003463',
             'bg-light': '#fff5ee',
             'bg-white': '#fffffe',
-            brand: {
-              50: '#f0fdfa',
-              100: '#ccfbf1',
-              200: '#99f6e4',
-              300: '#5eead4',
-              400: '#2dd4bf',
-              500: '#14b8a6',
-              600: '#0d9488',
-              700: '#0f766e',
-              800: '#115e59',
-              900: '#134e4a',
-            },
-            skyx: {
-              50: '#f0f9ff',
-              100: '#e0f2fe',
-              400: '#38bdf8',
-              500: '#0ea5e9',
-              600: '#0284c7',
-              700: '#0369a1',
-            }
           }
         }
       }
     };
   </script>
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20270102" />
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -71,92 +52,121 @@
     <!-- LKM Hospital Brand Accent Line (Navy → Orange) -->
     <div class="h-1 w-full bg-gradient-to-r from-[#003463] via-[#0c4b82] to-[#ff8f48]"></div>
 
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Main Header Row -->
-      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 py-3">
-        <!-- Brand & Hospital Identity -->
-        <div class="flex items-center gap-3.5 min-w-0">
-          <img
-            src="lkm/Logo-thai.png"
-            alt="โรงพยาบาลใกล้หมอ ลำพูน"
-            width="1222"
-            height="452"
-            decoding="async"
-            class="h-10 sm:h-11 w-auto shrink-0 select-none"
-          />
-          <div class="hidden sm:block h-8 w-px bg-[#003463]/15 shrink-0"></div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-base sm:text-lg font-extrabold tracking-tight brand-text-grad leading-tight">
-                Medical Support Division Plan 2027
-              </h1>
-              <span class="px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-[#fff5ee] text-[#b84f0c] border border-[#ff8f48]/35 whitespace-nowrap">
-                ปีงบประมาณ 2570
-              </span>
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8">
+      <!-- Main Header Row (compact on mobile, single row on xl+) -->
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2 sm:gap-3 py-2 sm:py-3">
+        <!-- Top Row on Mobile: Brand + Quick Actions -->
+        <div class="flex items-center justify-between gap-2 min-w-0 xl:flex-1">
+          <!-- Brand & Hospital Identity -->
+          <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+            <img
+              src="lkm/Logo-thai.png"
+              alt="โรงพยาบาลใกล้หมอ ลำพูน"
+              width="1222"
+              height="452"
+              decoding="async"
+              class="h-8 sm:h-11 w-auto shrink-0 select-none"
+            />
+            <div class="hidden sm:block h-8 w-px bg-[#003463]/15 shrink-0"></div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <h1 class="text-xs sm:text-lg font-extrabold tracking-tight brand-text-grad leading-tight truncate">
+                  Medical Support Plan 2027
+                </h1>
+                <span class="hidden sm:inline-block px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-[#fff5ee] text-[#b84f0c] border border-[#ff8f48]/35 whitespace-nowrap">
+                  ปีงบประมาณ 2570
+                </span>
+              </div>
+              <p class="hidden sm:block text-[11px] sm:text-xs text-slate-500 truncate">
+                ฝ่ายสนับสนุนทางการแพทย์ • โรงพยาบาลใกล้หมอ ลำพูน • ภก.ปริญญา เทพปัน
+              </p>
             </div>
-            <p class="text-[11px] sm:text-xs text-slate-500 truncate">
-              ฝ่ายสนับสนุนทางการแพทย์ • โรงพยาบาลใกล้หมอ ลำพูน • ภก.ปริญญา เทพปัน
-            </p>
+          </div>
+
+          <!-- Quick Action Controls (inline on mobile right side; hidden on xl where right bar renders) -->
+          <div class="flex xl:hidden items-center gap-1.5 shrink-0">
+            <button type="button" onclick="exportFullWorkbookXLSX()" title="ส่งออกสมุดงาน .xlsx"
+              class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition flex items-center gap-1">
+              <i class="fa-solid fa-file-excel"></i>
+              <span class="hidden sm:inline">.xlsx</span>
+            </button>
+            <button type="button" onclick="openUserProfileModal()" title="ข้อมูลผู้บันทึก"
+              class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 text-xs font-bold transition flex items-center gap-1">
+              <i class="fa-solid fa-user-pen text-[#ff8f48]"></i>
+              <span class="hidden sm:inline max-w-[120px] truncate" id="profile-chip-label-mobile">ภก.ปริญญา เทพปัน</span>
+            </button>
+            <button type="button" onclick="toggleHeaderToolsMenu(event)" aria-haspopup="true" aria-expanded="false" title="เครื่องมือและซิงค์ข้อมูล"
+              class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 text-xs font-bold transition flex items-center gap-1">
+              <i class="fa-solid fa-gear text-[#ff8f48]"></i>
+            </button>
           </div>
         </div>
 
-        <!-- Center Navigation Pills (3 Main Tabs) -->
-        <nav class="flex items-center gap-1 bg-[#fff5ee]/90 border border-[#ff8f48]/25 p-1 rounded-2xl overflow-x-auto shadow-inner">
+        <!-- Center Navigation Pills (3 Main Tabs — 3-col grid on mobile so nothing clips) -->
+        <nav class="nav-tabs-strip grid grid-cols-3 sm:flex sm:items-center gap-1 bg-[#fff5ee]/90 border border-[#ff8f48]/25 p-1 rounded-2xl shadow-inner">
           <button type="button" onclick="switchMainTab('dashboard')" id="nav-dashboard"
-            class="tab-pill-active flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all whitespace-nowrap">
-            <i class="fa-solid fa-chart-pie"></i>
-            <span>1. Dashboard</span>
+            class="tab-pill-active flex items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-[13px] font-bold transition-all whitespace-nowrap">
+            <i class="fa-solid fa-chart-pie text-[10px] sm:text-xs shrink-0"></i>
+            <span class="truncate">1. Dashboard</span>
           </button>
           <button type="button" onclick="switchMainTab('kpi-entry')" id="nav-kpi-entry"
-            class="text-slate-600 hover:text-[#003463] hover:bg-white/90 flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all whitespace-nowrap">
-            <i class="fa-solid fa-table-cells"></i>
-            <span id="nav-kpi-label">2. ลงข้อมูล KPI</span>
+            class="text-slate-600 hover:text-[#003463] hover:bg-white/90 flex items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-[13px] font-bold transition-all whitespace-nowrap">
+            <i class="fa-solid fa-table-cells text-[10px] sm:text-xs shrink-0"></i>
+            <span id="nav-kpi-label" class="truncate">2. ลงข้อมูล KPI (0)</span>
           </button>
           <button type="button" onclick="switchMainTab('action-plan')" id="nav-action-plan"
-            class="text-slate-600 hover:text-[#003463] hover:bg-white/90 flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all whitespace-nowrap">
-            <i class="fa-solid fa-list-check"></i>
-            <span id="nav-ap-label">3. Action Plan (0)</span>
+            class="text-slate-600 hover:text-[#003463] hover:bg-white/90 flex items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-[13px] font-bold transition-all whitespace-nowrap">
+            <i class="fa-solid fa-list-check text-[10px] sm:text-xs shrink-0"></i>
+            <span id="nav-ap-label" class="truncate">3. Action Plan (0)</span>
           </button>
         </nav>
 
-        <!-- Right Quick Action Bar -->
-        <div class="flex items-center gap-2 flex-wrap xl:flex-nowrap justify-end">
+        <!-- Desktop Right Quick Action Bar -->
+        <div class="hidden xl:flex items-center gap-2 shrink-0 justify-end relative">
           <button type="button" onclick="exportFullWorkbookXLSX()"
             class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap">
             <i class="fa-solid fa-file-excel"></i>
-            <span class="hidden sm:inline">ส่งออก .xlsx</span>
+            <span>ส่งออก .xlsx</span>
+          </button>
+          <button type="button" onclick="openUserProfileModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 text-xs font-semibold transition shadow-sm whitespace-nowrap">
+            <i class="fa-solid fa-user-pen text-[#ff8f48] text-[11px]"></i>
+            <span id="profile-chip-label">ผู้บันทึก: ภก.ปริญญา เทพปัน</span>
+          </button>
+          <button type="button" onclick="toggleHeaderToolsMenu(event)" id="header-tools-btn" aria-haspopup="true" aria-expanded="false" title="เครื่องมือ (Google Sheet / สำรอง / กู้คืน / รีเซ็ต)"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 text-xs font-bold transition shadow-sm whitespace-nowrap">
+            <i class="fa-solid fa-gear text-[#ff8f48]"></i>
+            <span>เครื่องมือ</span>
           </button>
         </div>
       </div>
 
-      <!-- Subtle Status & Profile Strip -->
-      <div class="border-t border-[#003463]/10 py-1.5 flex flex-wrap items-center justify-end gap-2 text-[11px]">
-        <button type="button" onclick="openGSheetModal()"
-          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 font-semibold transition shadow-sm">
-          <i class="fa-solid fa-table text-[#ff8f48] text-[10px]"></i>
-          <span>Google Sheet</span>
-        </button>
-        <button type="button" onclick="exportAllJSON()"
-          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 font-semibold transition shadow-sm">
-          <i class="fa-solid fa-download text-[#ff8f48] text-[10px]"></i>
-          <span>สำรองข้อมูล</span>
-        </button>
-        <button type="button" onclick="document.getElementById('import-json-input').click()"
-          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 font-semibold transition shadow-sm">
-          <i class="fa-solid fa-upload text-[#ff8f48] text-[10px]"></i>
-          <span>กู้คืนข้อมูล</span>
-        </button>
+      <!-- Shared Floating Tools Dropdown Menu (Desktop & Mobile) -->
+      <div class="relative">
+        <div id="header-tools-menu" class="hidden absolute right-0 top-1 z-50 w-60 rounded-2xl bg-white border border-[#003463]/15 shadow-xl py-1.5 text-xs">
+          <button type="button" onclick="closeHeaderToolsMenu(); openGSheetModal();"
+            class="w-full px-4 py-2.5 text-left hover:bg-[#fff5ee] text-[#003463] font-bold flex items-center gap-2.5 transition">
+            <i class="fa-solid fa-table text-[#ff8f48] w-4 text-center"></i>
+            <span>เชื่อมต่อ Google Sheet</span>
+          </button>
+          <button type="button" onclick="closeHeaderToolsMenu(); exportAllJSON();"
+            class="w-full px-4 py-2.5 text-left hover:bg-[#fff5ee] text-[#003463] font-bold flex items-center gap-2.5 transition">
+            <i class="fa-solid fa-download text-[#003463] w-4 text-center"></i>
+            <span>สำรองข้อมูล (.json)</span>
+          </button>
+          <button type="button" onclick="closeHeaderToolsMenu(); document.getElementById('import-json-input').click();"
+            class="w-full px-4 py-2.5 text-left hover:bg-[#fff5ee] text-[#003463] font-bold flex items-center gap-2.5 transition">
+            <i class="fa-solid fa-upload text-[#003463] w-4 text-center"></i>
+            <span>กู้คืนข้อมูล (.json)</span>
+          </button>
+          <div class="my-1 border-t border-slate-100"></div>
+          <button type="button" onclick="closeHeaderToolsMenu(); openResetModal();"
+            class="w-full px-4 py-2.5 text-left hover:bg-rose-50 text-rose-600 font-bold flex items-center gap-2.5 transition">
+            <i class="fa-solid fa-trash w-4 text-center"></i>
+            <span>รีเซ็ตข้อมูลทั้งหมด</span>
+          </button>
+        </div>
         <input type="file" id="import-json-input" accept=".json,application/json" onchange="importAllJSON(event)" class="hidden" aria-label="เลือกไฟล์สำรอง .json" />
-        <button type="button" onclick="openResetModal()"
-          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 font-semibold transition shadow-sm">
-          <i class="fa-solid fa-trash text-[#ff8f48] text-[10px]"></i>
-          <span>ล้างข้อมูลทั้งหมด</span>
-        </button>
-        <button type="button" onclick="openUserProfileModal()"
-          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 font-semibold transition shadow-sm">
-          <i class="fa-solid fa-user-pen text-[#ff8f48] text-[10px]"></i>
-          <span id="profile-chip-label">ผู้บันทึก: ภก.ปริญญา เทพปัน</span>
-        </button>
       </div>
     </div>
   </header>
@@ -232,25 +242,21 @@
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="goToDeptDashboard(currentKPIEntryDept)"
-              class="px-3.5 py-2 rounded-xl bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 text-xs font-bold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-arrow-left text-[#ff8f48]"></i> <span id="kpi-back-label">Dashboard</span>
-            </button>
             <a href="kpi-entry.html" id="kpi-entry-full-link"
-              class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 text-xs font-bold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-file-import text-sky-500"></i> นำเข้า .xlsx (หน้าลงข้อมูลเต็ม)
+              class="px-3.5 py-2 rounded-xl bg-[#fff5ee] hover:bg-[#ffeadc] text-[#003463] border border-[#ff8f48]/35 text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-up-right-from-square text-[#ff8f48]"></i> เปิดหน้าลงข้อมูลเต็มจอ
             </a>
+            <button type="button" onclick="openAddKPIModal()"
+              class="btn-primary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> เพิ่ม KPI ใหม่
+            </button>
             <button type="button" onclick="exportKPIsToXLSX()"
               class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition flex items-center gap-1.5">
               <i class="fa-solid fa-file-excel"></i> ส่งออก .xlsx
             </button>
             <button type="button" onclick="exportKPIsToCSV()"
-              class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 text-xs font-bold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-file-csv text-sky-500"></i> CSV
-            </button>
-            <button type="button" onclick="openAddKPIModal()"
-              class="btn-primary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
-              <i class="fa-solid fa-plus"></i> เพิ่ม KPI ใหม่
+              class="px-3 py-2 rounded-xl bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-file-csv text-[#ff8f48]"></i> CSV
             </button>
             <button type="button" onclick="openClearMonthlyModal()"
               class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold transition flex items-center gap-1.5">
@@ -260,29 +266,29 @@
         </div>
 
         <!-- Filter & Department Pills -->
-        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pt-2 border-t border-teal-50">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pt-2 border-t border-[#003463]/10">
           <div id="kpi-entry-dept-pills" class="flex flex-wrap items-center gap-1.5"></div>
           <div class="flex flex-wrap items-center gap-2">
             <div class="relative">
               <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
               <input type="text" id="kpi-search" oninput="renderKPIEntryTable()" placeholder="ค้นหาชื่อตัวชี้วัด..."
-                class="pl-8 pr-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-400 w-48" />
+                class="pl-8 pr-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463] w-48" />
             </div>
             <select id="kpi-filter-bsc" onchange="renderKPIEntryTable()"
-              class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-400">
+              class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463]">
               <option value="ALL">ทุกมุมมอง BSC</option>
-              <option value="Financial">Financial (การเงิน)</option>
-              <option value="Customer">Customer (ผู้รับบริการ)</option>
-              <option value="Internal Process">Internal Process (กระบวนการ)</option>
-              <option value="Learning & Growth">Learning & Growth (บุคลากร)</option>
+              <option value="Financial">การเงิน (Financial)</option>
+              <option value="Customer">ผู้รับบริการ (Customer)</option>
+              <option value="Internal Process">กระบวนการภายใน (Internal Process)</option>
+              <option value="Learning & Growth">การเรียนรู้และพัฒนา (Learning &amp; Growth)</option>
             </select>
             <select id="kpi-filter-status" onchange="renderKPIEntryTable()"
-              class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-400">
+              class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463]">
               <option value="ALL">ทุกสถานะ</option>
               <option value="green">ผ่านเป้า (≥100%)</option>
               <option value="yellow">เฝ้าระวัง (90–99%)</option>
-              <option value="red">ต่ำกว่าเป้า / เกิดเหตุ</option>
-              <option value="none">ยังไม่กรอกข้อมูล</option>
+              <option value="red">ต่ำกว่าเป้า (&lt;90% / เกิดเหตุ)</option>
+              <option value="none">รอข้อมูล</option>
             </select>
           </div>
         </div>
@@ -291,13 +297,13 @@
         <div id="kpi-entry-stats" class="flex flex-wrap items-center gap-2 text-[11px] font-bold"></div>
       </div>
 
-      <!-- Editable Spreadsheet Table -->
+      <!-- Editable Spreadsheet Table (Sticky Header) -->
       <div class="surface-card rounded-3xl overflow-hidden">
-        <div class="overflow-x-auto">
+        <div class="kpi-table-scroll">
           <table class="w-full text-left border-collapse min-w-[1380px]">
-            <thead class="table-head-grad">
+            <thead class="table-head-grad sticky top-0 z-30">
               <tr class="text-white text-[11px] tracking-wide">
-                <th class="py-3.5 px-3.5 sticky left-0 bg-[#003463] z-20 w-72 border-r border-white/20">ตัวชี้วัด (KPI) / แผนก</th>
+                <th class="py-3.5 px-3.5 sticky left-0 bg-[#003463] z-30 w-72 border-r border-white/20">ตัวชี้วัด (KPI) / แผนก</th>
                 <th class="py-3.5 px-2 text-center w-24">เป้าหมาย 2570</th>
                 <th class="py-3.5 px-1 text-center w-16">ม.ค.</th>
                 <th class="py-3.5 px-1 text-center w-16">ก.พ.</th>
@@ -316,7 +322,7 @@
                 <th class="py-3.5 px-2 text-center bg-[#00284d] w-20">จัดการ</th>
               </tr>
             </thead>
-            <tbody id="kpi-entry-tbody" class="divide-y divide-teal-50/80 text-xs bg-white/95"></tbody>
+            <tbody id="kpi-entry-tbody" class="divide-y divide-slate-100 text-xs bg-white/95"></tbody>
           </table>
         </div>
       </div>
@@ -341,10 +347,6 @@
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="goToDeptDashboard(document.getElementById('ap-filter-dept').value)"
-              class="px-3.5 py-2 rounded-xl bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 text-xs font-bold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-arrow-left text-[#ff8f48]"></i> <span id="ap-back-label">Dashboard</span>
-            </button>
             <!-- View Toggle -->
             <div class="bg-[#fff5ee] border border-[#ff8f48]/25 p-1 rounded-xl flex items-center">
               <button type="button" onclick="setActionPlanView('table')" id="ap-view-table-btn"
@@ -372,14 +374,14 @@
         </div>
 
         <!-- Filters Row -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2 border-t border-teal-50">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2 border-t border-[#003463]/10">
           <div class="relative col-span-2 sm:col-span-1 lg:col-span-2">
             <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
             <input type="text" id="ap-search" oninput="renderActionPlans()" placeholder="ค้นหาโครงการ, Key Result, ผู้รับผิดชอบ..."
-              class="w-full pl-8 pr-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-400" />
+              class="w-full pl-8 pr-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463]" />
           </div>
           <select id="ap-filter-dept" onchange="renderActionPlans(); syncRoute();"
-            class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-400">
+            class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463]">
             <option value="ALL">ทุกแผนก</option>
             <option value="DIV">ระดับฝ่าย (DIV)</option>
             <option value="PHA">เภสัชกรรม (PHA)</option>
@@ -389,7 +391,7 @@
             <option value="NUT">โภชนาการ (NUT)</option>
           </select>
           <select id="ap-filter-strategy" onchange="renderActionPlans()"
-            class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-400">
+            class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463]">
             <option value="ALL">ทุกกลยุทธ์ (S1–S6)</option>
             <option value="S1">S1 Quality & Safety</option>
             <option value="S2">S2 Fast & Seamless</option>
@@ -399,7 +401,7 @@
             <option value="S6">S6 People & Competency</option>
           </select>
           <select id="ap-filter-status" onchange="renderActionPlans()"
-            class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-400">
+            class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463]">
             <option value="ALL">ทุกสถานะ</option>
             <option value="Completed">เสร็จสิ้น (Completed)</option>
             <option value="In Progress">กำลังดำเนินการ</option>
@@ -407,7 +409,7 @@
             <option value="Not Started">ยังไม่เริ่ม</option>
           </select>
           <select id="ap-filter-quarter" onchange="renderActionPlans()"
-            class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-400">
+            class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463]">
             <option value="ALL">ทุกช่วงเวลา</option>
             <option value="Q1">Q1</option>
             <option value="Q2">Q2</option>
@@ -429,11 +431,11 @@
             </label>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="expandCollapseAllAP(true)" class="text-[11px] font-bold text-teal-600 hover:text-teal-800 hover:underline">
+            <button type="button" onclick="expandCollapseAllAP(true)" class="text-[11px] font-bold text-[#003463] hover:text-[#ff8f48] hover:underline">
               ขยาย Timeline ทั้งหมด
             </button>
             <span class="text-slate-300">|</span>
-            <button type="button" onclick="expandCollapseAllAP(false)" class="text-[11px] font-bold text-slate-500 hover:text-slate-700 hover:underline">
+            <button type="button" onclick="expandCollapseAllAP(false)" class="text-[11px] font-bold text-slate-500 hover:text-[#003463] hover:underline">
               ย่อทั้งหมด
             </button>
           </div>
@@ -490,12 +492,12 @@
         <div>
           <label class="block font-bold text-slate-700 mb-1">ชื่อตัวชี้วัด (KPI) <span class="text-rose-500">*</span></label>
           <input type="text" id="kpi-name" required placeholder="เช่น รายได้โครงการ CT Scan"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-400 font-medium" />
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463] font-medium" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-bold text-slate-700 mb-1">แผนกที่รับผิดชอบ</label>
-            <select id="kpi-dept" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-400 font-semibold">
+            <select id="kpi-dept" onchange="syncKPIModalFields()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463] font-semibold">
               <option value="DIV">ระดับฝ่าย (DIV)</option>
               <option value="PHA">เภสัชกรรม (PHA)</option>
               <option value="LAB">ห้องปฏิบัติการ (LAB)</option>
@@ -506,35 +508,36 @@
           </div>
           <div>
             <label class="block font-bold text-slate-700 mb-1">มุมมอง Balanced Scorecard</label>
-            <select id="kpi-bsc" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-400 font-semibold">
-              <option value="Financial">Financial (การเงิน)</option>
-              <option value="Customer">Customer (ผู้รับบริการ)</option>
-              <option value="Internal Process">Internal Process (กระบวนการ)</option>
-              <option value="Learning & Growth">Learning & Growth (บุคลากร)</option>
+            <select id="kpi-bsc" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463] font-semibold">
+              <option value="Financial">การเงิน (Financial)</option>
+              <option value="Customer">ผู้รับบริการ (Customer)</option>
+              <option value="Internal Process">กระบวนการภายใน (Internal Process)</option>
+              <option value="Learning & Growth">การเรียนรู้และพัฒนา (Learning &amp; Growth)</option>
             </select>
           </div>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <div>
             <label class="block font-bold text-slate-700 mb-1">เป้าหมาย 2570 <span class="text-rose-500">*</span></label>
-            <input type="number" step="any" id="kpi-target" required
-              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-400 font-bold tabular-nums" />
+            <input type="number" step="any" min="0" id="kpi-target" required
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463] disabled:bg-slate-100 disabled:text-slate-400 font-bold tabular-nums" />
           </div>
           <div>
             <label class="block font-bold text-slate-700 mb-1">หน่วยวัด</label>
             <input type="text" id="kpi-unit" placeholder="บาท / % / นาที / ครั้ง"
-              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-400" />
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463]" />
           </div>
           <div class="col-span-2 sm:col-span-1">
             <label class="block font-bold text-slate-700 mb-1">น้ำหนักคะแนน BSC</label>
-            <input type="number" step="any" min="0" max="100" id="kpi-weight" value="0"
-              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-400 tabular-nums" />
+            <input type="number" step="any" min="0" max="100" id="kpi-weight" value="0" oninput="syncKPIModalFields()"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463] disabled:bg-slate-100 disabled:text-slate-400 tabular-nums" />
+            <span id="kpi-weight-hint" class="block text-[10px] text-slate-500 mt-0.5"></span>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block font-bold text-slate-700 mb-1">ทิศทางเป้าหมาย</label>
-            <select id="kpi-direction" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-400">
+            <select id="kpi-direction" onchange="syncKPIModalFields('direction')" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463]">
               <option value="higher">ยิ่งสูงยิ่งดี (≥)</option>
               <option value="lower">ยิ่งต่ำยิ่งดี (≤)</option>
               <option value="zero">ต้องเป็นศูนย์ (= 0)</option>
@@ -542,7 +545,7 @@
           </div>
           <div>
             <label class="block font-bold text-slate-700 mb-1">การคำนวณ YTD</label>
-            <select id="kpi-agg" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-400">
+            <select id="kpi-agg" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463] disabled:bg-slate-100 disabled:text-slate-400">
               <option value="avg">ค่าเฉลี่ย (avg)</option>
               <option value="sum">ผลรวมสะสม (sum)</option>
               <option value="latest">ค่าล่าสุด (latest)</option>
@@ -551,12 +554,12 @@
           <div>
             <label class="block font-bold text-slate-700 mb-1">ปีฐาน 2569</label>
             <input type="text" id="kpi-baseline" placeholder="เช่น 20 นาที"
-              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-400" />
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463]" />
           </div>
         </div>
-        <div class="flex flex-wrap gap-5 pt-1 bg-teal-50/60 border border-teal-100 rounded-2xl p-3">
-          <label class="inline-flex items-center gap-2 font-bold text-sky-700 cursor-pointer">
-            <input type="checkbox" id="kpi-is-revenue" class="rounded border-sky-300 text-sky-600 focus:ring-sky-400" />
+        <div class="flex flex-wrap gap-5 pt-1 bg-[#fff5ee]/80 border border-[#ff8f48]/25 rounded-2xl p-3">
+          <label class="inline-flex items-center gap-2 font-bold text-[#003463] cursor-pointer">
+            <input type="checkbox" id="kpi-is-revenue" class="rounded border-[#003463]/30 text-[#003463] focus:ring-[#ff8f48]" />
             <span>นับเป็นตัวชี้วัด "รายได้โครงการ"</span>
           </label>
           <label class="inline-flex items-center gap-2 font-bold text-emerald-700 cursor-pointer">
@@ -598,17 +601,17 @@
         <div>
           <label class="block font-bold text-slate-700 mb-1">ชื่อโครงการ / Action Plan <span class="text-rose-500">*</span></label>
           <input type="text" id="ap-title" required placeholder="เช่น SSO Fast Track รับยาผู้ประกันตนรวดเร็ว"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-400 font-medium" />
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463] font-medium" />
         </div>
         <div>
           <label class="block font-bold text-slate-700 mb-1">ผลลัพธ์ที่คาดหวัง (Key Result)</label>
           <input type="text" id="ap-kr" placeholder="เช่น รอรับยาไม่เกิน 15 นาที รองรับผู้ประกันตน 8,000 ราย"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-400" />
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463]" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block font-bold text-slate-700 mb-1">แผนก</label>
-            <select id="ap-dept" onchange="renderAPKPIPicker()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-400 font-semibold">
+            <select id="ap-dept" onchange="renderAPKPIPicker()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463] font-semibold">
               <option value="DIV">ระดับฝ่าย (DIV)</option>
               <option value="PHA">เภสัชกรรม (PHA)</option>
               <option value="LAB">ห้องปฏิบัติการ (LAB)</option>
@@ -619,7 +622,7 @@
           </div>
           <div>
             <label class="block font-bold text-slate-700 mb-1">กลยุทธ์หลัก</label>
-            <select id="ap-strategy" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-400 font-semibold">
+            <select id="ap-strategy" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463] font-semibold">
               <option value="S1">S1 Quality & Safety</option>
               <option value="S2">S2 Fast & Seamless</option>
               <option value="S3">S3 Cost Optimization</option>
@@ -630,7 +633,7 @@
           </div>
           <div>
             <label class="block font-bold text-slate-700 mb-1">ความสำคัญ</label>
-            <select id="ap-priority" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-400 font-semibold">
+            <select id="ap-priority" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463] font-semibold">
               <option value="Critical">Critical (เร่งด่วนมาก)</option>
               <option value="High">High (สูง)</option>
               <option value="Medium">Medium (ปานกลาง)</option>
@@ -641,24 +644,26 @@
           <div>
             <label class="block font-bold text-slate-700 mb-1">ผู้รับผิดชอบ</label>
             <input type="text" id="ap-owner" placeholder="เช่น ภก.ปริญญา เทพปัน"
-              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-400" />
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463]" />
           </div>
           <div>
             <label class="block font-bold text-slate-700 mb-1">ช่วงเวลาดำเนินงาน</label>
-            <select id="ap-quarter" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-400 font-semibold">
+            <select id="ap-quarter" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463] font-semibold">
               <option value="Q1">Q1</option>
               <option value="Q2">Q2</option>
               <option value="Q3">Q3</option>
               <option value="Q4">Q4</option>
               <option value="Q1-Q2">Q1–Q2</option>
+              <option value="Q1-Q3">Q1–Q3</option>
               <option value="Q2-Q3">Q2–Q3</option>
+              <option value="Q2-Q4">Q2–Q4</option>
               <option value="Q3-Q4">Q3–Q4</option>
               <option value="Q1-Q4">Q1–Q4 (ตลอดปี)</option>
             </select>
           </div>
           <div>
             <label class="block font-bold text-slate-700 mb-1">สถานะ</label>
-            <select id="ap-status" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-400 font-semibold">
+            <select id="ap-status" onchange="syncAPModalStatusProgress('status')" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463] font-semibold">
               <option value="Not Started">ยังไม่เริ่ม</option>
               <option value="In Progress">กำลังดำเนินการ</option>
               <option value="At Risk">ล่าช้า / เสี่ยง</option>
@@ -668,8 +673,8 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
           <div class="sm:col-span-5">
-            <label class="block font-bold text-slate-700 mb-1">ความคืบหน้า: <span id="ap-progress-label" class="text-teal-600 tabular-nums">0%</span></label>
-            <input type="range" min="0" max="100" step="5" id="ap-progress" oninput="document.getElementById('ap-progress-label').textContent = this.value + '%'"
+            <label class="block font-bold text-slate-700 mb-1">ความคืบหน้า: <span id="ap-progress-label" class="text-[#003463] tabular-nums">0%</span></label>
+            <input type="range" min="0" max="100" step="1" id="ap-progress" oninput="syncAPModalStatusProgress('progress')"
               class="w-full ap-slider mt-1" />
           </div>
           <div class="sm:col-span-7 flex flex-wrap gap-4 pt-3 sm:pt-4">
@@ -686,7 +691,7 @@
         <div>
           <label class="block font-bold text-slate-700 mb-1">หมายเหตุ / ความคืบหน้าล่าสุด</label>
           <textarea id="ap-notes" rows="2" placeholder="ระบุความก้าวหน้า อุปสรรค หรือสิ่งที่ต้องสนับสนุน..."
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-400"></textarea>
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463]"></textarea>
         </div>
         <div>
           <label class="block font-bold text-slate-700 mb-1">KPI ที่เกี่ยวข้อง</label>
@@ -699,19 +704,19 @@
           <p class="text-[11px] text-slate-500 mt-1">ด้านของ KPI ที่เลือกไว้ข้างบนจะเชื่อมโยงให้อัตโนมัติ</p>
         </div>
         <!-- Optional: Append to Monthly Timeline -->
-        <div class="bg-teal-50/70 border border-teal-100 rounded-2xl p-3 space-y-2">
-          <label class="inline-flex items-center gap-2 font-bold text-teal-800 cursor-pointer">
-            <input type="checkbox" id="ap-log-timeline" onchange="toggleModalTimelineMonth()" class="rounded border-teal-300 text-teal-600 focus:ring-teal-400" />
+        <div class="bg-[#fff5ee]/80 border border-[#ff8f48]/30 rounded-2xl p-3 space-y-2">
+          <label class="inline-flex items-center gap-2 font-bold text-[#003463] cursor-pointer">
+            <input type="checkbox" id="ap-log-timeline" onchange="toggleModalTimelineMonth()" class="rounded border-[#ff8f48]/50 text-[#003463] focus:ring-[#ff8f48]" />
             <span>บันทึกหมายเหตุนี้ลงใน Timeline รายเดือนด้วย</span>
           </label>
           <div id="ap-log-month-wrap" class="hidden grid grid-cols-2 gap-2 pt-1">
             <div>
               <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">ประจำเดือน</label>
-              <select id="ap-log-month" class="w-full px-2.5 py-1.5 rounded-xl border border-teal-200 bg-white text-xs font-bold"></select>
+              <select id="ap-log-month" onchange="onTimelineMonthChange(this, 'ap-log-date')" class="w-full px-2.5 py-1.5 rounded-xl border border-[#003463]/20 bg-white text-xs font-bold"></select>
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">วันที่บันทึก</label>
-              <input type="date" id="ap-log-date" class="w-full px-2.5 py-1.5 rounded-xl border border-teal-200 bg-white text-xs" />
+              <input type="date" id="ap-log-date" class="w-full px-2.5 py-1.5 rounded-xl border border-[#003463]/20 bg-white text-xs" />
             </div>
           </div>
         </div>
@@ -766,21 +771,22 @@
         <div>
           <label class="block font-bold text-slate-700 mb-1">ชื่อ-สกุลผู้บันทึก <span class="text-rose-500">*</span></label>
           <input type="text" id="profile-name-input" required placeholder="เช่น น.ส.ณัฐกานต์ สุขเป้ง"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-400 font-medium" />
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463] font-medium" />
         </div>
         <div>
           <label class="block font-bold text-slate-700 mb-1">แผนกประจำตัว</label>
-          <select id="profile-dept-input" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-400 font-semibold">
+          <select id="profile-dept-input" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 focus:border-[#003463] font-semibold">
             <option value="ALL">ผู้บริหาร / ดูทุกแผนก</option>
-            <option value="PHA">แผนกเภสัชกรรม (PHA)</option>
-            <option value="LAB">แผนกห้องปฏิบัติการ (LAB)</option>
-            <option value="XRY">แผนกรังสีวินิจฉัย (XRY)</option>
-            <option value="PHT">แผนกกายภาพบำบัด (PHT)</option>
-            <option value="NUT">แผนกโภชนาการ (NUT)</option>
+            <option value="DIV">ระดับฝ่าย (DIV)</option>
+            <option value="PHA">เภสัชกรรม (PHA)</option>
+            <option value="LAB">ห้องปฏิบัติการ (LAB)</option>
+            <option value="XRY">รังสีวินิจฉัย (XRY)</option>
+            <option value="PHT">กายภาพบำบัด (PHT)</option>
+            <option value="NUT">โภชนาการ (NUT)</option>
           </select>
         </div>
-        <p class="text-[11px] text-slate-500 bg-teal-50/70 border border-teal-100 rounded-xl p-2.5">
-          ระบบจะเติมชื่อนี้ให้อัตโนมัติเมื่อคุณเพิ่มบันทึกใน Timeline รายเดือนของ Action Plan
+        <p class="text-[11px] text-[#003463] bg-[#fff5ee]/80 border border-[#ff8f48]/25 rounded-xl p-2.5">
+          ระบบจะเติมชื่อนี้ให้อัตโนมัติเมื่อคุณเพิ่มบันทึกใน Timeline รายเดือนของ Action Plan และบันทึกกิจกรรมในทั้งสองหน้า
         </p>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('modal-user-profile')"
@@ -800,15 +806,15 @@
   <div id="modal-gsheet-sync" class="fixed inset-0 z-50 hidden items-center justify-center bg-sky-950/45 backdrop-blur-sm p-3 sm:p-5" onclick="if(event.target===this) closeModal('modal-gsheet-sync')">
     <div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden border border-white fade-up">
       <!-- Header -->
-      <div class="bg-gradient-to-r from-emerald-600 via-teal-500 to-cyan-500 text-white px-5 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0">
+      <div class="bg-gradient-to-r from-[#003463] via-[#0b4a82] to-[#135c9c] text-white px-5 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center shrink-0">
+          <div class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 text-[#ff8f48] flex items-center justify-center shrink-0">
             <i class="fa-solid fa-table text-xl"></i>
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <h3 class="text-sm sm:text-base font-extrabold truncate">เชื่อมต่อ Google Sheet บันทึกข้อมูลอัตโนมัติ</h3>
-              <span class="px-2 py-0.5 rounded-full bg-white/25 border border-white/30 text-[10px] font-bold">Two-Way Sync</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#ff8f48]/25 border border-[#ff8f48]/45 text-[10px] font-bold">Two-Way Sync</span>
             </div>
             <p class="text-[11px] text-white/90 truncate">ชื่อไฟล์ปลายทาง: <strong id="gsheet-header-name-text">KPI ฝ่ายสนับสนุนทางการแพทย์</strong> (5 ชีตอัตโนมัติ)</p>
           </div>
@@ -819,23 +825,23 @@
       </div>
 
       <!-- Sub-tab Navigation -->
-      <div class="px-5 pt-3 pb-2 bg-emerald-50/50 border-b border-emerald-100 flex flex-wrap items-center gap-1.5 shrink-0">
+      <div class="px-5 pt-3 pb-2 bg-[#fff5ee]/70 border-b border-[#ff8f48]/25 flex flex-wrap items-center gap-1.5 shrink-0">
         <button type="button" id="gs-tab-connect" onclick="switchGSheetTab('connect')"
-          class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition">
+          class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#003463] text-white shadow-sm transition">
           <i class="fa-solid fa-plug mr-1"></i> 1. เชื่อมต่อ &amp; ซิงค์
         </button>
         <button type="button" id="gs-tab-script" onclick="switchGSheetTab('script')"
-          class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 transition">
+          class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-[#fff5ee] hover:text-[#003463] transition">
           <i class="fa-solid fa-code mr-1"></i> 2. สร้างไฟล์ &amp; โค้ด Code.gs
         </button>
         <button type="button" id="gs-tab-help" onclick="switchGSheetTab('help')"
-          class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 transition">
+          class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-[#fff5ee] hover:text-[#003463] transition">
           <i class="fa-solid fa-circle-question mr-1"></i> 3. คำแนะนำ &amp; แก้ปัญหา
         </button>
       </div>
 
       <!-- Body -->
-      <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-4 text-xs bg-gradient-to-b from-white to-teal-50/20">
+      <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-4 text-xs bg-gradient-to-b from-white to-[#fff5ee]/30">
         <!-- SUB-TAB 1: CONNECT & SYNC -->
         <div id="gs-panel-connect" class="space-y-4">
           <!-- Connection Status Banner -->
@@ -862,7 +868,7 @@
           </div>
 
           <!-- Sheet Name & Web App URL Form -->
-          <div class="rounded-2xl bg-white border border-teal-100 p-4 space-y-3 shadow-sm">
+          <div class="rounded-2xl bg-white border border-[#003463]/15 p-4 space-y-3 shadow-sm">
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
               <div class="sm:col-span-5">
                 <label class="block font-bold text-slate-700 mb-1">ชื่อ Google Sheet ปลายทาง</label>
@@ -902,7 +908,7 @@
                 <i class="fa-solid fa-plug-circle-check"></i> ทดสอบ &amp; เชื่อมต่อ Google Sheet
               </button>
               <button type="button" id="gs-btn-push-all" onclick="pushAllToGSheet(true)"
-                class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold transition flex items-center gap-1.5">
+                class="px-4 py-2.5 rounded-xl bg-[#003463] hover:bg-[#0b4a82] disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold transition flex items-center gap-1.5">
                 <i class="fa-solid fa-cloud-arrow-up"></i> บันทึกข้อมูลทั้งหมดขึ้น Sheet
               </button>
               <button type="button" id="gs-btn-pull" onclick="confirmPullFromGSheet()"
@@ -928,7 +934,7 @@
           <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <h4 class="font-extrabold text-slate-800 flex items-center gap-1.5">
-                <i class="fa-solid fa-clock-rotate-left text-teal-500"></i> บันทึกการทำงานซิงค์ล่าสุด
+                <i class="fa-solid fa-clock-rotate-left text-[#ff8f48]"></i> บันทึกการทำงานซิงค์ล่าสุด
               </h4>
               <button type="button" onclick="clearGSheetLogs()" class="text-[11px] font-bold text-slate-400 hover:text-rose-500">ล้างประวัติ</button>
             </div>
@@ -939,9 +945,9 @@
         <!-- SUB-TAB 2: SETUP & CODE.GS -->
         <div id="gs-panel-script" class="hidden space-y-4">
           <!-- 5-Step Setup Wizard -->
-          <div class="rounded-2xl bg-gradient-to-br from-emerald-50/90 via-teal-50/60 to-sky-50/80 border border-emerald-200 p-4 space-y-2.5">
-            <h4 class="text-sm font-extrabold text-emerald-900 flex items-center gap-2">
-              <i class="fa-solid fa-wand-magic-sparkles text-emerald-600"></i> ขั้นตอนสร้างไฟล์ "KPI ฝ่ายสนับสนุนทางการแพทย์" อัตโนมัติ (ทำครั้งเดียว)
+          <div class="rounded-2xl bg-gradient-to-br from-[#fff5ee] via-white to-slate-50 border border-[#ff8f48]/30 p-4 space-y-2.5">
+            <h4 class="text-sm font-extrabold text-[#003463] flex items-center gap-2">
+              <i class="fa-solid fa-wand-magic-sparkles text-[#ff8f48]"></i> ขั้นตอนสร้างไฟล์ "KPI ฝ่ายสนับสนุนทางการแพทย์" อัตโนมัติ (ทำครั้งเดียว)
             </h4>
             <ol class="space-y-1.5 text-[11px] text-slate-700 list-decimal pl-5 leading-relaxed">
               <li>กดปุ่ม <strong>"คัดลอกโค้ด Code.gs"</strong> ด้านล่าง (หรือกด <strong>ดาวน์โหลด Code.gs</strong>)</li>
@@ -1019,7 +1025,7 @@
 
       <!-- Footer -->
       <div class="bg-slate-50 border-t border-slate-200 px-5 sm:px-6 py-3 flex items-center justify-between gap-2 shrink-0">
-        <span class="text-[11px] text-slate-500"><i class="fa-solid fa-circle-info text-teal-500 mr-1"></i>ระบบไม่ใช้ฐานข้อมูลภายนอกอื่น ข้อมูลถูกส่งตรงระหว่างเบราว์เซอร์ของคุณกับ Google Sheet ของคุณเท่านั้น</span>
+        <span class="text-[11px] text-slate-500"><i class="fa-solid fa-circle-info text-[#ff8f48] mr-1"></i>ระบบไม่ใช้ฐานข้อมูลภายนอกอื่น ข้อมูลถูกส่งตรงระหว่างเบราว์เซอร์ของคุณกับ Google Sheet ของคุณเท่านั้น</span>
         <button type="button" onclick="closeModal('modal-gsheet-sync')"
           class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition">
           ปิดหน้าต่าง
@@ -1029,7 +1035,7 @@
   </div>
 
   <!-- ==================== APPLICATION SCRIPT ==================== -->
-  <script src="kpi-core.js?v=20261230"></script>
-  <script src="app.js?v=20261230"></script>
+  <script src="kpi-core.js?v=20270102"></script>
+  <script src="app.js?v=20270102"></script>
 </body>
 </html>

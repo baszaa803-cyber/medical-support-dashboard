@@ -97,8 +97,14 @@ function isAllowedStaticPath(pathname) {
   return false;
 }
 
+const STATIC_ALIASES = {
+  '/': '/index.html',
+  '/kpi-entry': '/kpi-entry.html',
+  '/favicon.ico': '/lkm/favicon.ico'
+};
+
 function serveStaticFile(req, res, pathname) {
-  const targetPath = pathname === '/' ? '/index.html' : pathname;
+  const targetPath = Object.hasOwn(STATIC_ALIASES, pathname) ? STATIC_ALIASES[pathname] : pathname;
   if (!isAllowedStaticPath(targetPath)) {
     sendJson(res, 404, { ok: false, error: { code: 'NOT_FOUND', message: 'ไม่พบทรัพยากรที่ร้องขอ' } });
     return;
@@ -163,6 +169,14 @@ export function createServer({ dbPath = DB_PATH, logsDir = LOGS_DIR } = {}) {
       }
 
       if (req.method === 'GET' || req.method === 'HEAD') {
+        if (pathname === '/kpi-entry/') {
+          res.writeHead(301, {
+            Location: `/kpi-entry${url.search}`,
+            'Cache-Control': 'no-cache'
+          });
+          res.end();
+          return;
+        }
         serveStaticFile(req, res, pathname);
         return;
       }

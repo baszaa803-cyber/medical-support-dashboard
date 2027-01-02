@@ -202,12 +202,18 @@ input[type="range"].ap-slider::-webkit-slider-thumb {
   to { opacity: 1; transform: translateY(0); }
 }
 
-.pulse-ring {
-  animation: pulseRing 2.6s ease-in-out infinite;
+/* Sticky KPI Table Scroll Container */
+.kpi-table-scroll {
+  overflow: auto;
+  max-height: max(360px, calc(100vh - 210px));
 }
-@keyframes pulseRing {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 143, 72, 0.32); }
-  50% { box-shadow: 0 0 0 7px rgba(255, 143, 72, 0); }
+
+/* Mobile Header & Navigation Polish */
+.nav-tabs-strip {
+  scrollbar-width: none;
+}
+.nav-tabs-strip::-webkit-scrollbar {
+  display: none;
 }
 
 /* Hero Subtle Pattern (LKM Secondary Navy + Warm Orange Radial Wash) */
@@ -225,8 +231,7 @@ input[type="range"].ap-slider::-webkit-slider-thumb {
   .card-lift,
   .btn-excel,
   .btn-primary,
-  .fade-up,
-  .pulse-ring {
+  .fade-up {
     animation: none !important;
     transition: none !important;
     transform: none !important;

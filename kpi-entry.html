@@ -3,176 +3,923 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ลงข้อมูล KPI และผลปฏิบัติงานรายเดือน 2570 | ฝ่ายสนับสนุนทางการแพทย์</title>
-<link rel="icon" href="lkm/favicon.ico" />
+<title>ลงข้อมูล KPI รายเดือน 2570 | Medical Support Strategic Dashboard 2027 | โรงพยาบาลใกล้หมอ ลำพูน</title>
+<link rel="icon" href="lkm/favicon.ico" sizes="any" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=20270102" />
 <!-- ใช้เฉพาะ .xlsx: ถ้าโหลดไม่ได้ ส่วนอื่นของหน้ายังทำงานตามปกติ -->
 <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"
   integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
 <style>
 :root {
-  --bg: #f3fafc; --ink: #0f172a; --ink-2: #475569; --line: #dbe7ec; --card: #fff;
-  --teal: #0d9488; --teal-d: #0f766e; --sky: #0284c7;
-  --name-w: 310px; --head-h: 46px;
+  --ink: #0f172a;
+  --ink-2: #475569;
+  --line: rgba(0, 52, 99, 0.12);
+  --line-soft: rgba(0, 52, 99, 0.08);
+  --card: rgba(255, 255, 254, 0.96);
+  --navy: #003463;
+  --navy-2: #0b4a82;
+  --navy-d: #00284d;
+  --orange: #ff8f48;
+  --orange-d: #eb752a;
+  --peach: #fff5ee;
+  --peach-2: #ffeadb;
+  --name-w: 252px;
+  --head-h: 44px;
   --num: 'Inter', 'Noto Sans Thai', system-ui, sans-serif;
 }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 'Noto Sans Thai', system-ui, sans-serif; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 1.5;
+}
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
-:focus-visible { outline: 3px solid #38bdf8; outline-offset: 1px; }
+:focus-visible { outline: 3px solid rgba(255, 143, 72, 0.65); outline-offset: 1px; }
 [hidden] { display: none !important; }
 .num { font-family: var(--num); font-variant-numeric: tabular-nums; }
-.page { max-width: 1840px; margin: 0 auto; padding: 20px 24px 28px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 
-header { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; align-items: flex-end; }
-h1 { font-size: 24px; line-height: 1.35; margin: 0; text-wrap: balance; }
-header p { margin: 4px 0 0; color: var(--ink-2); }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.btn { min-height: 40px; padding: 7px 14px; border-radius: 10px; border: 1px solid #c5d6dd; background: #fff; font-weight: 600; font-size: 14px; }
-.btn:hover { border-color: var(--teal); background: #f0fdfa; }
-.btn.primary { background: var(--teal-d); border-color: var(--teal-d); color: #fff; }
-.btn.primary:hover { background: #115e59; }
-.btn.danger { color: #be123c; border-color: #f3c3cd; }
-.btn.danger:hover { background: #fff1f2; border-color: #be123c; }
-.btn.danger.solid { background: #be123c; border-color: #be123c; color: #fff; }
+/* ---------- LKM Sticky Top Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.brand-bar {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #003463 0%, #0c4b82 55%, #ff8f48 100%);
+}
+.header-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 10px 0;
+}
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+.brand-logo {
+  height: 40px;
+  width: auto;
+  flex-shrink: 0;
+  user-select: none;
+}
+.brand-divider {
+  width: 1px;
+  height: 30px;
+  background: rgba(0, 52, 99, 0.16);
+  flex-shrink: 0;
+}
+.brand-text { min-width: 0; }
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.brand-title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.fy-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: var(--peach);
+  color: #b84f0c;
+  border: 1px solid rgba(255, 143, 72, 0.4);
+  white-space: nowrap;
+}
+.brand-sub {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: rgba(255, 245, 238, 0.92);
+  border: 1px solid rgba(255, 143, 72, 0.28);
+  box-shadow: inset 0 1px 2px rgba(0, 52, 99, 0.06);
+  overflow-x: auto;
+  max-width: 100%;
+}
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .16s ease, color .16s ease;
+}
+.nav-link:hover {
+  color: var(--navy);
+  background: rgba(255, 255, 255, 0.92);
+}
+.nav-link.active {
+  background: linear-gradient(135deg, #003463 0%, #0b4a82 100%);
+  color: #fff;
+  box-shadow: 0 6px 14px -5px rgba(0, 52, 99, 0.48);
+}
+.mode-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  background: rgba(255, 143, 72, 0.24);
+  color: #ffd9be;
+  border: 1px solid rgba(255, 143, 72, 0.45);
+}
+
+.header-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid rgba(0, 52, 99, 0.1);
+  font-size: 11.5px;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--peach);
+  border: 1px solid rgba(255, 143, 72, 0.35);
+  text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.back-link:hover {
+  background: var(--peach-2);
+  border-color: var(--orange);
+}
+.profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid rgba(0, 52, 99, 0.18);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 52, 99, 0.05);
+}
+.profile-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+  flex-shrink: 0;
+}
+
+/* ---------- Main Page Layout ---------- */
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 18px 24px 24px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+.page-head {
+  padding: 16px 20px;
+  border-radius: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  justify-content: space-between;
+  align-items: center;
+}
+.page-head h1 {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--navy);
+  text-wrap: balance;
+}
+.page-head p {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.page-head kbd {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.btn {
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 52, 99, 0.16);
+  background: #fff;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all .16s ease;
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--orange);
+  background: var(--peach);
+}
+.btn.primary {
+  background: linear-gradient(135deg, #ff8f48 0%, #eb752a 100%);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 16px -4px rgba(255, 143, 72, 0.48);
+}
+.btn.primary:hover:not(:disabled) {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -4px rgba(255, 143, 72, 0.56);
+}
+.btn.excel {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+.btn.excel:hover:not(:disabled) {
+  background: #d1fae5;
+  border-color: #34d399;
+}
+.btn.navy-soft {
+  background: #f0f5fa;
+  border-color: rgba(0, 52, 99, 0.2);
+  color: var(--navy);
+}
+.btn.navy-soft:hover:not(:disabled) {
+  background: #e2ecf6;
+  border-color: var(--navy);
+}
+.btn.danger {
+  background: #fff1f2;
+  color: #be123c;
+  border-color: #fecdd3;
+}
+.btn.danger:hover:not(:disabled) {
+  background: #ffe4e6;
+  border-color: #fb7185;
+}
+.btn.danger.solid {
+  background: #be123c;
+  border-color: #be123c;
+  color: #fff;
+}
+.btn.danger.solid:hover:not(:disabled) {
+  background: #9f1239;
+}
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 
-.notice { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 10px 16px; border-radius: 12px; background: #e0f2fe; color: #0c4a6e; }
-.notice.error { background: #ffe4e6; color: #881337; font-weight: 600; }
-.link { background: none; border: 0; padding: 6px 4px; font-weight: 600; text-decoration: underline; color: inherit; }
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: var(--peach);
+  color: var(--navy);
+  border: 1px solid rgba(255, 143, 72, 0.35);
+}
+.notice.error {
+  background: #ffe4e6;
+  color: #881337;
+  border-color: #fda4af;
+  font-weight: 600;
+}
 
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 1px 3px rgb(15 23 42 / .05); }
-.filters { padding: 14px 16px; display: grid; gap: 12px; }
-.depts { display: flex; flex-wrap: wrap; gap: 6px; }
-.depts button { min-height: 38px; padding: 5px 13px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-weight: 500; font-size: 14px; }
-.depts button:hover { border-color: var(--teal); }
-.depts button[aria-pressed=true] { background: var(--teal-d); border-color: var(--teal-d); color: #fff; font-weight: 600; }
-.fields { display: flex; flex-wrap: wrap; gap: 10px; }
-.fields input, .fields select, .form input:not([type=checkbox]), .form select { min-height: 42px; padding: 7px 12px; border: 1px solid #b9cbd3; border-radius: 10px; background: #fff; width: 100%; }
+.card {
+  border-radius: 22px;
+}
+
+/* ---------- Filters & Summary ---------- */
+.filters {
+  padding: 14px 18px;
+  display: grid;
+  gap: 12px;
+}
+.depts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.depts button {
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 52, 99, 0.14);
+  background: #fff;
+  color: var(--ink-2);
+  font-weight: 700;
+  font-size: 12.5px;
+  transition: all .15s ease;
+}
+.depts button:hover {
+  border-color: rgba(255, 143, 72, 0.65);
+  background: var(--peach);
+  color: var(--navy);
+}
+.depts button[aria-pressed=true] {
+  background: linear-gradient(135deg, #003463 0%, #0b4a82 100%);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 14px -5px rgba(0, 52, 99, 0.45);
+}
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.fields input,
+.fields select,
+.form input:not([type=checkbox]),
+.form select {
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid rgba(0, 52, 99, 0.18);
+  border-radius: 12px;
+  background: #fff;
+  width: 100%;
+  font-size: 13px;
+}
+.fields input:focus,
+.fields select:focus,
+.form input:not([type=checkbox]):focus,
+.form select:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255, 143, 72, 0.22);
+}
 .fields > :first-child { flex: 2 1 260px; }
 .fields > :not(:first-child) { flex: 1 1 190px; }
 
-.summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; padding: 11px 18px; }
-.summary div { display: flex; align-items: baseline; gap: 7px; }
-.summary b { font-size: 21px; line-height: 1.2; }
-.saved { margin-left: auto; color: var(--ink-2); font-size: 13.5px; }
-.saved.bad { color: #be123c; font-weight: 600; }
-.dot { width: 10px; height: 10px; border-radius: 50%; align-self: center; }
-.green .dot { background: #16a34a; } .yellow .dot { background: #f59e0b; } .red .dot { background: #e11d48; } .none .dot { background: #94a3b8; }
-.stale { flex-basis: 100%; font-size: 13.5px; color: var(--ink-2); }
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 11px 18px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: var(--ink);
+}
+.summary-pill.green { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+.summary-pill.yellow { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+.summary-pill.red { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+.summary-pill.none { background: #fff; border-color: #cbd5e1; color: #475569; }
+.summary b { font-size: 14px; line-height: 1.1; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.green .dot { background: #10b981; }
+.yellow .dot { background: #f59e0b; }
+.red .dot { background: #f43f5e; }
+.none .dot { background: #94a3b8; }
+.saved {
+  margin-left: auto;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.saved.bad { color: #be123c; font-weight: 700; }
+.stale {
+  flex-basis: 100%;
+  font-size: 12px;
+  font-weight: 500;
+  color: #b45309;
+}
 
+/* ---------- Editable Table (fits cleanly at 1440px) ---------- */
 .table-card { overflow: hidden; }
-.scroll { overflow: auto; max-height: max(360px, calc(100vh - 120px)); }
-table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1720px; }
-thead { position: sticky; top: 0; z-index: 3; background: linear-gradient(90deg, #0f766e, #0891b2, #0284c7); }
-thead th { height: var(--head-h); padding: 6px 8px; color: #fff; font-weight: 600; font-size: 14px; text-align: right; white-space: nowrap; }
-thead th:first-child { background: #0f766e; }
-th:first-child { position: sticky; left: 0; z-index: 2; text-align: left; width: var(--name-w); min-width: var(--name-w); max-width: var(--name-w); padding-left: 16px; }
-tbody th, tbody td { border-bottom: 1px solid #e6eff2; padding: 7px 8px; vertical-align: middle; }
-tbody th { background: #fff; font-weight: 600; font-size: 14px; line-height: 1.45; border-right: 1px solid var(--line); overflow-wrap: anywhere; }
-tbody tr:focus-within > * { background: #f0fdfa; }
+.scroll {
+  overflow: auto;
+  max-height: max(360px, calc(100vh - 200px));
+}
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  min-width: 1344px;
+}
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+thead th {
+  height: var(--head-h);
+  padding: 6px 5px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+  text-align: right;
+  white-space: nowrap;
+  background: var(--navy);
+  border-bottom: 2px solid var(--orange);
+}
+thead th:nth-child(n+3):nth-child(-n+14) {
+  background: linear-gradient(180deg, #003463 0%, #09457a 100%);
+}
+thead th:first-child {
+  background: var(--navy);
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+}
+thead th.ytd-col {
+  background: var(--navy-d);
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+}
+thead th.st-col,
+thead th.act-col {
+  background: var(--navy-d);
+}
+th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  text-align: left;
+  width: var(--name-w);
+  min-width: var(--name-w);
+  max-width: var(--name-w);
+  padding-left: 12px;
+  padding-right: 8px;
+}
+thead th:first-child { z-index: 4; }
+tbody th, tbody td {
+  border-bottom: 1px solid rgba(0, 52, 99, 0.08);
+  padding: 6px 4px;
+  vertical-align: middle;
+}
+tbody th {
+  background: #fff;
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1.38;
+  border-right: 1px solid rgba(0, 52, 99, 0.1);
+  overflow-wrap: anywhere;
+}
+tbody tr:hover > * { background: rgba(255, 245, 238, 0.55); }
+tbody tr:hover > th { background: #fff8f3; }
+tbody tr:focus-within > * { background: rgba(255, 245, 238, 0.9); }
+tbody tr:focus-within > th { background: #fff5ee; }
 tbody tr:last-child > * { border-bottom: 0; }
-.meta { display: block; font-weight: 400; font-size: 12.5px; color: var(--ink-2); margin-top: 1px; }
+.name-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.dept-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.5;
+  flex-shrink: 0;
+  margin-top: 1px;
+  border: 1px solid transparent;
+}
+.dept-DIV { background: var(--peach); color: var(--navy); border-color: rgba(255, 143, 72, 0.45); }
+.dept-PHA { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
+.dept-LAB { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+.dept-XRY { background: #ecfeff; color: #0e7490; border-color: #a5f3fc; }
+.dept-PHT { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+.dept-NUT { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+
+.meta {
+  display: block;
+  font-weight: 500;
+  font-size: 10.5px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+.meta .auto-tag {
+  color: #0369a1;
+  font-weight: 700;
+}
 .r { text-align: right; white-space: nowrap; }
 .r .meta { font-family: 'Noto Sans Thai', sans-serif; }
+.target-col {
+  width: 92px;
+  padding-right: 6px !important;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
 th.c, td.c { text-align: center; }
-td.m { padding: 5px 3px; }
-.cell { width: 82px; height: 38px; padding: 0 8px; text-align: right; border: 1px solid #cfdee4; border-radius: 8px; background: #fff; font-size: 14px;
-  scroll-margin: calc(var(--head-h) + 20px) 20px 30px calc(var(--name-w) + 12px); }
-.cell:hover { border-color: var(--teal); }
-.cell:focus { outline: 3px solid #7dd3fc; outline-offset: 0; border-color: var(--sky); }
+td.m { padding: 4px 2px; width: 62px; }
+.cell {
+  width: 58px;
+  height: 32px;
+  padding: 0 5px;
+  text-align: right;
+  border: 1px solid rgba(0, 52, 99, 0.14);
+  border-radius: 8px;
+  background: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+  scroll-margin: calc(var(--head-h) + 20px) 20px 30px calc(var(--name-w) + 12px);
+  transition: border-color .14s ease, background-color .14s ease, box-shadow .14s ease;
+}
+.cell:hover { border-color: var(--orange); background: #fff; }
+.cell:focus {
+  outline: none;
+  border-color: var(--orange);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 143, 72, 0.25);
+}
 .cell[aria-invalid=true] { border: 2px solid #be123c; background: #fff1f2; }
-.cell.auto { background: #e0f2fe; color: #075985; }
-.cell.odd { border: 2px solid #f43f5e; background: #fff1f2; }
-.ytd { font-weight: 700; min-width: 105px; }
-.badge { display: inline-block; min-width: 92px; padding: 4px 10px; border-radius: 9px; text-align: center; line-height: 1.3; font-size: 12.5px; }
-.badge b { display: block; font-size: 14.5px; }
-.badge.green { background: #dcfce7; color: #14532d; } .badge.yellow { background: #fef3c7; color: #78350f; }
-.badge.red { background: #ffe4e6; color: #881337; } .badge.none { background: #e8eef2; color: #334155; }
-.row-btn { border: 0; background: none; min-height: 36px; padding: 4px 8px; border-radius: 8px; font-weight: 600; font-size: 13.5px; color: #0369a1; }
-.row-btn:hover { background: #e0f2fe; }
-.row-btn.del { color: #be123c; } .row-btn.del:hover { background: #ffe4e6; }
+.cell.auto {
+  background: #e0f2fe;
+  border-color: transparent;
+  color: #075985;
+  cursor: default;
+}
+.cell.odd { border: 2px solid #f43f5e; background: #fff1f2; color: #9f1239; }
+.ytd {
+  font-weight: 800;
+  font-size: 12px;
+  min-width: 82px;
+  padding-right: 8px !important;
+  padding-left: 6px !important;
+  background: rgba(255, 245, 238, 0.42);
+  border-left: 1px solid rgba(0, 52, 99, 0.08);
+  color: var(--navy);
+}
+.st {
+  width: 90px;
+  background: rgba(255, 245, 238, 0.42);
+}
+.act {
+  width: 78px;
+  background: rgba(255, 245, 238, 0.42);
+  white-space: nowrap;
+}
+.badge {
+  display: inline-block;
+  min-width: 76px;
+  padding: 3px 7px;
+  border-radius: 10px;
+  text-align: center;
+  line-height: 1.2;
+  font-size: 10.5px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.badge b { display: block; font-size: 11.5px; font-weight: 800; }
+.badge.green { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.badge.yellow { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+.badge.red { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+.badge.none { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+
+.row-btn {
+  border: 1px solid rgba(0, 52, 99, 0.14);
+  background: #fff;
+  min-height: 28px;
+  padding: 2px 7px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--navy);
+  margin: 0 1px;
+  transition: all .14s ease;
+}
+.row-btn:hover { background: var(--peach); border-color: var(--orange); }
+.row-btn.del { color: #be123c; }
+.row-btn.del:hover { background: #ffe4e6; border-color: #fb7185; }
 .empty { padding: 48px 20px; text-align: center; color: var(--ink-2); }
 
-dialog { border: 0; border-radius: 18px; padding: 0; width: min(680px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); color: var(--ink); box-shadow: 0 24px 60px rgb(15 23 42 / .25); }
-dialog::backdrop { background: rgb(15 50 65 / .45); }
-dialog h2 { margin: 0; font-size: 19px; line-height: 1.4; }
-.dlg { padding: 22px 24px; display: grid; gap: 16px; }
-.dlg p { margin: 0; }
-.dlg-foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-#dlg-confirm { width: min(480px, calc(100vw - 24px)); }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 16px; }
+/* ---------- Native Modals (LKM Navy Header) ---------- */
+dialog {
+  border: 1px solid rgba(0, 52, 99, 0.12);
+  border-radius: 24px;
+  padding: 0;
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 52, 99, 0.28);
+  overflow: hidden;
+}
+dialog::backdrop {
+  background: rgba(0, 40, 77, 0.45);
+  backdrop-filter: blur(4px);
+}
+.dlg-head {
+  background: linear-gradient(90deg, #003463 0%, #0b4a82 60%, #135c9c 100%);
+  color: #fff;
+  padding: 15px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dlg-head h2 { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.35; }
+.dlg-x {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.dlg-x:hover { background: rgba(255, 255, 255, 0.28); }
+.dlg-body {
+  padding: 20px 22px;
+  display: grid;
+  gap: 14px;
+  max-height: calc(100dvh - 150px);
+  overflow-y: auto;
+}
+.dlg-body p { margin: 0; }
+.dlg-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 12px 22px;
+  background: #f8fafc;
+  border-top: 1px solid rgba(0, 52, 99, 0.08);
+}
+#dlg-confirm { width: min(460px, calc(100vw - 24px)); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
 .grid .wide { grid-column: 1 / -1; }
-.form label { font-weight: 600; font-size: 14px; display: block; }
-.form label > input:not([type=checkbox]), .form label > select { margin-top: 4px; font-weight: 400; }
-.form .check { display: flex; align-items: center; gap: 9px; font-weight: 500; min-height: 34px; }
-.check input { width: 19px; height: 19px; accent-color: var(--teal-d); }
-.form input:disabled { background: #eef4f6; color: var(--ink-2); }
-.hint { font-weight: 400; font-size: 13px; color: var(--ink-2); }
-.err { color: #be123c; font-weight: 600; font-size: 14px; }
-.counts { display: flex; flex-wrap: wrap; gap: 6px 24px; }
-.counts b { font-size: 21px; }
-.list { max-height: 200px; overflow: auto; margin: 0; padding: 10px 12px 10px 30px; background: #f3f8fa; border-radius: 10px; font-size: 13.5px; }
-.warn { background: #fef3c7; color: #78350f; padding: 9px 13px; border-radius: 10px; }
-#toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 11px 18px; border-radius: 12px; max-width: calc(100vw - 32px); margin: 0; border: 0; inset-inline-end: auto; top: auto; }
-#toast.bad { background: #9f1239; }
+.form label { font-weight: 700; font-size: 12.5px; color: #334155; display: block; }
+.form label > input:not([type=checkbox]),
+.form label > select { margin-top: 4px; font-weight: 500; }
+.form-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--peach);
+  border: 1px solid rgba(255, 143, 72, 0.3);
+}
+.form .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--navy);
+  min-height: 28px;
+  cursor: pointer;
+}
+.check input { width: 17px; height: 17px; accent-color: var(--orange-d); }
+.form input:disabled { background: #f1f5f9; color: var(--ink-2); }
+.hint { display: block; margin-top: 3px; font-weight: 500; font-size: 11.5px; color: var(--ink-2); }
+.err { color: #be123c; font-weight: 700; font-size: 12.5px; margin: 0; }
+.counts { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; }
+.counts b { font-size: 18px; color: var(--navy); }
+.list {
+  max-height: 180px;
+  overflow: auto;
+  margin: 4px 0 0;
+  padding: 10px 12px 10px 28px;
+  background: #f8fafc;
+  border: 1px solid rgba(0, 52, 99, 0.1);
+  border-radius: 12px;
+  font-size: 12.5px;
+}
+.warn {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+  padding: 9px 13px;
+  border-radius: 12px;
+  font-size: 12.5px;
+}
+
+/* ---------- Bottom-Right LKM Toast (matching index.html) ---------- */
+#toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  left: auto;
+  top: auto;
+  margin: 0;
+  max-width: min(380px, calc(100vw - 32px));
+  padding: 11px 16px;
+  border-radius: 16px;
+  background: #003463;
+  color: #fff;
+  border: 1px solid rgba(255, 143, 72, 0.45);
+  box-shadow: 0 14px 32px -8px rgba(0, 52, 99, 0.45);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+#toast.bad {
+  background: #9f1239;
+  border-color: #fda4af;
+}
+
+/* ---------- LKM Footer ---------- */
+.site-footer {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(0, 52, 99, 0.1);
+  padding: 14px 0;
+  margin-top: 20px;
+}
+.footer-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.footer-logo { height: 26px; width: auto; user-select: none; }
+.footer-sep { color: #cbd5e1; }
+.footer-tagline { color: var(--navy); font-weight: 600; }
 
 @media (max-width: 760px) {
-  :root { --name-w: 164px; }
-  .page { padding: 14px 12px 20px; }
-  h1 { font-size: 20px; }
-  table { min-width: 1560px; }
+  :root { --name-w: 176px; }
+  .header-inner, .page, .footer-inner { padding-left: 12px; padding-right: 12px; }
+  .brand-logo { height: 32px; }
+  .brand-divider, .brand-sub, .footer-tagline { display: none; }
+  .brand-title { font-size: 14px; }
+  .header-row { padding: 8px 0; gap: 8px; }
+  .page { padding-top: 12px; padding-bottom: 18px; }
+  .page-head { padding: 12px 14px; }
+  .page-head h1 { font-size: 16px; }
+  table { min-width: 1268px; }
   th:first-child { padding-left: 10px; }
-  tbody th { font-size: 13px; }
+  tbody th { font-size: 12px; }
   .saved { margin-left: 0; flex-basis: 100%; }
   .grid { grid-template-columns: 1fr; }
-  .cell { font-size: 16px; }
-  .dlg { padding: 18px 16px; }
+  .cell { font-size: 15px; }
+  .dlg-body { padding: 16px; }
 }
 </style>
 </head>
 <body>
+<header class="site-header header-glass">
+  <div class="brand-bar"></div>
+  <div class="header-inner">
+    <div class="header-row">
+      <a class="brand-wrap" id="brand-home-link" href="./#dashboard">
+        <img
+          src="lkm/Logo-thai.png"
+          alt="โรงพยาบาลใกล้หมอ ลำพูน"
+          width="1222"
+          height="452"
+          decoding="async"
+          class="brand-logo"
+        />
+        <div class="brand-divider"></div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <span class="brand-title brand-text-grad">Medical Support Division Plan 2027</span>
+            <span class="fy-pill">ปีงบประมาณ 2570</span>
+          </div>
+          <p class="brand-sub" id="hospital-sub">ฝ่ายสนับสนุนทางการแพทย์ • โรงพยาบาลใกล้หมอ ลำพูน • ภก.ปริญญา เทพปัน</p>
+        </div>
+      </a>
+
+      <nav class="top-nav" aria-label="นำทางหลัก">
+        <a class="nav-link" id="nav-dashboard-link" href="./#dashboard">1. ภาพรวมยุทธศาสตร์</a>
+        <a class="nav-link" id="nav-kpi-main-link" href="./#kpi/ALL">2. ลงข้อมูล KPI (ในหน้าหลัก)</a>
+        <a class="nav-link" id="nav-plans-link" href="./#plans/ALL">3. Action Plan</a>
+        <span class="nav-link active" aria-current="page">ลงข้อมูล KPI <span class="mode-tag">โหมดเต็มจอ</span></span>
+      </nav>
+    </div>
+
+    <div class="header-strip">
+      <a class="back-link" id="back-dashboard-link" href="./#dashboard">← กลับหน้า Dashboard</a>
+      <span class="profile-chip" id="profile-chip" title="แก้ชื่อผู้บันทึกได้ในหน้า Dashboard หลัก">
+        <span class="profile-dot" aria-hidden="true"></span>
+        <span id="profile-chip-label">ผู้บันทึก: ภก.ปริญญา เทพปัน</span>
+      </span>
+    </div>
+  </div>
+</header>
+
 <main class="page">
-  <header>
+  <div class="surface-card page-head">
     <div>
       <h1>ลงข้อมูล KPI และผลปฏิบัติงานรายเดือน (ม.ค.–ธ.ค. 2570)</h1>
-      <p>พิมพ์ตัวเลขในช่องเดือน แล้วกด Enter หรือคลิกออกเพื่อคำนวณ ช่องที่ไม่มีข้อมูลให้เว้นว่าง ถ้าไม่มีเหตุการณ์ให้กรอก 0</p>
+      <p>พิมพ์ตัวเลขในช่องเดือน แล้วกด <kbd>Enter</kbd> หรือคลิกออกเพื่อคำนวณ ช่องที่ไม่มีข้อมูลให้เว้นว่าง ถ้าไม่มีเหตุการณ์ให้กรอก 0</p>
     </div>
     <div class="actions">
-      <a class="btn" id="back" href="index.html"></a>
-      <button class="btn" id="btn-import">นำเข้า .xlsx</button>
-      <button class="btn" id="btn-xlsx">ส่งออก .xlsx</button>
-      <button class="btn" id="btn-csv">CSV</button>
-      <button class="btn danger" id="btn-clear">ล้างตัวเลข</button>
-      <button class="btn primary" id="btn-add">เพิ่ม KPI ใหม่</button>
+      <button type="button" class="btn primary" id="btn-add">+ เพิ่ม KPI ใหม่</button>
+      <button type="button" class="btn navy-soft" id="btn-import">นำเข้า Excel/CSV</button>
+      <button type="button" class="btn excel" id="btn-xlsx">ส่งออก .xlsx</button>
+      <button type="button" class="btn" id="btn-csv">CSV</button>
+      <button type="button" class="btn danger" id="btn-clear">ล้างตัวเลข</button>
       <input type="file" id="file" accept=".xlsx,.csv" hidden aria-label="เลือกไฟล์นำเข้า" />
     </div>
-  </header>
+  </div>
 
   <div class="notice error" id="save-error" role="alert" hidden></div>
-  <section class="card filters" aria-label="ตัวกรอง">
+
+  <section class="surface-card card filters" aria-label="ตัวกรอง">
     <div class="depts" id="depts" role="group" aria-label="เลือกแผนก"></div>
     <div class="fields">
-      <input type="search" id="q" placeholder="ค้นหาชื่อตัวชี้วัด" aria-label="ค้นหาชื่อตัวชี้วัด" />
+      <input type="search" id="q" placeholder="ค้นหาชื่อตัวชี้วัด..." aria-label="ค้นหาชื่อตัวชี้วัด" />
       <select id="f-bsc" aria-label="มุมมอง BSC"></select>
       <select id="f-status" aria-label="สถานะ"></select>
     </div>
   </section>
 
-  <section class="card summary" aria-label="สรุปตามตัวกรอง">
-    <div>แสดง <b class="num" id="s-all"></b> รายการ</div>
-    <div class="green"><i class="dot"></i>ผ่านเป้า <b class="num" id="s-green"></b></div>
-    <div class="yellow"><i class="dot"></i>เฝ้าระวัง <b class="num" id="s-yellow"></b></div>
-    <div class="red"><i class="dot"></i>ต่ำกว่าเป้า <b class="num" id="s-red"></b></div>
-    <div class="none"><i class="dot"></i>รอข้อมูล <b class="num" id="s-none"></b></div>
+  <section class="surface-card card summary" aria-label="สรุปตามตัวกรอง">
+    <div class="summary-pill">แสดง <b class="num" id="s-all">0</b> ตัวชี้วัด</div>
+    <div class="summary-pill green"><i class="dot"></i><span id="lbl-green">ผ่านเป้า</span> <b class="num" id="s-green">0</b></div>
+    <div class="summary-pill yellow"><i class="dot"></i><span id="lbl-yellow">เฝ้าระวัง</span> <b class="num" id="s-yellow">0</b></div>
+    <div class="summary-pill red"><i class="dot"></i><span id="lbl-red">ต่ำกว่าเป้า</span> <b class="num" id="s-red">0</b></div>
+    <div class="summary-pill none"><i class="dot"></i><span id="lbl-none">รอข้อมูล</span> <b class="num" id="s-none">0</b></div>
     <span class="saved" id="saved" role="status"></span>
     <span class="stale" id="stale" hidden></span>
   </section>
 
-  <section class="card table-card">
+  <section class="surface-card card table-card">
     <div class="scroll" id="scroll">
       <table>
         <thead><tr id="head"></tr></thead>
@@ -181,83 +928,135 @@ dialog h2 { margin: 0; font-size: 19px; line-height: 1.4; }
     </div>
     <div class="empty" id="empty" hidden>
       <p>ไม่พบตัวชี้วัดตามตัวกรองนี้</p>
-      <button class="btn" id="reset-filter">ล้างตัวกรอง</button>
+      <button type="button" class="btn" id="reset-filter">ล้างตัวกรอง</button>
     </div>
   </section>
 </main>
 
-<dialog id="dlg-kpi" aria-labelledby="kpi-title">
-  <form class="dlg form" id="kpi-form" novalidate>
-    <h2 id="kpi-title"></h2>
-    <div class="grid">
-      <label class="wide">ชื่อตัวชี้วัด (จำเป็น)<input name="name" maxlength="300" autocomplete="off" /></label>
-      <label>แผนก<select name="dept"></select></label>
-      <label>มุมมอง BSC<select name="bsc"></select></label>
-      <label>ทิศทางเป้าหมาย<select name="direction"></select></label>
-      <label>วิธีคิดผล YTD<select name="agg"></select></label>
-      <label>เป้าหมายทั้งปี 2570 (จำเป็น)<input name="target" class="num" inputmode="decimal" autocomplete="off" /></label>
-      <label>หน่วย<input name="unit" list="units" maxlength="40" autocomplete="off" /></label>
-      <datalist id="units"><option value="%"><option value="บาท"><option value="ครั้ง"><option value="นาที"><option value="เรื่อง"><option value="แผ่น"></datalist>
-      <label>ปีฐาน 2569<input name="baseline" maxlength="200" autocomplete="off" /></label>
-      <label>น้ำหนักคะแนน BSC<input name="weight" class="num" inputmode="decimal" autocomplete="off" /><span class="hint" id="weight-hint"></span></label>
-      <label class="check"><input type="checkbox" name="isRevenue" />นับเป็นรายได้โครงการ</label>
-      <label class="check"><input type="checkbox" name="isCostSaving" />นับเป็นผลประหยัดต้นทุน</label>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img
+        src="lkm/Logo-thai.png"
+        alt="โรงพยาบาลใกล้หมอ ลำพูน"
+        width="1222"
+        height="452"
+        decoding="async"
+        class="footer-logo"
+      />
+      <span class="footer-sep">•</span>
+      <span class="brand-text-grad" style="font-weight:800">Medical Support Division 2027</span>
+      <span class="footer-sep footer-tagline">•</span>
+      <span class="footer-tagline">Precision · Speed · Value · Growth · Trust</span>
     </div>
-    <p class="err" id="kpi-err" role="alert" hidden></p>
+    <div id="footer-status">ข้อมูลซิงค์อัตโนมัติกับหน้า Dashboard หลัก</div>
+  </div>
+</footer>
+
+<dialog id="dlg-kpi" aria-labelledby="kpi-title">
+  <form class="form" id="kpi-form" novalidate>
+    <div class="dlg-head">
+      <h2 id="kpi-title">เพิ่ม KPI ใหม่</h2>
+      <button type="button" class="dlg-x" data-close aria-label="ปิดหน้าต่าง">×</button>
+    </div>
+    <div class="dlg-body">
+      <div class="grid">
+        <label class="wide">ชื่อตัวชี้วัด (KPI) *<input name="name" maxlength="300" autocomplete="off" /></label>
+        <label>แผนก<select name="dept"></select></label>
+        <label>มุมมอง BSC<select name="bsc"></select></label>
+        <label>ทิศทางเป้าหมาย<select name="direction"></select></label>
+        <label>วิธีคำนวณ YTD<select name="agg"></select></label>
+        <label>เป้าหมายทั้งปี 2570 *<input name="target" class="num" inputmode="decimal" autocomplete="off" /></label>
+        <label>หน่วยวัด<input name="unit" list="units" maxlength="40" autocomplete="off" /></label>
+        <datalist id="units"><option value="%"><option value="บาท"><option value="ครั้ง"><option value="นาที"><option value="เรื่อง"><option value="แผ่น"></datalist>
+        <label>ปีฐาน 2569<input name="baseline" maxlength="200" autocomplete="off" /></label>
+        <label>น้ำหนักคะแนน BSC<input name="weight" class="num" inputmode="decimal" autocomplete="off" /><span class="hint" id="weight-hint"></span></label>
+        <div class="wide form-flags">
+          <label class="check"><input type="checkbox" name="isRevenue" />นับเป็นรายได้โครงการ</label>
+          <label class="check"><input type="checkbox" name="isCostSaving" />นับเป็นผลประหยัดต้นทุน</label>
+        </div>
+      </div>
+      <p class="err" id="kpi-err" role="alert" hidden></p>
+    </div>
     <div class="dlg-foot">
       <button type="button" class="btn" data-close>ยกเลิก</button>
-      <button class="btn primary">บันทึก KPI</button>
+      <button type="submit" class="btn primary">บันทึก KPI</button>
     </div>
   </form>
 </dialog>
 
 <dialog id="dlg-confirm" aria-labelledby="c-title">
-  <div class="dlg">
-    <h2 id="c-title"></h2>
+  <div class="dlg-head">
+    <h2 id="c-title">ยืนยันการดำเนินการ</h2>
+    <button type="button" class="dlg-x" data-close aria-label="ปิดหน้าต่าง">×</button>
+  </div>
+  <div class="dlg-body">
     <p id="c-text"></p>
-    <div class="dlg-foot">
-      <button class="btn" data-close autofocus>ยกเลิก</button>
-      <button class="btn danger solid" id="c-ok"></button>
-    </div>
+  </div>
+  <div class="dlg-foot">
+    <button type="button" class="btn" data-close autofocus>ยกเลิก</button>
+    <button type="button" class="btn danger solid" id="c-ok">ยืนยัน</button>
   </div>
 </dialog>
 
 <dialog id="dlg-import" aria-labelledby="i-title">
-  <div class="dlg">
-    <h2 id="i-title">ตรวจสอบก่อนนำเข้า</h2>
-    <div id="i-body" class="dlg" style="padding:0"></div>
-    <div class="dlg-foot">
-      <button class="btn" data-close>ยกเลิก</button>
-      <button class="btn primary" id="i-ok">ยืนยันนำเข้า</button>
-    </div>
+  <div class="dlg-head">
+    <h2 id="i-title">ตรวจสอบก่อนนำเข้า Excel / CSV</h2>
+    <button type="button" class="dlg-x" data-close aria-label="ปิดหน้าต่าง">×</button>
+  </div>
+  <div class="dlg-body" id="i-body"></div>
+  <div class="dlg-foot">
+    <button type="button" class="btn" data-close>ยกเลิก</button>
+    <button type="button" class="btn primary" id="i-ok">ยืนยันนำเข้า</button>
   </div>
 </dialog>
 
 <div id="toast" popover="manual" role="status"></div>
 
-<script src="kpi-core.js?v=20261230"></script>
+<script src="kpi-core.js?v=20270102"></script>
 <script>
 'use strict';
-/* ---------- ค่าคงที่ ---------- */
-// ข้อมูล สูตรคะแนน และการตรวจค่าผิดปกติ มาจาก kpi-core.js ชุดเดียวกับ Dashboard
+/* ---------- ค่าคงที่ (ใช้ชุดเดียวกับ index.html จาก kpi-core.js) ---------- */
 const MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-const DEPTS = { DIV: 'ระดับฝ่าย', PHA: 'เภสัชกรรม', LAB: 'ห้องปฏิบัติการ', XRY: 'รังสีวินิจฉัย', PHT: 'กายภาพบำบัด', NUT: 'โภชนาการ' };
-const BSC = { 'Financial': 'การเงิน', 'Customer': 'ผู้รับบริการ', 'Internal Process': 'กระบวนการภายใน', 'Learning & Growth': 'การเรียนรู้และพัฒนา' };
+const DEPTS = DEPT_LABELS;
+const BSC = BSC_LABELS;
+const STATUS = STATUS_LABELS;
 const DIRS = { higher: 'ยิ่งสูงยิ่งดี (≥)', lower: 'ยิ่งต่ำยิ่งดี (≤)', zero: 'ต้องเป็นศูนย์ (= 0)' };
 const AGGS = { sum: 'ผลรวม', avg: 'ค่าเฉลี่ย', latest: 'ค่าล่าสุด' };
-const STATUS = { green: 'ผ่านเป้า', yellow: 'เฝ้าระวัง', red: 'ต่ำกว่าเป้า', none: 'รอข้อมูล' };
-const HEADERS = ['รหัส KPI', 'แผนก', 'มุมมอง BSC', 'ชื่อตัวชี้วัด (KPI)', 'เป้าหมาย 2570', 'หน่วยวัด', 'ทิศทางเป้าหมาย', 'วิธีคำนวณ',
-  'น้ำหนักคะแนน', 'ปีฐาน 2569', ...MONTHS, 'ผล YTD', 'สถานะ', 'รายได้โครงการ', 'ผลประหยัดต้นทุน'];
+const HEADERS = [
+  'รหัส KPI', 'แผนก', 'มุมมอง BSC', 'ชื่อตัวชี้วัด (KPI)', 'เป้าหมาย 2570', 'หน่วยวัด',
+  'ทิศทางเป้าหมาย', 'วิธีคำนวณ', 'น้ำหนักคะแนน', 'ปีฐาน 2569',
+  ...MONTHS, 'ผล YTD', 'สถานะ', 'รายได้โครงการ', 'ผลประหยัดต้นทุน', 'ด้าน Alignment'
+];
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const deptLabel = d => d === 'DIV' ? DEPTS.DIV : 'แผนก' + DEPTS[d];
+const deptLabel = d => d === 'DIV' ? DEPTS.DIV : 'แผนก' + (DEPTS[d] || d);
+
+/* ---------- นำทางกลับหน้า Dashboard หลัก ---------- */
+function rootBasePath() {
+  return /\/kpi-entry\/$/i.test(location.pathname) ? '../' : './';
+}
+function syncNavLinks() {
+  const base = rootBasePath();
+  const dept = filter.dept || 'ALL';
+  $('brand-home-link').href = `${base}#dashboard`;
+  $('nav-dashboard-link').href = `${base}#dashboard`;
+  $('back-dashboard-link').href = `${base}#dashboard`;
+  $('nav-kpi-main-link').href = `${base}#kpi/${dept}`;
+  $('nav-plans-link').href = `${base}#plans/${dept}`;
+}
+function renderProfileBadge() {
+  const prof = getEffectiveProfile();
+  const scopeText = prof.dept === 'ALL' ? 'ทุกแผนก' : deptLabel(prof.dept);
+  $('profile-chip-label').textContent = `ผู้บันทึก: ${prof.name} • ${scopeText}`;
+  $('hospital-sub').textContent = `ฝ่ายสนับสนุนทางการแพทย์ • ${HOSPITAL_NAME} • ภก.ปริญญา เทพปัน`;
+}
 
 /* ---------- ตัวเลขและการคำนวณ ---------- */
-// ตัดเศษคลาดเคลื่อนของเลขฐานสอง (เช่น 0.1+0.2) เพื่อไม่ให้ค่าที่เท่าเป้าพอดีถูกตัดสินผิด ไม่ใช่การปัดเศษผลงาน
 const clean = cleanFloat;
 
-// คืน null = ว่าง, NaN = ไม่ใช่ตัวเลข
+// คืน null = ว่าง, NaN = ไม่ใช่ตัวเลข (รองรับเลขไทย ๐-๙ และเครื่องหมายจุลภาค)
 function parseNum(raw) {
   if (typeof raw === 'number') return Number.isFinite(raw) ? raw : NaN;
   const s = String(raw ?? '').trim().replace(/[๐-๙]/g, d => d.charCodeAt(0) - 0x0e50);
@@ -272,16 +1071,9 @@ function evaluate(k) {
   return { ytd: e.actual, pct: e.pct, status: e.status };
 }
 
-// ปัด 1 ตำแหน่ง แต่ไม่ให้ปัดข้ามเส้นตัดสิน 100 และ 90
-function pctText(p) {
-  let r = Math.round(p * 10) / 10;
-  if (p < 100 && r >= 100) r = 99.9;
-  else if (p < 90 && r >= 90) r = 89.9;
-  return r.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
-}
 const fmt = n => n.toLocaleString('en-US', { maximumFractionDigits: Math.abs(n) < 1 ? 4 : 2 });
 function badge(k, e) {
-  if (e.status === 'none') return '<span class="badge none">รอข้อมูล</span>';
+  if (e.status === 'none') return `<span class="badge none">${STATUS.none}</span>`;
   if (k.direction === 'zero') return e.status === 'green' ? '<span class="badge green"><b>ผ่าน (0)</b></span>' : '<span class="badge red"><b>เกิดเหตุ</b></span>';
   return `<span class="badge ${e.status}"><b class="num">${pctText(e.pct)}</b>${STATUS[e.status]}</span>`;
 }
@@ -295,7 +1087,7 @@ function loadState() {
   catch (_) { loadProblem = 'เบราว์เซอร์นี้ไม่อนุญาตให้บันทึกข้อมูล ตัวเลขที่กรอกจะหายเมื่อปิดหน้า กรุณาส่งออก .xlsx ก่อนปิด'; }
   return { ...shapeData(loadSharedData()), savedAt: null };
 }
-// ใช้เฉพาะรูปแบบ KPI ที่ครบ 12 เดือน ส่วน Action Plan และฟิลด์อื่นส่งต่อโดยไม่แก้
+// คงฟิลด์ทั้งหมดของ KPI (รวม alignCodes, confirmedMonths) และส่งต่อ actionPlans โดยไม่แก้
 const shapeData = d => ({ ...d, kpis: normalizeData({ kpis: d.kpis, actionPlans: [] }).kpis });
 kpiDataSource = () => state;
 function save() {
@@ -303,7 +1095,6 @@ function save() {
   state.savedAt = Date.now();
   let ok = true;
   try {
-    // หน้านี้แก้เฉพาะ KPI ส่วนอื่นอ่านค่าล่าสุดก่อนเขียนกลับ เพื่อไม่ทับ Action Plan ที่แก้ใน Dashboard
     const raw = localStorage.getItem(STORAGE_KEY);
     const latest = raw ? JSON.parse(raw) : { actionPlans: state.actionPlans };
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...latest, kpis: state.kpis }));
@@ -316,15 +1107,25 @@ function save() {
 function showProblem(t) { $('save-error').textContent = t; $('save-error').hidden = !t; }
 function renderSaved(failed) {
   $('saved').classList.toggle('bad', !!failed);
-  $('saved').textContent = failed ? 'บันทึกไม่สำเร็จ' : state.savedAt
+  const msg = failed ? 'บันทึกไม่สำเร็จ' : state.savedAt
     ? 'บันทึกล่าสุด ' + new Date(state.savedAt).toLocaleString('th-TH', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' น.'
-    : 'ยังไม่มีการแก้ไข';
+    : 'พร้อมใช้งาน • ซิงค์กับ Dashboard';
+  $('saved').textContent = msg;
+  if ($('footer-status')) $('footer-status').textContent = failed ? 'บันทึกในเบราว์เซอร์ไม่สำเร็จ' : msg;
 }
 function newId(dept) {
   let id;
-  do id = `${dept}-${Date.now().toString(36).slice(-5)}${Math.random().toString(36).slice(2, 5)}`.toUpperCase();
+  do id = safeId(`${dept}-${Date.now().toString(36).slice(-5)}${Math.random().toString(36).slice(2, 5)}`.toUpperCase());
   while (state.kpis.some(k => k.id === id));
   return id;
+}
+
+/* ลายเซ็น metadata ของแถว KPI เพื่อตรวจจับการแก้ชื่อ/เป้า/หน่วย/แผนกจากแท็บอื่น */
+function rowsMetaSignature(list) {
+  return (list || []).map(k => [
+    k.id, k.dept, k.bsc, k.name, k.target, k.unit, k.direction, k.agg, k.weight,
+    k.baseline, k.isRevenue ? 1 : 0, k.isCostSaving ? 1 : 0
+  ].join('\u001f')).join('\u001e');
 }
 
 /* ---------- ตัวกรองและการแสดงผล ---------- */
@@ -332,39 +1133,55 @@ const filter = { dept: 'ALL', q: '', bsc: '', status: '' };
 let shown = [];
 const byId = id => state.kpis.find(k => k.id === id);
 const matches = k => (filter.dept === 'ALL' || k.dept === filter.dept) && (!filter.bsc || k.bsc === filter.bsc) &&
-  (!filter.q || k.name.toLowerCase().includes(filter.q)) && (!filter.status || evaluate(k).status === filter.status);
+  (!filter.q || k.name.toLowerCase().includes(filter.q) || k.dept.toLowerCase().includes(filter.q) || (k.baseline || '').toLowerCase().includes(filter.q)) &&
+  (!filter.status || evaluate(k).status === filter.status);
+
+function deptFromHash() {
+  const raw = location.hash.replace(/^#/, '').replace(/^kpi\//i, '').split('/')[0].toUpperCase();
+  if (!raw) return null;
+  if (raw === 'ALL') return 'ALL';
+  return DEPTS[raw] ? raw : null;
+}
 
 function render() {
-  const order = Object.keys(DEPTS);
+  const order = DEPT_CODES;
   shown = state.kpis.filter(matches).sort((a, b) => order.indexOf(a.dept) - order.indexOf(b.dept));
   $('depts').innerHTML = ['ALL', ...order].map(d => {
     const n = d === 'ALL' ? state.kpis.length : state.kpis.filter(k => k.dept === d).length;
-    return `<button data-dept="${d}" aria-pressed="${filter.dept === d}">${d === 'ALL' ? 'ทั้งหมด' : DEPTS[d]} <span class="num">(${n})</span></button>`;
+    return `<button type="button" data-dept="${d}" aria-pressed="${filter.dept === d}">${d === 'ALL' ? 'ทั้งหมด' : DEPTS[d]} <span class="num">(${n})</span></button>`;
   }).join('');
   $('rows').innerHTML = shown.map(rowHTML).join('');
   fillRows();
   $('scroll').hidden = !shown.length;
   $('empty').hidden = !!shown.length;
+  syncNavLinks();
   renderSummary();
-  $('back').href = `index.html#dashboard/${filter.dept === 'ALL' ? 'DIV' : filter.dept}`;
-  $('back').textContent = `กลับ Dashboard ${filter.dept === 'ALL' ? DEPTS.DIV : DEPTS[filter.dept]}`;
 }
 function rowHTML(k) {
   const e = evaluate(k);
   const info = getDerivedInfo(k);
   const target = k.direction === 'zero' ? '= 0' : (k.direction === 'lower' ? '≤ ' : '≥ ') + fmt(k.target);
   return `<tr data-id="${esc(k.id)}">
-    <th scope="row">${esc(k.name)}<span class="meta">${esc(deptLabel(k.dept))} · ${BSC[k.bsc]}${info ? ` · <span title="${esc(info.source)}">คำนวณอัตโนมัติ</span>` : ''}</span></th>
-    <td class="r num">${target} ${esc(k.unit)}<span class="meta">YTD: ${AGGS[k.agg]}</span></td>
-    ${MONTHS.map((m, i) => `<td class="m"><input class="cell num" data-m="${i}" inputmode="decimal" autocomplete="off" aria-label="${esc(k.name)} ${m}"></td>`).join('')}
+    <th scope="row">
+      <div class="name-head">
+        <span class="dept-chip dept-${esc(k.dept)}">${esc(k.dept)}</span>
+        <div>
+          ${esc(k.name)}
+          <span class="meta">${esc(deptLabel(k.dept))} · ${esc(BSC[k.bsc] || k.bsc)}${info ? ` · <span class="auto-tag" title="${esc(info.source)}">คำนวณอัตโนมัติ</span>` : ''}</span>
+        </div>
+      </div>
+    </th>
+    <td class="r num target-col">${target} ${esc(k.unit)}<span class="meta">YTD: ${AGGS[k.agg] || k.agg}</span></td>
+    ${MONTHS.map((m, i) => `<td class="m"><input class="cell num" data-m="${i}" inputmode="decimal" autocomplete="off" placeholder="-" aria-label="${esc(k.name)} ${m}"></td>`).join('')}
     <td class="r num ytd">${ytdText(e)}</td>
     <td class="c st">${badge(k, e)}</td>
-    <td class="c" style="white-space:nowrap"><button class="row-btn" data-act="edit" aria-label="แก้ไข ${esc(k.name)}">แก้ไข</button><button class="row-btn del" data-act="del" aria-label="ลบ ${esc(k.name)}">ลบ</button></td>
+    <td class="c act"><button type="button" class="row-btn" data-act="edit" aria-label="แก้ไข ${esc(k.name)}">แก้ไข</button><button type="button" class="row-btn del" data-act="del" aria-label="ลบ ${esc(k.name)}">ลบ</button></td>
   </tr>`;
 }
 // ใส่ค่าและสีของช่องเดือน โดยไม่สร้างแถวใหม่ เคอร์เซอร์จึงไม่หลุด
 function fillRow(tr) {
   const k = byId(tr.dataset.id);
+  if (!k) return;
   const derived = getDerivedMonthly(k);
   tr.querySelectorAll('.cell').forEach(c => {
     const i = +c.dataset.m, auto = derived[i] !== null;
@@ -395,7 +1212,6 @@ function toast(text, bad) {
   const t = $('toast');
   t.textContent = text;
   t.classList.toggle('bad', !!bad);
-  // ปิดแล้วเปิดใหม่เพื่อให้อยู่เหนือหน้าต่างที่เปิดอยู่
   try { t.hidePopover(); } catch (_) {}
   try { t.showPopover(); } catch (_) {}
   clearTimeout(toastTimer);
@@ -407,6 +1223,7 @@ function commit(input, review) {
   if (input.readOnly) return true;
   const tr = input.closest('tr');
   const k = byId(tr.dataset.id);
+  if (!k) return true;
   const i = +input.dataset.m;
   const v = parseNum(input.value);
   if (Number.isNaN(v)) {
@@ -434,12 +1251,18 @@ function setMonth(k, i, v, confirmed) {
   if (confirmed) k.confirmedMonths[i] = v; else delete k.confirmedMonths[i];
   fillRows();
   renderSummary();
-  save();
+  if (save()) {
+    const valText = v === null ? 'ล้างค่า' : String(v);
+    logBackendActivity('UPDATE_KPI_MONTH', 'KPI', k.id, `${k.name} (${k.dept}) • ${MONTHS[i]} = ${valText}`, {
+      debounceKey: `KPI_${k.id}_${i}`,
+      delay: 700
+    });
+  }
 }
 function moveTo(input, step) {
   let tr = input.closest('tr');
   tr = step > 0 ? tr.nextElementSibling : tr.previousElementSibling;
-  if (tr) tr.querySelector(`[data-m="${input.dataset.m}"]`).focus();
+  if (tr) tr.querySelector(`[data-m="${input.dataset.m}"]`)?.focus();
 }
 $('rows').addEventListener('change', e => { if (e.target.matches('.cell')) commit(e.target); });
 $('rows').addEventListener('focusin', e => { if (e.target.matches('.cell')) e.target.select(); });
@@ -450,23 +1273,46 @@ $('rows').addEventListener('keydown', e => {
     e.preventDefault();
     if (commit(t, true)) moveTo(t, e.key === 'ArrowUp' || e.shiftKey ? -1 : 1);
   } else if (e.key === 'Escape') {
-    t.value = byId(t.closest('tr').dataset.id).monthly[t.dataset.m] ?? '';
+    const k = byId(t.closest('tr').dataset.id);
+    if (k) t.value = k.monthly[t.dataset.m] ?? '';
     t.removeAttribute('aria-invalid');
     t.select();
   }
 });
-// ปิดหรือรีเฟรชหน้าขณะเคอร์เซอร์ยังอยู่ในช่อง
-addEventListener('pagehide', () => { const a = document.activeElement; if (a?.matches('.cell')) commit(a, 'leave'); });
-// แท็บอื่นแก้ข้อมูล: โหลดตาม เพื่อไม่ให้แท็บนี้เขียนทับด้วยข้อมูลเก่า
+// ปิดหรือรีเฟรชหน้าขณะเคอร์เซอร์ยังอยู่ในช่อง (flushPendingActivityLogs ใน kpi-core.js จะส่ง log ที่ค้างด้วย)
+addEventListener('pagehide', () => {
+  const a = document.activeElement;
+  if (a?.matches('.cell')) commit(a, 'leave');
+  flushPendingActivityLogs();
+});
+
+// แท็บอื่น (เช่น index.html) แก้ข้อมูลหรือโปรไฟล์: โหลดตามทันที
 addEventListener('storage', e => {
+  if (e.key === PROFILE_KEY) {
+    renderProfileBadge();
+    return;
+  }
   if (e.key !== STORAGE_KEY || !e.newValue) return;
   try {
     const d = JSON.parse(e.newValue);
     if (!Array.isArray(d.kpis) || !Array.isArray(d.actionPlans)) return;
-    const sameRows = d.kpis.map(k => k.id).join() === state.kpis.map(k => k.id).join();
-    state = { ...shapeData(d), savedAt: state.savedAt };
-    if (sameRows && document.activeElement?.matches('.cell')) { shown = shown.map(k => byId(k.id)); fillRows(); renderSummary(); }
-    else render();
+    const next = shapeData(d);
+    const sameMeta = rowsMetaSignature(next.kpis) === rowsMetaSignature(state.kpis);
+    const activeCell = document.activeElement?.matches('.cell') ? document.activeElement : null;
+    const activeId = activeCell?.closest('tr')?.dataset.id || null;
+    const activeMonth = activeCell?.dataset.m || null;
+    state = { ...next, savedAt: state.savedAt };
+    if (sameMeta && activeCell) {
+      shown = shown.map(k => byId(k.id)).filter(Boolean);
+      fillRows();
+      renderSummary();
+    } else {
+      render();
+      if (activeId && activeMonth !== null) {
+        const tr = [...$('rows').children].find(r => r.dataset.id === activeId);
+        tr?.querySelector(`.cell[data-m="${activeMonth}"]`)?.focus({ preventScroll: true });
+      }
+    }
   } catch (_) {}
 });
 
@@ -486,11 +1332,15 @@ $('rows').addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const k = byId(b.closest('tr').dataset.id);
+  if (!k) return;
   if (b.dataset.act === 'edit') return openForm(k);
   confirmBox('ลบตัวชี้วัดนี้?', `"${k.name}" (${deptLabel(k.dept)}) และตัวเลขรายเดือนทั้งหมดจะถูกลบ เรียกคืนไม่ได้`, 'ลบตัวชี้วัด', () => {
     state.kpis = state.kpis.filter(x => x.id !== k.id);
     const ok = save(); render();
-    if (ok) toast('ลบตัวชี้วัดแล้ว');
+    if (ok) {
+      logBackendActivity('DELETE_KPI', 'KPI', k.id, `ลบ KPI: ${k.name} (${k.dept})`);
+      toast('ลบตัวชี้วัดแล้ว');
+    }
   });
 });
 $('btn-clear').onclick = () => {
@@ -504,39 +1354,49 @@ $('btn-clear').onclick = () => {
     `ล้างตัวเลข${who}`, () => {
       list.forEach(k => { k.monthly = Array(12).fill(null); k.confirmedMonths = {}; });
       const ok = save(); render();
-      if (ok) toast(`ล้างตัวเลขของ${who}แล้ว`);
+      if (ok) {
+        logBackendActivity('CLEAR_MONTHLY', 'KPI', d, `ล้างตัวเลขรายเดือน (${who})`);
+        toast(`ล้างตัวเลขของ${who}แล้ว`);
+      }
     });
 };
 
-/* ---------- ฟอร์มเพิ่ม/แก้ไข ---------- */
+/* ---------- ฟอร์มเพิ่ม/แก้ไข (ใช้ validateKPIFormData จาก kpi-core.js) ---------- */
 const form = $('kpi-form');
 const F = form.elements;
 let editId = null;
-const options = (o, both) => Object.entries(o).map(([v, t]) => `<option value="${esc(v)}">${esc(both ? `${t} (${v})` : t)}</option>`).join('');
-F.dept.innerHTML = options(DEPTS); F.bsc.innerHTML = options(BSC, true); F.direction.innerHTML = options(DIRS); F.agg.innerHTML = options(AGGS);
+const options = (o, both) => Object.entries(o).map(([v, t]) => `<option value="${esc(v)}">${esc(both ? `${v} (${t})` : t)}</option>`).join('');
+F.dept.innerHTML = DEPT_CODES.map(c => `<option value="${c}">${esc(DEPTS[c])} (${c})</option>`).join('');
+F.bsc.innerHTML = options(BSC, true);
+F.direction.innerHTML = options(DIRS);
+F.agg.innerHTML = options(AGGS);
 
 function syncForm() {
   const zero = F.direction.value === 'zero';
-  if (zero) F.target.value = '0';
+  if (zero) { F.target.value = '0'; F.agg.value = 'sum'; }
   F.target.disabled = zero;
+  F.agg.disabled = zero;
   const div = F.dept.value === 'DIV';
   if (!div) F.weight.value = '0';
   F.weight.disabled = !div;
-  const others = state.kpis.filter(k => k.dept === 'DIV' && k.id !== editId).reduce((s, k) => s + k.weight, 0);
-  const total = clean(others + (parseNum(F.weight.value) || 0));
-  $('weight-hint').textContent = !div ? 'ใช้เฉพาะระดับฝ่าย' : `รวมระดับฝ่าย ${total}` + (total === 100 ? ' (ครบ 100)' : ' ควรรวมได้ 100');
+  const others = state.kpis.filter(k => k.dept === 'DIV' && k.id !== editId).reduce((s, k) => s + (Number(k.weight) || 0), 0);
+  const wVal = parseNum(F.weight.value);
+  const total = clean(others + (Number.isFinite(wVal) ? wVal : 0));
+  $('weight-hint').textContent = !div ? 'ใช้เฉพาะระดับฝ่าย (DIV)' : `รวมระดับฝ่าย ${total}` + (total === 100 ? ' (ครบ 100)' : ' (ควรรวมได้ 100)');
 }
 form.addEventListener('input', syncForm);
 F.direction.addEventListener('change', () => {
-  if (F.direction.value === 'zero') F.agg.value = 'sum';
+  if (F.direction.value === 'zero') { F.target.value = '0'; F.agg.value = 'sum'; }
   else if (F.target.value === '0') F.target.value = '';
+  syncForm();
 });
+F.dept.addEventListener('change', syncForm);
 
 function openForm(k) {
   editId = k ? k.id : null;
-  $('kpi-title').textContent = k ? 'แก้ไข KPI' : 'เพิ่ม KPI ใหม่';
+  $('kpi-title').textContent = k ? 'แก้ไขตัวชี้วัด (KPI)' : 'เพิ่มตัวชี้วัด (KPI) ใหม่';
   const v = k || { name: '', dept: filter.dept === 'ALL' ? 'DIV' : filter.dept, bsc: filter.bsc || 'Financial', direction: 'higher', agg: 'avg', target: '', unit: '%', baseline: '', weight: 0 };
-  for (const f of ['name', 'dept', 'bsc', 'direction', 'agg', 'target', 'unit', 'baseline', 'weight']) F[f].value = v[f];
+  for (const f of ['name', 'dept', 'bsc', 'direction', 'agg', 'target', 'unit', 'baseline', 'weight']) F[f].value = v[f] ?? '';
   F.isRevenue.checked = !!v.isRevenue; F.isCostSaving.checked = !!v.isCostSaving;
   $('kpi-err').hidden = true;
   syncForm();
@@ -544,25 +1404,29 @@ function openForm(k) {
   F.name.focus();
 }
 $('btn-add').onclick = () => openForm(null);
-// ใช้ร่วมกันทั้งฟอร์มและการนำเข้า
-function targetError(target, direction) {
-  if (target === null) return 'กรุณากรอกเป้าหมาย';
-  if (Number.isNaN(target) || target < 0) return 'เป้าหมายต้องเป็นตัวเลขที่ไม่ติดลบ';
-  if (direction === 'higher' && target === 0) return 'เป้าหมายแบบยิ่งสูงยิ่งดีต้องมากกว่า 0';
-  return '';
-}
+$('btn-import').onclick = () => $('file').click();
+
 form.onsubmit = e => {
   e.preventDefault();
-  const fail = (f, t) => { $('kpi-err').textContent = t; $('kpi-err').hidden = false; F[f].focus(); };
-  const name = F.name.value.trim();
-  if (!name) return fail('name', 'กรุณากรอกชื่อตัวชี้วัด');
-  const target = parseNum(F.target.value);
-  const te = targetError(target, F.direction.value);
-  if (te) return fail('target', te);
-  const weight = parseNum(F.weight.value) ?? 0;
-  if (!(weight >= 0 && weight <= 100)) return fail('weight', 'น้ำหนักคะแนนต้องเป็นตัวเลข 0 ถึง 100');
-  const data = { dept: F.dept.value, bsc: F.bsc.value, name, target, unit: F.unit.value.trim(), direction: F.direction.value, agg: F.agg.value,
-    weight, baseline: F.baseline.value.trim(), isRevenue: F.isRevenue.checked, isCostSaving: F.isCostSaving.checked };
+  const fail = (f, t) => { $('kpi-err').textContent = t; $('kpi-err').hidden = false; (F[f] || F.name).focus(); };
+  const targetVal = F.direction.value === 'zero' ? 0 : parseNum(F.target.value);
+  const weightVal = F.dept.value === 'DIV' ? parseNum(F.weight.value) : 0;
+  const check = validateKPIFormData({
+    name: F.name.value,
+    dept: F.dept.value,
+    bsc: F.bsc.value,
+    direction: F.direction.value,
+    agg: F.agg.value,
+    target: targetVal,
+    unit: F.unit.value,
+    baseline: F.baseline.value,
+    weight: weightVal,
+    isRevenue: F.isRevenue.checked,
+    isCostSaving: F.isCostSaving.checked
+  }, state.kpis, editId);
+  if (!check.ok) return fail(check.field, check.error);
+
+  const data = check.value;
   let k = editId && byId(editId);
   if (k) Object.assign(k, data);
   else state.kpis.push(k = { id: newId(data.dept), ...data, monthly: Array(12).fill(null) });
@@ -571,48 +1435,51 @@ form.onsubmit = e => {
   const ok = save();
   if (!matches(k)) resetFilters(added ? k.dept : 'ALL');
   render();
-  if (ok) toast(added ? 'เพิ่ม KPI แล้ว' : 'บันทึกการแก้ไขแล้ว');
+  if (ok) {
+    logBackendActivity(added ? 'ADD_KPI' : 'UPDATE_KPI', 'KPI', k.id, `${added ? 'เพิ่ม KPI ใหม่' : 'แก้ไข KPI'}: ${k.name} (${k.dept})`);
+    toast(added ? 'เพิ่ม KPI แล้ว' : 'บันทึกการแก้ไขแล้ว');
+  }
   const tr = [...$('rows').children].find(r => r.dataset.id === k.id);
-  tr?.querySelector(added ? '.cell' : '[data-act=edit]').focus({ preventScroll: !added });
+  tr?.querySelector(added ? '.cell' : '[data-act=edit]')?.focus({ preventScroll: !added });
 };
 
-/* ---------- ส่งออก ---------- */
-const table = () => [HEADERS, ...state.kpis.map(k => {
+/* ---------- ส่งออก (27 คอลัมน์ตรงกับ index.html) ---------- */
+const exportTable = () => [HEADERS, ...state.kpis.map(k => {
   const e = evaluate(k);
-  return [k.id, k.dept, k.bsc, k.name, k.target, k.unit, DIRS[k.direction], AGGS[k.agg], k.weight, k.baseline, ...getEffectiveMonthly(k).map(v => v ?? ''),
-    e.ytd ?? '', STATUS[e.status], k.isRevenue ? 'ใช่' : 'ไม่ใช่', k.isCostSaving ? 'ใช่' : 'ไม่ใช่'];
+  const alignStr = Array.isArray(k.alignCodes) ? k.alignCodes.join(', ') : '';
+  return [
+    k.id, k.dept, k.bsc, k.name, k.target, k.unit,
+    DIRS[k.direction] || k.direction, AGGS[k.agg] || k.agg, k.weight, k.baseline,
+    ...getEffectiveMonthly(k).map(v => v ?? ''),
+    e.ytd ?? '', STATUS[e.status] || e.status,
+    k.isRevenue ? 'ใช่' : 'ไม่ใช่', k.isCostSaving ? 'ใช่' : 'ไม่ใช่',
+    alignStr
+  ];
 })];
-const fileName = ext => {
-  const d = new Date(), p = n => String(n).padStart(2, '0');
-  return `KPI-2570_${d.getFullYear() + 543}-${p(d.getMonth() + 1)}-${p(d.getDate())}.${ext}`;
-};
+const exportFileName = ext => `MedSupport_KPI_2570_${getLocalDateISO()}.${ext}`;
 const hasXLSX = () => typeof XLSX !== 'undefined' || (toast('โหลดส่วนอ่านเขียน Excel ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วรีเฟรช หรือใช้ไฟล์ CSV แทน', true), false);
+
 $('btn-xlsx').onclick = () => {
   if (!hasXLSX()) return;
-  const ws = XLSX.utils.aoa_to_sheet(table());
-  ws['!cols'] = [12, 8, 18, 48, 14, 9, 20, 12, 14, 24, ...Array(12).fill(11), 13, 13, 14, 17].map(wch => ({ wch }));
+  const ws = XLSX.utils.aoa_to_sheet(exportTable());
+  ws['!cols'] = [12, 8, 18, 44, 14, 9, 20, 12, 13, 22, ...Array(12).fill(11), 13, 13, 14, 17, 18].map(wch => ({ wch }));
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'KPI 2570');
-  XLSX.writeFile(wb, fileName('xlsx'));
+  XLSX.utils.book_append_sheet(wb, ws, 'KPI_2570');
+  XLSX.writeFile(wb, exportFileName('xlsx'));
   toast(`ส่งออก KPI ทั้งหมด ${state.kpis.length} รายการแล้ว`);
 };
-// ข้อความที่ขึ้นต้นเหมือนสูตร เติม ' เพื่อไม่ให้ Excel รันเป็นสูตร (ตัดออกให้ตอนนำเข้า)
-const csvCell = v => {
-  let s = String(v);
-  if (typeof v === 'string' && /^([=+@]|-.)/.test(s)) s = "'" + s;
-  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-};
+
 $('btn-csv').onclick = () => {
-  const text = '\ufeff' + table().map(r => r.map(csvCell).join(',')).join('\r\n');
+  const text = '\ufeff' + exportTable().map(r => r.map(formatCsvCell).join(',')).join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
-  a.download = fileName('csv');
+  a.download = exportFileName('csv');
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   toast(`ส่งออก KPI ทั้งหมด ${state.kpis.length} รายการแล้ว`);
 };
 
-/* ---------- นำเข้า ---------- */
+/* ---------- นำเข้า Excel / CSV ---------- */
 function parseCSV(text) {
   const rows = [[]];
   let cur = '', quoted = false;
@@ -628,7 +1495,7 @@ function parseCSV(text) {
     else if (c !== '\r') cur += c;
   }
   rows.at(-1).push(cur);
-  return rows.map(r => r.map(s => s.replace(/^'(?=[=+@-])/, '')));
+  return rows.map(r => r.map(s => s.replace(/^'(?=[=+@\t\r-])/, '')));
 }
 async function readSheets(file) {
   const buf = await file.arrayBuffer();
@@ -653,52 +1520,82 @@ const FIELDS = ['dept', 'bsc', 'name', 'target', 'unit', 'direction', 'agg', 'we
 
 function planImport(sheets) {
   let rows, head = -1, cols;
-  const need = HEADERS.filter(h => h !== 'ผล YTD' && h !== 'สถานะ');
+  const optionalCols = new Set(['ผล YTD', 'สถานะ', 'ด้าน Alignment']);
+  const need = HEADERS.filter(h => !optionalCols.has(h));
   let missing = need;
   for (const s of sheets) for (let i = 0; i < Math.min(s.length, 10); i++) {
     const names = s[i].map(c => norm(c.w));
     const miss = need.filter(h => !names.includes(norm(h)));
-    if (miss.length < missing.length) { missing = miss; rows = s; head = i; cols = Object.fromEntries(need.map(h => [h, names.indexOf(norm(h))])); }
+    if (miss.length < missing.length) {
+      missing = miss;
+      rows = s;
+      head = i;
+      cols = Object.fromEntries(HEADERS.map(h => [h, names.indexOf(norm(h))]));
+    }
   }
   if (missing.length) throw new Error(missing.length === need.length ? 'ไม่พบหัวตารางตามรูปแบบไฟล์ที่ส่งออกจากหน้านี้' : 'ไฟล์ขาดคอลัมน์: ' + missing.join(', '));
 
   const plan = { add: [], edit: [], same: 0, skip: [], odd: [], cleared: 0 };
   const used = new Set();
   const nameKey = k => k.dept + '|' + norm(k.name);
+  const hasAlignCol = cols['ด้าน Alignment'] >= 0;
+
   for (let r = head + 1; r < rows.length; r++) {
-    const at = h => rows[r][cols[h]] || { v: '', w: '' };
+    const at = h => (cols[h] >= 0 ? rows[r][cols[h]] : null) || { v: '', w: '' };
     const txt = h => at(h).w.trim();
     if (rows[r].every(c => !c.w.trim())) continue;
     const skip = why => plan.skip.push(`แถว ${r + 1}${txt('ชื่อตัวชี้วัด (KPI)') ? ` "${txt('ชื่อตัวชี้วัด (KPI)')}"` : ''}: ${why}`);
-    const k = { dept: pick(DEPTS, txt('แผนก')), bsc: pick(BSC, txt('มุมมอง BSC')), name: txt('ชื่อตัวชี้วัด (KPI)'), target: cellNum(at('เป้าหมาย 2570')),
-      unit: txt('หน่วยวัด'), direction: pick(DIRS, txt('ทิศทางเป้าหมาย')), agg: pick(AGGS, txt('วิธีคำนวณ')), weight: cellNum(at('น้ำหนักคะแนน')) ?? 0, baseline: txt('ปีฐาน 2569'),
-      isRevenue: /^(ใช่|yes|true|1)$/i.test(txt('รายได้โครงการ')), isCostSaving: /^(ใช่|yes|true|1)$/i.test(txt('ผลประหยัดต้นทุน')) };
-    if (!k.name) { skip('ไม่มีชื่อตัวชี้วัด'); continue; }
-    const bad = [['dept', 'แผนก'], ['bsc', 'มุมมอง BSC'], ['direction', 'ทิศทางเป้าหมาย'], ['agg', 'วิธีคำนวณ']].find(([f]) => !k[f]);
-    if (bad) { skip(`ไม่รู้จักค่า${bad[1]} "${txt(bad[1])}"`); continue; }
-    if (k.direction === 'zero') k.target = 0;
-    const te = targetError(k.target, k.direction);
-    if (te) { skip(te); continue; }
-    if (k.dept !== 'DIV') k.weight = 0;
-    if (!(k.weight >= 0 && k.weight <= 100)) { skip('น้ำหนักคะแนนต้องเป็นตัวเลข 0 ถึง 100'); continue; }
+
+    const rawDept = pick(DEPTS, txt('แผนก'));
+    const rawBsc = pick(BSC, txt('มุมมอง BSC'));
+    const rawDir = pick(DIRS, txt('ทิศทางเป้าหมาย'));
+    const rawAgg = pick(AGGS, txt('วิธีคำนวณ'));
+    const bad = [['dept', rawDept, 'แผนก'], ['bsc', rawBsc, 'มุมมอง BSC'], ['direction', rawDir, 'ทิศทางเป้าหมาย'], ['agg', rawAgg, 'วิธีคำนวณ']].find(([, v]) => !v);
+    if (bad) { skip(`ไม่รู้จักค่า${bad[2]} "${txt(bad[2])}"`); continue; }
+
+    const rawId = txt('รหัส KPI');
+    const cleanId = rawId ? safeId(rawId) : '';
+    const candidate = {
+      dept: rawDept,
+      bsc: rawBsc,
+      name: txt('ชื่อตัวชี้วัด (KPI)'),
+      target: rawDir === 'zero' ? 0 : cellNum(at('เป้าหมาย 2570')),
+      unit: txt('หน่วยวัด'),
+      direction: rawDir,
+      agg: rawAgg,
+      weight: rawDept === 'DIV' ? (cellNum(at('น้ำหนักคะแนน')) ?? 0) : 0,
+      baseline: txt('ปีฐาน 2569'),
+      isRevenue: /^(ใช่|yes|true|1)$/i.test(txt('รายได้โครงการ')),
+      isCostSaving: /^(ใช่|yes|true|1)$/i.test(txt('ผลประหยัดต้นทุน'))
+    };
+    if (hasAlignCol) {
+      const codes = txt('ด้าน Alignment').split(/[,\s]+/).map(s => s.trim().toUpperCase()).filter(s => /^H-\d{2}$/.test(s));
+      candidate.alignCodes = [...new Set(codes)];
+    }
+
+    const old = (cleanId && byId(cleanId)) || state.kpis.find(x => nameKey(x) === nameKey(candidate));
+    const check = validateKPIFormData(candidate, state.kpis, old ? old.id : null);
+    if (!check.ok) { skip(check.error); continue; }
+    const k = check.value;
+
     k.monthly = MONTHS.map(m => cellNum(at(m)));
     const wrong = k.monthly.findIndex(Number.isNaN);
     if (wrong >= 0) { skip(`ช่อง ${MONTHS[wrong]} มีค่า "${txt(MONTHS[wrong])}" ซึ่งไม่ใช่ตัวเลข`); continue; }
 
-    const id = txt('รหัส KPI');
-    const old = (id && byId(id)) || state.kpis.find(x => nameKey(x) === nameKey(k));
-    const keys = old ? [old.id] : [id, nameKey(k)].filter(Boolean);
+    const keys = old ? [old.id] : [cleanId, nameKey(k)].filter(Boolean);
     if (keys.some(x => used.has(x))) { skip('ซ้ำกับแถวก่อนหน้าในไฟล์'); continue; }
     keys.forEach(x => used.add(x));
+
     // ช่องที่คำนวณอัตโนมัติในไฟล์เป็นผลคำนวณ ไม่ใช่ค่าที่กรอกเอง
-    getDerivedMonthly({ ...k, id: old?.id || id }).forEach((d, i) => { if (d !== null) k.monthly[i] = old?.monthly[i] ?? null; });
+    getDerivedMonthly({ ...k, id: old?.id || cleanId }).forEach((d, i) => { if (d !== null) k.monthly[i] = old?.monthly[i] ?? null; });
     MONTHS.forEach((m, i) => {
-      const issue = v => checkKPIValue(k, v);
-      if (issue(k.monthly[i]) && k.monthly[i] !== old?.monthly[i]) plan.odd.push(`${k.name} ${m} = ${fmt(k.monthly[i])}: ${issue(k.monthly[i]).message}`);
+      const issue = checkKPIValue(k, k.monthly[i]);
+      if (issue && k.monthly[i] !== old?.monthly[i]) plan.odd.push(`${k.name} ${m} = ${fmt(k.monthly[i])}: ${issue.message}`);
     });
-    if (!old) { plan.add.push({ id, ...k }); continue; }
+    if (!old) { plan.add.push({ id: cleanId, ...k }); continue; }
     const cells = k.monthly.filter((v, i) => v !== old.monthly[i]).length;
-    if (!cells && FIELDS.every(f => k[f] === old[f])) { plan.same++; continue; }
+    const alignSame = !hasAlignCol || JSON.stringify(k.alignCodes || []) === JSON.stringify(old.alignCodes || []);
+    if (!cells && alignSame && FIELDS.every(f => k[f] === old[f])) { plan.same++; continue; }
     plan.cleared += k.monthly.filter((v, i) => v === null && old.monthly[i] !== null).length;
     plan.edit.push({ id: old.id, ...k });
   }
@@ -707,7 +1604,6 @@ function planImport(sheets) {
 }
 
 let pending = null;
-$('btn-import').onclick = () => $('file').click();
 $('file').onchange = async e => {
   const file = e.target.files[0];
   if (!file) return;
@@ -718,7 +1614,7 @@ $('file').onchange = async e => {
     try { sheets = await readSheets(file); } catch (_) { throw new Error('เปิดไฟล์ไม่ได้ ไฟล์อาจเสียหรือมีรหัสผ่าน'); }
     const p = pending = planImport(sheets);
     const list = (t, a) => a.length ? `<div><b>${t}</b><ul class="list">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
-    $('i-body').innerHTML = `<p>ไฟล์ ${esc(file.name)}</p>
+    $('i-body').innerHTML = `<p>ไฟล์ <strong>${esc(file.name)}</strong></p>
       <div class="counts"><span>เพิ่มใหม่ <b class="num">${p.add.length}</b> รายการ</span><span>แก้ไข <b class="num">${p.edit.length}</b> รายการ</span><span>เหมือนเดิม <b class="num">${p.same}</b> รายการ</span><span>ข้าม <b class="num">${p.skip.length}</b> รายการ</span></div>
       ${p.cleared ? `<p class="warn">ตัวเลขที่กรอกไว้แล้ว ${p.cleared} ช่องจะกลายเป็นช่องว่าง เพราะในไฟล์เว้นว่างหรือใส่ "-"</p>` : ''}
       ${list('ค่าที่ควรตรวจสอบ (นำเข้าได้ แต่จะแสดงสีแดงจนกว่าจะยืนยัน)', p.odd)}${list('รายการที่ข้ามและไม่ถูกนำเข้า', p.skip)}${list('รายการที่จะเพิ่ม', p.add.map(k => `${k.name} (${DEPTS[k.dept]})`))}${list('รายการที่จะแก้ไข', p.edit.map(k => `${k.name} (${DEPTS[k.dept]})`))}
@@ -734,37 +1630,70 @@ $('file').onchange = async e => {
 $('i-ok').onclick = () => {
   const { add, edit } = pending;
   edit.forEach(k => { const old = byId(k.id); if (old) Object.assign(old, k); });
-  add.forEach(k => state.kpis.push({ ...k, id: k.id || newId(k.dept) }));
+  add.forEach(k => {
+    const id = k.id ? safeId(k.id) : newId(k.dept);
+    const uniqueId = byId(id) ? newId(k.dept) : id;
+    state.kpis.push({ ...k, id: uniqueId });
+  });
   $('dlg-import').close();
   const ok = save(); render();
-  if (ok) toast(`นำเข้าแล้ว เพิ่ม ${add.length} รายการ แก้ไข ${edit.length} รายการ`);
+  if (ok) {
+    logBackendActivity('IMPORT_JSON', 'System', 'import-kpi-sheet', `นำเข้า KPI จากไฟล์ Excel/CSV (เพิ่ม ${add.length}, แก้ไข ${edit.length})`);
+    toast(`นำเข้าแล้ว เพิ่ม ${add.length} รายการ แก้ไข ${edit.length} รายการ`);
+  }
 };
 
-/* ---------- ตัวกรอง ---------- */
+/* ---------- ตัวกรองและการนำทางด้วย Hash ---------- */
 function resetFilters(dept = 'ALL') {
   Object.assign(filter, { dept, q: '', bsc: '', status: '' });
   $('q').value = $('f-bsc').value = $('f-status').value = '';
+  const targetHash = '#' + filter.dept;
+  if (location.hash !== targetHash) history.replaceState(null, '', targetHash);
+}
+function applyDeptFromHash() {
+  const next = deptFromHash();
+  const resolved = next || 'ALL';
+  if (filter.dept !== resolved) {
+    filter.dept = resolved;
+    render();
+  } else {
+    syncNavLinks();
+  }
 }
 $('f-bsc').innerHTML = '<option value="">ทุกมุมมอง BSC</option>' + options(BSC, true);
 $('f-status').innerHTML = '<option value="">ทุกสถานะ</option>' + options(STATUS);
+$('lbl-green').textContent = STATUS.green;
+$('lbl-yellow').textContent = STATUS.yellow;
+$('lbl-red').textContent = STATUS.red;
+$('lbl-none').textContent = STATUS.none;
+
 $('depts').onclick = e => {
   const b = e.target.closest('[data-dept]');
   if (!b) return;
   filter.dept = b.dataset.dept;
-  history.replaceState(null, '', '#' + filter.dept);
+  const targetHash = '#' + filter.dept;
+  if (location.hash !== targetHash) history.pushState(null, '', targetHash);
   render();
-  $('depts').querySelector(`[data-dept=${filter.dept}]`).focus();
+  $('depts').querySelector(`[data-dept="${filter.dept}"]`)?.focus();
 };
+addEventListener('hashchange', applyDeptFromHash);
+addEventListener('popstate', applyDeptFromHash);
 $('q').oninput = e => { filter.q = e.target.value.trim().toLowerCase(); render(); };
 $('f-bsc').onchange = e => { filter.bsc = e.target.value; render(); };
 $('f-status').onchange = e => { filter.status = e.target.value; render(); };
 $('reset-filter').onclick = () => { resetFilters(); render(); };
 
 /* ---------- เริ่มทำงาน ---------- */
-$('head').innerHTML = '<th scope="col">ตัวชี้วัด / แผนก</th><th scope="col">เป้าหมาย 2570</th>' +
-  MONTHS.map(m => `<th scope="col" class="c">${m}</th>`).join('') + '<th scope="col">ผล YTD</th><th scope="col" class="c">สถานะ</th><th scope="col" class="c">จัดการ</th>';
+$('head').innerHTML = '<th scope="col">ตัวชี้วัด (KPI) / แผนก</th><th scope="col">เป้าหมาย 2570</th>' +
+  MONTHS.map(m => `<th scope="col" class="c">${m}</th>`).join('') +
+  '<th scope="col" class="ytd-col">ผล YTD</th><th scope="col" class="c st-col">สถานะ</th><th scope="col" class="c act-col">จัดการ</th>';
+
 state = loadState();
-if (DEPTS[location.hash.slice(1)]) filter.dept = location.hash.slice(1);
+const initialHashDept = deptFromHash();
+const profileDept = getEffectiveProfile().dept;
+filter.dept = initialHashDept || (DEPTS[profileDept] ? profileDept : 'ALL');
+history.replaceState(null, '', '#' + filter.dept);
+renderProfileBadge();
 showProblem(loadProblem);
 renderSaved();
 render();

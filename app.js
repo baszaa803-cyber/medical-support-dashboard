@@ -3,8 +3,7 @@
 /* =========================================================================
    1. CONSTANTS & MASTER DATA (ข้อมูลจริงจากแผนกลยุทธ์ปี 2570)
 ========================================================================= */
-/* STORAGE_KEY, SEED_KPIS, evaluateKPI และการอ่านข้อมูล อยู่ใน kpi-core.js (ใช้ร่วมกับ kpi-entry.html) */
-const PROFILE_KEY = 'med_support_profile_2027_v3';
+/* STORAGE_KEY, PROFILE_KEY, SEED_KPIS, evaluateKPI, logBackendActivity และการอ่านข้อมูล อยู่ใน kpi-core.js (ใช้ร่วมกับ kpi-entry.html) */
 const MONTHS_TH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 const MONTHS_FULL_TH = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
 
@@ -29,7 +28,7 @@ const DEPARTMENTS = {
     color: '#003463',
     gradFrom: '#003463',
     gradTo: '#0c4b82',
-    badgeClass: 'bg-teal-50 text-teal-700 border-teal-200'
+    badgeClass: 'bg-[#003463]/10 text-[#003463] border-[#003463]/20'
   },
   PHA: {
     code: 'PHA',
@@ -121,7 +120,7 @@ const HOSPITAL_ALIGNMENT = [
     weightText: '10 คะแนน',
     isStretch: false,
     isProxy: false,
-    depts: ['XRY', 'PHA', 'PHT', 'LAB', 'NUT'],
+    depts: ['DIV', 'XRY', 'PHA', 'PHT', 'LAB', 'NUT'],
     relatedKpiIds: ['BSC-F2', 'XRY-R1', 'XRY-R2', 'PHA-R1', 'PHA-R2', 'PHT-R1', 'PHT-R2', 'LAB-R1', 'LAB-R2', 'NUT-R1'],
     relatedApIds: ['AP-20', 'AP-21', 'AP-07', 'AP-06', 'AP-26', 'AP-27', 'AP-14', 'AP-13', 'AP-31'],
     mechanism: '4 แผนกที่มีฐานปี 2569 (2,323,660 บ.) ต้องเติบโตเป็น 3,700,000 บ. (+59.2%) ร่วมกับ LAB 300,000 บ. โดยเครื่องยนต์หลักคือ XRY & PHA คิดเป็น 77% ของเป้ารวม และ CT Scan เพียงบริการเดียวคิดเป็น 54.5%',
@@ -146,7 +145,7 @@ const HOSPITAL_ALIGNMENT = [
     weightText: '12 (+8) คะแนน',
     isStretch: false,
     isProxy: false,
-    depts: ['PHA', 'LAB', 'NUT', 'XRY', 'PHT'],
+    depts: ['DIV', 'PHA', 'LAB', 'NUT', 'XRY', 'PHT'],
     relatedKpiIds: ['BSC-F1', 'BSC-F3', 'PHA-C1', 'PHA-C2', 'LAB-C1', 'LAB-C2', 'LAB-C3', 'NUT-C1', 'NUT-C2', 'XRY-C1', 'PHT-D1'],
     relatedApIds: ['AP-03', 'AP-08', 'AP-09', 'AP-19', 'AP-17', 'AP-33', 'AP-22', 'AP-28'],
     mechanism: 'ประเมินผลด้วยหลัก Real Cost Savings ที่ปรับตามปริมาณบริการจริงร่วมกับฝ่ายบัญชีและจัดซื้อ เพื่อแยกประสิทธิภาพการลดต้นทุนต่อหน่วยออกจากยอดผู้ป่วยที่เพิ่มขึ้น โดย PHA & LAB คิดเป็น 94.6% (790,658.78 บ.)',
@@ -171,7 +170,7 @@ const HOSPITAL_ALIGNMENT = [
     weightText: '8 (+5) คะแนน',
     isStretch: true,
     isProxy: false,
-    depts: ['PHA', 'PHT', 'NUT', 'LAB', 'XRY'],
+    depts: ['DIV', 'PHA', 'PHT', 'NUT', 'LAB', 'XRY'],
     relatedKpiIds: ['BSC-C1', 'BSC-C2', 'PHA-T1', 'PHT-T1', 'PHT-C1', 'NUT-T1'],
     relatedApIds: ['AP-02', 'AP-12', 'AP-29', 'AP-32', 'AP-15', 'AP-25'],
     mechanism: 'ขับเคลื่อนด้วย "ความรวดเร็วที่สัมผัสได้จริง" ลดเวลารอคอยหลัก 3 จุดสำคัญลง 20%–28.6% ควบคู่กับความเชื่อมั่นด้านมาตรฐานวิชาชีพ และติด QR Code วัดผลความพึงพอใจมาตรฐานเดียวครบทุกจุดบริการ',
@@ -196,7 +195,7 @@ const HOSPITAL_ALIGNMENT = [
     weightText: '7 คะแนน',
     isStretch: false,
     isProxy: false,
-    depts: ['DIV', 'PHA', 'PHT', 'NUT', 'XRY', 'LAB'],
+    depts: ['DIV', 'PHA', 'PHT', 'NUT', 'XRY'],
     relatedKpiIds: ['BSC-C3', 'PHA-T1', 'PHT-T1', 'XRY-O2', 'NUT-Q1'],
     relatedApIds: ['AP-02', 'AP-12', 'AP-29', 'AP-34', 'AP-25'],
     mechanism: 'รวมศูนย์รับเสียงสะท้อนและปิดข้อร้องเรียนร่วมกับ QMR ผ่านมาตรฐาน SLA กลาง พร้อมแก้ไขปัญหาที่ต้นเหตุเพื่อป้องกันการเกิดข้อร้องเรียนซ้ำ (คิวช้า, อาหารผิด, นัดหมายคลาดเคลื่อน)',
@@ -230,7 +229,7 @@ const HOSPITAL_ALIGNMENT = [
       { dept: 'XRY', detail: 'ออกหน่วย Mobile X-ray Check Up ร่วมกับศูนย์ตรวจสุขภาพประจำปี' },
       { dept: 'PHT', detail: 'ขยาย Corporate PT (Ergonomics & Office Syndrome) สู่บริษัทคู่สัญญา' }
     ],
-    execNote: 'ทำงานผสานกับทีมการตลาดเพื่อแปลงพนักงานโรงงานที่ได้รับบริการเชิงรุกให้เลือกสิทธิประกันสังคม รพ.ลำพูนใกล้หมอ'
+    execNote: `ทำงานผสานกับทีมการตลาดเพื่อแปลงพนักงานโรงงานที่ได้รับบริการเชิงรุกให้เลือกสิทธิประกันสังคม ${HOSPITAL_NAME}`
   },
   {
     no: 6,
@@ -244,9 +243,9 @@ const HOSPITAL_ALIGNMENT = [
     weightText: '5 คะแนน (ตัวแทน)',
     isStretch: false,
     isProxy: true,
-    depts: ['PHT', 'LAB', 'XRY', 'PHA'],
+    depts: ['DIV', 'PHT', 'LAB', 'XRY', 'PHA'],
     relatedKpiIds: ['BSC-I2', 'LAB-Q1', 'XRY-Q1', 'PHT-Q1', 'PHA-Q2'],
-    relatedApIds: ['AP-28', 'AP-15', 'AP-18', 'AP-23', 'AP-11'],
+    relatedApIds: ['AP-02', 'AP-28', 'AP-15', 'AP-18', 'AP-23', 'AP-11', 'AP-30'],
     mechanism: 'ลดการถูกปฏิเสธการเบิกจ่ายจากความคลาดเคลื่อนของเอกสาร ด้วยระบบดิจิทัลที่เชื่อม HN และมาตรฐานวิชาชีพที่บังคับบันทึกเกณฑ์คัดกรองครบ 100%',
     deptDrivers: [
       { dept: 'PHT', detail: 'Digital PT Management System เชื่อม HN ทำให้เวชระเบียนสมบูรณ์ ≥ 95%' },
@@ -270,7 +269,7 @@ const HOSPITAL_ALIGNMENT = [
     isProxy: true,
     depts: ['NUT', 'LAB', 'XRY', 'PHA', 'PHT'],
     relatedKpiIds: ['NUT-T1', 'NUT-Q1', 'LAB-Q2', 'XRY-O1'],
-    relatedApIds: ['AP-31', 'AP-32', 'AP-34', 'AP-17', 'AP-20'],
+    relatedApIds: ['AP-31', 'AP-32', 'AP-34', 'AP-16', 'AP-17', 'AP-20'],
     mechanism: 'สนับสนุนการตัดสินใจรับ/รักษาผู้ป่วยในของแพทย์ให้รวดเร็วและปลอดภัย ควบคู่กับประสบการณ์ระหว่างพักรักษาตัวที่น่าประทับใจจากบริการอาหารและดูแลใกล้ชิด',
     deptDrivers: [
       { dept: 'NUT', detail: 'อาหารตามสั่งรวดเร็ว ≤ 25 นาที เมนูสุขภาพใหม่ และส่งมอบอาหารผิดพลาด 0 ครั้ง' },
@@ -319,7 +318,7 @@ const HOSPITAL_ALIGNMENT = [
     weightText: '5 คะแนน',
     isStretch: false,
     isProxy: false,
-    depts: ['PHA', 'LAB', 'XRY', 'PHT', 'NUT'],
+    depts: ['DIV', 'PHA', 'LAB', 'XRY', 'PHT', 'NUT'],
     relatedKpiIds: ['BSC-I1', 'PHA-Q1', 'PHA-Q2', 'LAB-Q2', 'LAB-Q1', 'XRY-Q1', 'XRY-Q2', 'PHT-Q1', 'NUT-Q1'],
     relatedApIds: ['AP-10', 'AP-11', 'AP-16', 'AP-18', 'AP-23', 'AP-24', 'AP-30', 'AP-34'],
     mechanism: 'สร้าง "แนวป้องกันความปลอดภัย 5 ชั้น" ตามหลัก Zero Tolerance — หากเกิดอุบัติการณ์แม้เพียง 1 ครั้ง ต้องทำ RCA และรายงานผู้บริหารทันที',
@@ -344,7 +343,7 @@ const HOSPITAL_ALIGNMENT = [
     weightText: '5 คะแนน',
     isStretch: false,
     isProxy: false,
-    depts: ['PHA', 'LAB', 'XRY', 'PHT', 'NUT'],
+    depts: ['DIV', 'PHA', 'LAB', 'XRY', 'PHT', 'NUT'],
     relatedKpiIds: ['BSC-L1'],
     relatedApIds: ['AP-01'],
     mechanism: 'ถ่ายทอดเป้าหมายจาก 14 KPI ระดับฝ่าย ลงสู่ 33 KPI รายแผนก (รวม 47 KPIs ทั้งระบบ) และติดตามด้วยระบบสีแจ้งเตือนมาตรฐานเดียวกันทั้งฝ่าย (เขียว ≥100%, เหลือง 90–99%, แดง <90%)',
@@ -390,7 +389,8 @@ const HOSPITAL_ALIGNMENT = [
 ========================================================================= */
 let appData = loadSharedData();
 kpiDataSource = () => appData;
-let userProfile = loadProfile();
+let userProfile = getEffectiveProfile();
+let pendingStorageRender = false;
 let currentMainTab = 'dashboard';
 let currentDashScope = 'DIV';
 let currentKPIEntryDept = 'ALL';
@@ -410,6 +410,7 @@ let expandedAPIds = new Set();
 let apTimelineMonthFilter = {}; // { [apId]: 'ALL' | 0..11 }
 let apTimelineSortOrder = {};   // { [apId]: 'asc' | 'desc' }
 let apEditingLogId = {};        // { [apId]: logId | null }
+let apTimelineDrafts = {};      // { [apId]: { month, date, status, progress, author, note } }
 let chartInstances = {};
 let deptSelectedKPI = {};       // { [deptCode]: kpiId }
 let confirmCallback = null;
@@ -433,11 +434,10 @@ let gsheetProcessing = false;
 let gsheetDebounceTimers = {};
 let gsheetPollTimer = null;
 
-function saveData(label = 'บันทึกแล้ว') {
+function persistAppData(label = 'บันทึกแล้ว', { markDirty = true } = {}) {
   try {
-    recordAPProgress();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-    markGSheetUnsynced();
+    if (markDirty) markGSheetUnsynced();
     const now = new Date();
     const t = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     const ft = document.getElementById('footer-last-saved');
@@ -447,81 +447,95 @@ function saveData(label = 'บันทึกแล้ว') {
   }
 }
 
+function saveData(label = 'บันทึกแล้ว', { skipAPSnapshot = false, markDirty = true } = {}) {
+  if (!skipAPSnapshot) recordAPProgress();
+  persistAppData(label, { markDirty });
+}
+
 /* จดความคืบหน้าของแผนประจำเดือนปัจจุบัน เพื่อให้ BSC-I3 ของเดือนก่อนๆ ไม่เปลี่ยนตามค่าล่าสุด */
 function recordAPProgress() {
+  if (!hasActionPlanActivity(appData.actionPlans)) return;
   const m = planMonthOf();
   appData.actionPlans.forEach(a => { a.progressByMonth = { ...a.progressByMonth, [m]: getAPProgress(a) }; });
 }
 
 /* แท็บอื่นหรือหน้า kpi-entry.html แก้ข้อมูล: โหลดตาม เพื่อไม่ให้แท็บนี้เขียนทับด้วยข้อมูลเก่า */
 window.addEventListener('storage', e => {
-  if (e.key !== STORAGE_KEY || !e.newValue) return;
-  try {
-    const next = JSON.parse(e.newValue);
-    if (!Array.isArray(next.kpis) || !Array.isArray(next.actionPlans)) return;
-    appData = next;
-  } catch (_) { return; }
-  updateNavCounts();
-  const active = document.activeElement;
-  const typing = active && ['INPUT', 'TEXTAREA'].includes(active.tagName);
-  if (currentMainTab === 'kpi-entry' && typing) document.querySelectorAll('tr[data-kpi-row]').forEach(tr => refreshKPIRow(tr.dataset.kpiRow));
-  else if (!typing) renderCurrentTab();
-});
-
-/* บันทึกกิจกรรม: เก็บในเบราว์เซอร์เสมอ และส่งไป /api/activity-logs เฉพาะเมื่อมีเซิร์ฟเวอร์ (GitHub Pages ไม่มี) */
-const ACTIVITY_LOG_KEY = 'med_support_activity_log_v1';
-const ACTIVITY_LOG_MAX = 300;
-let backendLogAvailable = !/\.github\.io$/i.test(window.location.hostname);
-function getActivityLogs() {
-  try {
-    const list = JSON.parse(localStorage.getItem(ACTIVITY_LOG_KEY));
-    return Array.isArray(list) ? list : [];
-  } catch (_) { return []; }
-}
-const backendLogTimers = {};
-function logBackendActivity(action, entityType, entityId = '', detail = '', options = {}) {
-  const send = () => {
-    try {
-      const entry = { at: new Date().toISOString(), author: userProfile?.name || 'ผู้ใช้งาน', action, entityType, entityId, detail };
-      localStorage.setItem(ACTIVITY_LOG_KEY, JSON.stringify([entry, ...getActivityLogs()].slice(0, ACTIVITY_LOG_MAX)));
-    } catch (_) {}
-    if (!backendLogAvailable || !/^https?:$/i.test(window.location.protocol)) return;
-    fetch('/api/activity-logs', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      keepalive: true,
-      body: JSON.stringify({
-        authorName: userProfile?.name || 'ผู้ใช้งาน',
-        action,
-        entityType,
-        entityId: entityId || null,
-        detail: detail || null
-      })
-    }).then(res => { if (res.status === 404 || res.status === 405) backendLogAvailable = false; }).catch(() => {});
-  };
-  const debounceKey = options.debounceKey;
-  const delay = options.delay || 0;
-  if (debounceKey && delay > 0) {
-    if (backendLogTimers[debounceKey]) clearTimeout(backendLogTimers[debounceKey]);
-    backendLogTimers[debounceKey] = setTimeout(() => {
-      delete backendLogTimers[debounceKey];
-      send();
-    }, delay);
+  if (e.key === GSHEET_DIRTY_KEY && e.newValue) {
+    gsheetInSync = false;
     return;
   }
-  send();
-}
+  if (e.key === PROFILE_KEY) {
+    userProfile = getEffectiveProfile();
+    updateProfileChip();
+    const active = document.activeElement;
+    const typing = active && ['INPUT', 'TEXTAREA'].includes(active.tagName);
+    if (!typing && currentMainTab === 'action-plan') renderActionPlans();
+    return;
+  }
+  if (e.key !== STORAGE_KEY || !e.newValue) return;
+  gsheetInSync = false;
+  let prevSig = '';
+  try {
+    prevSig = appData.kpis.map(k => `${k.id}|${k.dept}|${k.bsc}|${k.name}|${k.target}|${k.unit}|${k.direction}|${k.agg}|${k.weight}`).join('\n');
+    const parsed = JSON.parse(e.newValue);
+    if (!Array.isArray(parsed.kpis) || !Array.isArray(parsed.actionPlans)) return;
+    appData = normalizeData(parsed);
+  } catch (_) { return; }
+  updateNavCounts();
+  const nextSig = appData.kpis.map(k => `${k.id}|${k.dept}|${k.bsc}|${k.name}|${k.target}|${k.unit}|${k.direction}|${k.agg}|${k.weight}`).join('\n');
+  const active = document.activeElement;
+  const typing = active && ['INPUT', 'TEXTAREA'].includes(active.tagName);
+  if (currentMainTab === 'kpi-entry' && typing) {
+    if (prevSig === nextSig) {
+      document.querySelectorAll('tr[data-kpi-row]').forEach(tr => refreshKPIRow(tr.dataset.kpiRow));
+      renderKPIEntryStats([...document.querySelectorAll('tr[data-kpi-row]')].map(tr => appData.kpis.find(k => k.id === tr.dataset.kpiRow)).filter(Boolean));
+    } else {
+      pendingStorageRender = true;
+    }
+  } else if (typing) {
+    pendingStorageRender = true;
+  } else {
+    pendingStorageRender = false;
+    renderCurrentTab();
+  }
+  if (activeAlignmentIdx !== -1) renderAlignmentModalContent();
+});
+
+document.addEventListener('focusout', () => {
+  if (!pendingStorageRender) return;
+  setTimeout(() => {
+    const active = document.activeElement;
+    const typing = active && ['INPUT', 'TEXTAREA'].includes(active.tagName);
+    if (!typing && pendingStorageRender) {
+      pendingStorageRender = false;
+      renderCurrentTab();
+    }
+  }, 50);
+});
 
 function loadProfile() {
-  try {
-    const raw = localStorage.getItem(PROFILE_KEY);
-    if (raw) {
-      const p = JSON.parse(raw);
-      if (p && p.name) return p;
-    }
-  } catch (_) {}
-  return { name: 'ภก.ปริญญา เทพปัน', dept: 'ALL' };
+  return getEffectiveProfile();
 }
+
+function toggleHeaderToolsMenu(e) {
+  if (e) e.stopPropagation();
+  const menu = document.getElementById('header-tools-menu');
+  if (!menu) return;
+  const opening = menu.classList.contains('hidden');
+  menu.classList.toggle('hidden', !opening);
+  document.querySelectorAll('[aria-haspopup="true"]').forEach(b => b.setAttribute('aria-expanded', String(opening)));
+}
+function closeHeaderToolsMenu() {
+  const menu = document.getElementById('header-tools-menu');
+  if (menu) menu.classList.add('hidden');
+  document.querySelectorAll('[aria-haspopup="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+}
+document.addEventListener('click', e => {
+  const menu = document.getElementById('header-tools-menu');
+  if (!menu || menu.classList.contains('hidden')) return;
+  if (!menu.contains(e.target) && !e.target.closest('[aria-haspopup="true"]')) closeHeaderToolsMenu();
+});
 
 function saveUserProfile(e) {
   e.preventDefault();
@@ -557,6 +571,8 @@ function openUserProfileModal() {
 function updateProfileChip() {
   const el = document.getElementById('profile-chip-label');
   if (el) el.textContent = `ผู้บันทึก: ${userProfile.name}`;
+  const mob = document.getElementById('profile-chip-label-mobile');
+  if (mob) mob.textContent = userProfile.name;
 }
 
 /* =========================================================================
@@ -600,15 +616,15 @@ function getPerspectiveStyle(perspective) {
 
 function getStatusBadge(status, labelOverride = null) {
   if (status === 'green') {
-    return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>${labelOverride || 'บรรลุเป้า'}</span>`;
+    return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>${labelOverride || STATUS_LABELS.green}</span>`;
   }
   if (status === 'yellow') {
-    return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>${labelOverride || 'เฝ้าระวัง'}</span>`;
+    return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>${labelOverride || STATUS_LABELS.yellow}</span>`;
   }
   if (status === 'red') {
-    return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>${labelOverride || 'ต่ำกว่าเป้า'}</span>`;
+    return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>${labelOverride || STATUS_LABELS.red}</span>`;
   }
-  return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200 whitespace-nowrap">รอข้อมูล</span>`;
+  return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200 whitespace-nowrap">${labelOverride || STATUS_LABELS.none}</span>`;
 }
 
 function getAPStatusLabelTH(status) {
@@ -639,14 +655,80 @@ function defaultDateForMonth(monthIdx) {
 
 function getPlannedMonthsForQuarter(q) {
   const s = new Set();
-  const str = String(q || 'Q1-Q4').toUpperCase();
-  if (str.includes('Q1') || str.includes('Q1-Q2') || str.includes('Q1-Q4')) [0, 1, 2].forEach(x => s.add(x));
-  if (str.includes('Q2') || str.includes('Q1-Q2') || str.includes('Q2-Q3') || str.includes('Q1-Q4')) [3, 4, 5].forEach(x => s.add(x));
-  if (str.includes('Q3') || str.includes('Q2-Q3') || str.includes('Q3-Q4') || str.includes('Q1-Q4')) [6, 7, 8].forEach(x => s.add(x));
-  if (str.includes('Q4') || str.includes('Q3-Q4') || str.includes('Q1-Q4')) [9, 10, 11].forEach(x => s.add(x));
-  if (str === 'Q1-Q3') [0, 1, 2, 3, 4, 5, 6, 7, 8].forEach(x => s.add(x));
+  const str = String(q || 'Q1-Q4').toUpperCase().replace(/[–—]/g, '-');
+  const rangeRegex = /Q([1-4])\s*-\s*Q([1-4])/g;
+  let match;
+  while ((match = rangeRegex.exec(str)) !== null) {
+    const start = Math.min(Number(match[1]), Number(match[2]));
+    const end = Math.max(Number(match[1]), Number(match[2]));
+    for (let qi = start; qi <= end; qi++) {
+      const base = (qi - 1) * 3;
+      s.add(base); s.add(base + 1); s.add(base + 2);
+    }
+  }
+  const singleRegex = /Q([1-4])/g;
+  while ((match = singleRegex.exec(str)) !== null) {
+    const base = (Number(match[1]) - 1) * 3;
+    s.add(base); s.add(base + 1); s.add(base + 2);
+  }
   if (s.size === 0) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].forEach(x => s.add(x));
   return s;
+}
+
+function captureTimelineDraft(apId) {
+  const mEl = document.getElementById(`log-month-${apId}`);
+  const dEl = document.getElementById(`log-date-${apId}`);
+  const sEl = document.getElementById(`log-status-${apId}`);
+  const pEl = document.getElementById(`log-prog-${apId}`);
+  const aEl = document.getElementById(`log-author-${apId}`);
+  const nEl = document.getElementById(`log-note-${apId}`);
+  if (!mEl || !nEl) return;
+  apTimelineDrafts[apId] = {
+    month: Number(mEl.value) || 0,
+    date: dEl?.value || '',
+    status: sEl?.value || 'In Progress',
+    progress: pEl?.value ?? '',
+    author: aEl?.value ?? '',
+    note: nEl.value ?? ''
+  };
+}
+
+function clearTimelineDraft(apId) {
+  delete apTimelineDrafts[apId];
+}
+
+function onTimelineMonthChange(selectEl, dateInputId, apId = null) {
+  const mIdx = Math.max(0, Math.min(11, Number(selectEl?.value) || 0));
+  const dateEl = document.getElementById(dateInputId);
+  if (dateEl) {
+    const maxDay = new Date(PLAN_YEAR, mIdx + 1, 0).getDate();
+    const curParts = /^\d{4}-\d{2}-(\d{2})$/.exec(dateEl.value || '');
+    const day = curParts ? Math.min(Number(curParts[1]) || 15, maxDay) : 15;
+    dateEl.value = `${PLAN_YEAR}-${String(mIdx + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  }
+  if (apId) captureTimelineDraft(apId);
+}
+
+function syncAPModalStatusProgress(changedField) {
+  const sEl = document.getElementById('ap-status');
+  const pEl = document.getElementById('ap-progress');
+  const lEl = document.getElementById('ap-progress-label');
+  if (!sEl || !pEl) return;
+  const synced = normalizeAPStatusProgress(sEl.value, pEl.value, changedField);
+  sEl.value = synced.status;
+  pEl.value = String(synced.progress);
+  if (lEl) lEl.textContent = `${synced.progress}%`;
+}
+
+function syncTimelineFormStatusProgress(apId, changedField) {
+  const sEl = document.getElementById(`log-status-${apId}`);
+  const pEl = document.getElementById(`log-prog-${apId}`);
+  if (!sEl || !pEl) return;
+  if (changedField === 'progress' && pEl.value === '') { captureTimelineDraft(apId); return; }
+  const synced = normalizeAPStatusProgress(sEl.value, pEl.value, changedField);
+  sEl.value = synced.status;
+  pEl.value = String(synced.progress);
+  captureTimelineDraft(apId);
 }
 
 function quarterMatches(apQuarter, filterQ) {
@@ -708,11 +790,11 @@ function openConfirm(title, message, okLabel, onConfirm, iconClass = 'fa-triangl
   const btn = document.getElementById('confirm-ok-btn');
   btn.textContent = okLabel || 'ยืนยัน';
   btn.className = color === 'teal'
-    ? 'px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition shadow-sm'
+    ? 'px-4 py-2 rounded-xl bg-[#003463] hover:bg-[#0b4a82] text-white text-xs font-bold transition shadow-sm'
     : 'px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition shadow-sm';
   const iw = document.getElementById('confirm-icon-wrap');
   iw.className = color === 'teal'
-    ? 'w-14 h-14 mx-auto rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-2xl border border-teal-100'
+    ? 'w-14 h-14 mx-auto rounded-2xl bg-[#fff5ee] text-[#003463] flex items-center justify-center text-2xl border border-[#ff8f48]/30'
     : 'w-14 h-14 mx-auto rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center text-2xl border border-rose-100';
   iw.innerHTML = `<i class="fa-solid ${iconClass}"></i>`;
   confirmCallback = onConfirm;
@@ -752,6 +834,7 @@ function showToast(message, type = 'success') {
 /* Keyboard shortcuts for Modals & Alignment Deck Navigation */
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    closeHeaderToolsMenu();
     ['modal-gsheet-sync', 'modal-alignment-detail', 'modal-kpi', 'modal-action-plan', 'modal-confirm', 'modal-user-profile'].forEach(id => {
       const el = document.getElementById(id);
       if (el && !el.classList.contains('hidden')) closeModal(id);
@@ -781,7 +864,17 @@ function updateNavCounts() {
 /* =========================================================================
    4. TAB NAVIGATION
 ========================================================================= */
-function switchMainTab(tab) {
+function switchMainTab(tab, opts = {}) {
+  if (opts.dashScope && DEPARTMENTS[opts.dashScope]) currentDashScope = opts.dashScope;
+  if (opts.kpiDept !== undefined) currentKPIEntryDept = DEPARTMENTS[opts.kpiDept] ? opts.kpiDept : 'ALL';
+  if (opts.apDept !== undefined) {
+    const apSel = document.getElementById('ap-filter-dept');
+    if (apSel) apSel.value = DEPARTMENTS[opts.apDept] ? opts.apDept : 'ALL';
+  }
+  if (opts.apView) {
+    currentAPView = opts.apView;
+    updateAPViewToggleButtons();
+  }
   currentMainTab = tab;
   ['dashboard', 'kpi-entry', 'action-plan'].forEach(t => {
     const panel = document.getElementById(`tab-${t}`);
@@ -790,10 +883,10 @@ function switchMainTab(tab) {
     if (!btn) return;
     if (t === tab) {
       btn.classList.add('tab-pill-active');
-      btn.classList.remove('text-slate-600', 'hover:text-teal-700', 'hover:bg-white/80');
+      btn.classList.remove('text-slate-600', 'hover:text-[#003463]', 'hover:bg-white/90');
     } else {
       btn.classList.remove('tab-pill-active');
-      btn.classList.add('text-slate-600', 'hover:text-teal-700', 'hover:bg-white/80');
+      btn.classList.add('text-slate-600', 'hover:text-[#003463]', 'hover:bg-white/90');
     }
   });
   renderCurrentTab();
@@ -811,6 +904,7 @@ function renderCurrentTab() {
 const ROUTE_TABS = { dashboard: 'dashboard', kpi: 'kpi-entry', plans: 'action-plan' };
 let routeReady = false;
 let routeTimer = null;
+let suppressRoutePush = false;
 
 function currentRoute() {
   if (currentMainTab === 'dashboard') {
@@ -824,14 +918,18 @@ function currentRoute() {
 /* รวมการเปลี่ยนหลายอย่างในคลิกเดียวให้เป็นประวัติรายการเดียว ปุ่มย้อนกลับจึงถอยทีละหน้า */
 function syncRoute() {
   if (!routeReady) return;
+  const replaceOnly = suppressRoutePush;
   clearTimeout(routeTimer);
   routeTimer = setTimeout(() => {
     const route = currentRoute();
-    if (window.location.hash !== route) history.pushState(null, '', route);
+    if (window.location.hash !== route) {
+      if (replaceOnly) history.replaceState(null, '', route);
+      else history.pushState(null, '', route);
+    }
   }, 0);
 }
 
-function applyRoute() {
+function applyRoute(fromPopstate = false) {
   const [name, dept, period] = window.location.hash.replace(/^#/, '').split('/');
   const tab = Object.hasOwn(ROUTE_TABS, name) ? ROUTE_TABS[name] : null;
   if (!tab) return false;
@@ -845,20 +943,16 @@ function applyRoute() {
     if (tab === 'kpi-entry') currentKPIEntryDept = code;
     else document.getElementById('ap-filter-dept').value = code;
   }
-  switchMainTab(tab);
+  const prevSuppress = suppressRoutePush;
+  if (fromPopstate) suppressRoutePush = true;
+  try {
+    switchMainTab(tab);
+  } finally {
+    suppressRoutePush = prevSuppress;
+  }
   return true;
 }
-window.addEventListener('popstate', applyRoute);
-
-/* ปุ่มกลับไป Dashboard ของแผนกที่กำลังกรองอยู่ในแท็บ 2 และ 3 */
-function goToDeptDashboard(code) {
-  currentDashScope = DEPARTMENTS[code] ? code : 'DIV';
-  switchMainTab('dashboard');
-}
-function updateBackButton(id, code) {
-  const el = document.getElementById(id);
-  if (el) el.textContent = `Dashboard ${(DEPARTMENTS[code] || DEPARTMENTS.DIV).shortName}`;
-}
+window.addEventListener('popstate', () => applyRoute(true));
 
 /* =========================================================================
    5. TAB 1: DASHBOARD (DIVISION OVERVIEW + 5 DEPARTMENTS DEEP DIVE)
@@ -879,7 +973,7 @@ function renderDashScopePills() {
     return `
       <button type="button" onclick="setDashScope('${code}')"
         class="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold transition-all border whitespace-nowrap ${
-          active ? 'text-white border-transparent' : 'bg-white text-slate-600 border-slate-200 hover:bg-teal-50 hover:text-teal-700 hover:border-teal-200'
+          active ? 'text-white border-transparent' : 'bg-white text-slate-600 border-slate-200 hover:bg-[#fff5ee] hover:text-[#003463] hover:border-[#ff8f48]/40'
         }"
         style="${active ? `background: linear-gradient(135deg, ${d.gradFrom}, ${d.gradTo}); box-shadow: 0 6px 14px -3px ${d.color}55;` : ''}">
         <i class="fa-solid ${d.icon} ${active ? 'text-white' : ''}" style="${!active ? `color:${d.color}` : ''}"></i>
@@ -960,11 +1054,17 @@ function renderDivisionDashboard(period) {
   const completedAP = appData.actionPlans.filter(a => a.status === 'Completed').length;
   const atRiskAP = appData.actionPlans.filter(a => a.status === 'At Risk').length;
   const avgAPProgress = totalAP > 0
-    ? Math.round(appData.actionPlans.reduce((s, a) => s + (Number(a.progress) || 0), 0) / totalAP)
+    ? Math.round(appData.actionPlans.reduce((s, a) => s + getAPProgress(a), 0) / totalAP)
     : 0;
 
-  const hasIncidentData = zeroKPIs.some(k => evaluateKPI(k, period).status !== 'none');
-  const totalIncidents = zeroKPIs.reduce((s, k) => s + (evaluateKPI(k, period).actual || 0), 0);
+  const bscI1 = appData.kpis.find(k => k.id === 'BSC-I1');
+  const bscI1Ev = bscI1 ? evaluateKPI(bscI1, period) : null;
+  const hasIncidentData = bscI1Ev
+    ? bscI1Ev.status !== 'none'
+    : zeroKPIs.some(k => evaluateKPI(k, period).status !== 'none');
+  const totalIncidents = bscI1Ev
+    ? (bscI1Ev.actual ?? 0)
+    : zeroKPIs.reduce((s, k) => s + (evaluateKPI(k, period).actual || 0), 0);
 
   // CT Scan Sensitivity Calculations
   const ctKPI = appData.kpis.find(k => k.id === 'XRY-R1');
@@ -1020,7 +1120,7 @@ function renderDivisionDashboard(period) {
           ${buildRadialGaugeSVG(totalBscScore, totalBscMax || 100)}
           <div class="space-y-1.5 text-xs">
             <div class="font-extrabold text-white text-sm">BSC Score 2027</div>
-            <div class="text-cyan-50/90 text-[11px]">${divKPIs.length} ตัวชี้วัดระดับฝ่าย</div>
+            <div class="text-white/80 text-[11px]">${divKPIs.length} ตัวชี้วัดระดับฝ่าย</div>
             <div class="pt-1 flex flex-col gap-1 text-[11px]">
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-300"></span>เสร็จสิ้น ${completedAP}/${totalAP} แผน</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${atRiskAP > 0 ? 'bg-amber-300' : 'bg-emerald-300'}"></span>เสี่ยง/ล่าช้า ${atRiskAP} แผน</span>
@@ -1093,37 +1193,39 @@ function renderDivisionDashboard(period) {
           <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-md shadow-amber-500/25"><i class="fa-solid fa-bullseye"></i></span>
         </div>
         ${(() => {
-          const gCount = divKPIs.filter(k => evaluateKPI(k, period).status === 'green').length;
-          const yCount = divKPIs.filter(k => evaluateKPI(k, period).status === 'yellow').length;
-          const pct = divKPIs.length ? (gCount / divKPIs.length) * 100 : 0;
+          const evs = divKPIs.map(k => evaluateKPI(k, period));
+          const measured = evs.filter(e => e.status !== 'none');
+          const gCount = measured.filter(e => e.status === 'green').length;
+          const yCount = measured.filter(e => e.status === 'yellow').length;
+          const pct = measured.length ? (gCount / measured.length) * 100 : 0;
           return `
             <div class="mt-3 flex items-baseline gap-1.5">
-              <span class="text-2xl font-extrabold text-slate-900 tabular-nums">${gCount}/${divKPIs.length}</span>
-              <span class="text-xs font-semibold text-amber-600 tabular-nums">(${pct.toFixed(0)}%)</span>
+              <span class="text-2xl font-extrabold text-slate-900 tabular-nums">${gCount}/${measured.length}</span>
+              <span class="text-xs font-semibold text-amber-600 tabular-nums">${measured.length ? `(${pct.toFixed(0)}%)` : '(รอข้อมูล)'}</span>
             </div>
             <div class="mt-3 w-full bg-amber-100/80 rounded-full h-2 overflow-hidden">
               <div class="h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500" style="width:${pct}%"></div>
             </div>
-            <p class="text-[11px] text-slate-500 mt-2">เขียว ${gCount} • เหลือง ${yCount} • ทั้งหมด ${divKPIs.length} ข้อ</p>
+            <p class="text-[11px] text-slate-500 mt-2">เขียว ${gCount} • เหลือง ${yCount} • กรอกแล้ว ${measured.length}/${divKPIs.length} ข้อ</p>
           `;
         })()}
       </div>
 
       <!-- Zero Incident Safety -->
-      <div class="surface-card card-lift rounded-3xl p-5 bg-gradient-to-br from-white via-white ${totalIncidents === 0 ? 'to-emerald-50/90 border-emerald-100' : 'to-rose-50/90 border-rose-200'}">
+      <div class="surface-card card-lift rounded-3xl p-5 bg-gradient-to-br from-white via-white ${!hasIncidentData ? 'to-slate-50/90 border-slate-200' : totalIncidents === 0 ? 'to-emerald-50/90 border-emerald-100' : 'to-rose-50/90 border-rose-200'}">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold ${totalIncidents === 0 ? 'text-emerald-800' : 'text-rose-800'}">เหตุรุนแรงที่ป้องกันได้</span>
-          <span class="w-9 h-9 rounded-2xl ${totalIncidents === 0 ? 'bg-gradient-to-br from-emerald-400 to-green-500 shadow-emerald-500/25' : 'bg-gradient-to-br from-rose-400 to-red-500 shadow-rose-500/25'} text-white flex items-center justify-center shadow-md">
+          <span class="text-xs font-bold ${!hasIncidentData ? 'text-slate-600' : totalIncidents === 0 ? 'text-emerald-800' : 'text-rose-800'}">เหตุรุนแรงที่ป้องกันได้</span>
+          <span class="w-9 h-9 rounded-2xl ${!hasIncidentData ? 'bg-slate-400 shadow-slate-400/20' : totalIncidents === 0 ? 'bg-gradient-to-br from-emerald-400 to-green-500 shadow-emerald-500/25' : 'bg-gradient-to-br from-rose-400 to-red-500 shadow-rose-500/25'} text-white flex items-center justify-center shadow-md">
             <i class="fa-solid fa-shield-heart"></i>
           </span>
         </div>
         <div class="mt-3 flex items-baseline gap-1.5">
-          <span class="text-3xl font-extrabold ${totalIncidents === 0 ? 'text-emerald-600' : 'text-rose-600'} tabular-nums">${hasIncidentData ? totalIncidents : '–'}</span>
+          <span class="text-3xl font-extrabold ${!hasIncidentData ? 'text-slate-500' : totalIncidents === 0 ? 'text-emerald-600' : 'text-rose-600'} tabular-nums">${hasIncidentData ? totalIncidents : '–'}</span>
           <span class="text-xs font-semibold text-slate-400">ครั้ง (เป้า = 0)</span>
         </div>
         <div class="mt-2.5">
           ${!hasIncidentData
-            ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200">ยังไม่มีข้อมูล</span>'
+            ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200">รอข้อมูล</span>'
             : totalIncidents === 0
             ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100/80 text-emerald-700 border border-emerald-200"><i class="fa-solid fa-check"></i> Zero Incident</span>'
             : '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700 border border-rose-200"><i class="fa-solid fa-triangle-exclamation"></i> ต้องทำ RCA ทันที</span>'
@@ -1136,10 +1238,10 @@ function renderDivisionDashboard(period) {
     <!-- 3. 4 PERSPECTIVES BALANCED SCORECARD CARDS -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
       ${[
-        { key: 'Financial', label: '1. Financial (การเงิน)', grad: 'from-sky-400 to-blue-500', text: 'text-sky-700', bg: 'bg-sky-100', track: 'bg-sky-100/70', icon: 'fa-coins' },
-        { key: 'Customer', label: '2. Customer (ผู้รับบริการ)', grad: 'from-amber-400 to-orange-500', text: 'text-amber-700', bg: 'bg-amber-100', track: 'bg-amber-100/70', icon: 'fa-face-smile' },
-        { key: 'Internal Process', label: '3. Internal Process (กระบวนการ)', grad: 'from-violet-400 to-indigo-500', text: 'text-violet-700', bg: 'bg-violet-100', track: 'bg-violet-100/70', icon: 'fa-gears' },
-        { key: 'Learning & Growth', label: '4. Learning & Growth (บุคลากร)', grad: 'from-emerald-400 to-teal-500', text: 'text-emerald-700', bg: 'bg-emerald-100', track: 'bg-emerald-100/70', icon: 'fa-graduation-cap' }
+        { key: 'Financial', label: `1. Financial (${BSC_LABELS['Financial']})`, grad: 'from-sky-400 to-blue-500', text: 'text-sky-700', bg: 'bg-sky-100', track: 'bg-sky-100/70', icon: 'fa-coins' },
+        { key: 'Customer', label: `2. Customer (${BSC_LABELS['Customer']})`, grad: 'from-amber-400 to-orange-500', text: 'text-amber-700', bg: 'bg-amber-100', track: 'bg-amber-100/70', icon: 'fa-face-smile' },
+        { key: 'Internal Process', label: `3. Internal Process (${BSC_LABELS['Internal Process']})`, grad: 'from-violet-400 to-indigo-500', text: 'text-violet-700', bg: 'bg-violet-100', track: 'bg-violet-100/70', icon: 'fa-gears' },
+        { key: 'Learning & Growth', label: `4. Learning & Growth (${BSC_LABELS['Learning & Growth']})`, grad: 'from-emerald-400 to-teal-500', text: 'text-emerald-700', bg: 'bg-emerald-100', track: 'bg-emerald-100/70', icon: 'fa-graduation-cap' }
       ].map(p => {
         const g = bscGroups[p.key] || { earned: 0, max: 0, items: [] };
         const pct = g.max > 0 ? (g.earned / g.max) * 100 : 0;
@@ -1169,7 +1271,7 @@ function renderDivisionDashboard(period) {
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h3 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
-            <i class="fa-solid fa-layer-group text-teal-500"></i>
+            <i class="fa-solid fa-layer-group text-[#ff8f48]"></i>
             สรุปผลงานรายแผนกทั้ง 5 แผนก (คลิกการ์ดเพื่อเจาะลึก)
           </h3>
           <p class="text-xs text-slate-500">เปรียบเทียบอัตรา KPI ผ่านเกณฑ์, รายได้โครงการ, ผลประหยัดต้นทุน และความคืบหน้า Action Plan</p>
@@ -1180,8 +1282,9 @@ function renderDivisionDashboard(period) {
           const d = DEPARTMENTS[code];
           const dKPIs = appData.kpis.filter(k => k.dept === code);
           const evals = dKPIs.map(k => evaluateKPI(k, period));
-          const greenCount = evals.filter(e => e.status === 'green').length;
-          const passRate = evals.length ? Math.round((greenCount / evals.length) * 100) : 0;
+          const measuredEvals = evals.filter(e => e.status !== 'none');
+          const greenCount = measuredEvals.filter(e => e.status === 'green').length;
+          const passRate = measuredEvals.length ? Math.round((greenCount / measuredEvals.length) * 100) : 0;
 
           const dRevKPIs = dKPIs.filter(k => k.isRevenue);
           const dRevActual = dRevKPIs.reduce((s, k) => s + (evaluateKPI(k, period).actual || 0), 0);
@@ -1192,11 +1295,11 @@ function renderDivisionDashboard(period) {
           const dCostTarget = dCostKPIs.reduce((s, k) => s + (Number(k.target) || 0), 0);
 
           const dAPs = appData.actionPlans.filter(a => a.dept === code);
-          const dAPAvg = dAPs.length ? Math.round(dAPs.reduce((s, a) => s + (Number(a.progress) || 0), 0) / dAPs.length) : 0;
+          const dAPAvg = dAPs.length ? Math.round(dAPs.reduce((s, a) => s + getAPProgress(a), 0) / dAPs.length) : 0;
 
           return `
             <div onclick="setDashScope('${code}')"
-              class="cursor-pointer group card-lift rounded-2xl border border-slate-200/80 hover:border-teal-300 bg-white p-4 relative overflow-hidden">
+              class="cursor-pointer group card-lift rounded-2xl border border-slate-200/80 hover:border-[#ff8f48]/50 bg-white p-4 relative overflow-hidden">
               <div class="absolute inset-x-0 top-0 h-1.5" style="background: linear-gradient(90deg, ${d.gradFrom}, ${d.gradTo});"></div>
               <div class="flex items-center justify-between pt-1 mb-2.5">
                 <span class="px-2.5 py-1 rounded-xl text-[11px] font-bold border ${d.badgeClass}">
@@ -1210,8 +1313,8 @@ function renderDivisionDashboard(period) {
               <p class="text-[11px] text-slate-500 truncate mb-3">หน. ${d.head}</p>
               <div class="space-y-2 text-xs">
                 <div class="flex justify-between items-center">
-                  <span class="text-slate-500">KPI บรรลุเป้า</span>
-                  <span class="font-bold tabular-nums px-2 py-0.5 rounded-full text-[11px] ${passRate >= 80 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${greenCount}/${evals.length} (${passRate}%)</span>
+                  <span class="text-slate-500">KPI ผ่านเป้า</span>
+                  <span class="font-bold tabular-nums px-2 py-0.5 rounded-full text-[11px] ${!measuredEvals.length ? 'bg-slate-100 text-slate-500' : passRate >= 80 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${measuredEvals.length ? `${greenCount}/${measuredEvals.length} (${passRate}%)` : `รอข้อมูล (0/${evals.length})`}</span>
                 </div>
                 <div class="flex justify-between items-center">
                   <span class="text-slate-500">รายได้สะสม</span>
@@ -1268,7 +1371,7 @@ function renderDivisionDashboard(period) {
           <h3 class="text-sm font-extrabold text-slate-900">สัดส่วนผลประหยัดต้นทุน (${costKPIs.length} มาตรการ)</h3>
           <p class="text-[11px] text-slate-500">เป้าหมายรวม ${formatNumber(totalCostTarget, 'บาท')} บาท/ปี</p>
         </div>
-        <div class="relative h-64 w-full"><canvas id="chart-cost-donut"></canvas></div>
+        <div id="chart-cost-donut-wrap" class="relative h-64 w-full"><canvas id="chart-cost-donut"></canvas></div>
       </div>
 
       <!-- Chart 4: 6 Strategic Pillars Progress Bar -->
@@ -1278,7 +1381,7 @@ function renderDivisionDashboard(period) {
             <h3 class="text-sm font-extrabold text-slate-900">ความคืบหน้าตาม 6 กลยุทธ์หลัก (S1–S6)</h3>
             <p class="text-[11px] text-slate-500">เฉลี่ยจาก Action Plan ทั้ง ${totalAP} แผนงาน (เป้าหมาย ≥ 90%)</p>
           </div>
-          <button type="button" onclick="switchMainTab('action-plan')" class="text-xs font-bold text-teal-600 hover:underline">
+          <button type="button" onclick="switchMainTab('action-plan')" class="text-xs font-bold text-[#003463] hover:text-[#ff8f48] hover:underline">
             จัดการแผนงาน <i class="fa-solid fa-arrow-right text-[10px]"></i>
           </button>
         </div>
@@ -1289,22 +1392,22 @@ function renderDivisionDashboard(period) {
     <!-- 6. CT SCAN SENSITIVITY SIMULATOR & IT TRANSFORMATION TRACKER -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <!-- CT Scan Sensitivity Simulator -->
-      <div class="lg:col-span-5 surface-card rounded-3xl p-5 bg-gradient-to-br from-white via-cyan-50/40 to-sky-50/70 space-y-4">
+      <div class="lg:col-span-5 surface-card rounded-3xl p-5 bg-gradient-to-br from-white via-[#fff5ee]/70 to-slate-50/80 space-y-4">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-800 text-[10px] font-bold">Executive Risk Simulator</span>
-            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1.5">จำลองความอ่อนไหวรายได้ CT Scan</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#fff5ee] text-[#003463] border border-[#ff8f48]/35 text-[10px] font-bold">Executive Risk Simulator</span>
+            <h3 class="text-sm sm:text-base font-extrabold text-[#003463] mt-1.5">จำลองความอ่อนไหวรายได้ CT Scan</h3>
             <p class="text-[11px] text-slate-500">${ctKPI && totalRevTarget > 0 ? `CT Scan คิดเป็น ${(ctBaseTarget / totalRevTarget * 100).toFixed(1)}% ของเป้ารายได้ทั้งฝ่าย (สมมติโครงการอื่นทำได้ 100%)` : 'ยังไม่มีข้อมูล KPI รายได้ CT Scan'}</p>
           </div>
-          <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cyan-400 to-sky-500 text-white flex items-center justify-center shadow-md shrink-0">
+          <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#003463] to-[#0b4a82] text-[#ff8f48] flex items-center justify-center shadow-md shrink-0">
             <i class="fa-solid fa-sliders"></i>
           </span>
         </div>
 
-        <div class="bg-white rounded-2xl p-4 border border-cyan-100 space-y-3 shadow-sm">
+        <div class="bg-white rounded-2xl p-4 border border-[#003463]/10 space-y-3 shadow-sm">
           <div class="flex items-center justify-between text-xs font-bold">
             <span class="text-slate-600">สัดส่วนทำได้ของ CT Scan:</span>
-            <span id="ct-sim-pct" class="text-lg font-extrabold text-cyan-700 tabular-nums">${ctSensitivityPct}%</span>
+            <span id="ct-sim-pct" class="text-lg font-extrabold text-[#003463] tabular-nums">${ctSensitivityPct}%</span>
           </div>
           <input type="range" min="70" max="130" step="5" value="${ctSensitivityPct}"
             oninput="updateCTSimulator(this.value)" class="w-full ct-slider" />
@@ -1312,7 +1415,7 @@ function renderDivisionDashboard(period) {
             ${[80, 90, 100, 110, 120].map(p => `
               <button type="button" onclick="updateCTSimulator(${p}, true)"
                 class="flex-1 py-1 rounded-lg text-[11px] font-bold border transition ${
-                  Number(ctSensitivityPct) === p ? 'bg-cyan-600 text-white border-cyan-600' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-cyan-50'
+                  Number(ctSensitivityPct) === p ? 'bg-[#003463] text-white border-[#003463]' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-[#fff5ee] hover:text-[#003463]'
                 }">${p}%</button>
             `).join('')}
           </div>
@@ -1371,9 +1474,9 @@ function renderDivisionDashboard(period) {
                 </div>
                 <div class="flex items-center gap-2.5 shrink-0 w-full sm:w-40">
                   <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
-                    <div class="h-full rounded-full ${ap.status === 'Completed' ? 'bg-emerald-500' : 'bg-gradient-to-r from-violet-400 to-cyan-500'}" style="width:${ap.progress}%"></div>
+                    <div class="h-full rounded-full ${ap.status === 'Completed' ? 'bg-emerald-500' : 'bg-gradient-to-r from-[#003463] to-[#ff8f48]'}" style="width:${getAPProgress(ap)}%"></div>
                   </div>
-                  <span class="text-xs font-extrabold text-slate-800 tabular-nums w-9 text-right">${ap.progress}%</span>
+                  <span class="text-xs font-extrabold text-slate-800 tabular-nums w-9 text-right">${getAPProgress(ap)}%</span>
                 </div>
               </div>
             `;
@@ -1392,7 +1495,7 @@ function renderDivisionDashboard(period) {
           </h3>
           <p class="text-[11px] text-slate-500">คะแนนประเมินจริงสะสมปัจจุบัน: <strong class="text-[#003463]">${totalBscScore.toFixed(1)} / ${totalBscMax} คะแนน</strong></p>
         </div>
-        <button type="button" onclick="switchMainTab('kpi-entry'); setKPIEntryDept('DIV');"
+        <button type="button" onclick="switchMainTab('kpi-entry', { kpiDept: 'DIV' })"
           class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#fff5ee] text-[#003463] border border-[#003463]/20 text-xs font-bold transition shadow-sm no-print">
           <i class="fa-solid fa-pen-to-square mr-1 text-[#ff8f48]"></i> แก้ไขตัวเลข
         </button>
@@ -1411,16 +1514,16 @@ function renderDivisionDashboard(period) {
               <th class="py-3 px-3 text-center">สถานะ</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-teal-50 text-xs bg-white">
+          <tbody class="divide-y divide-slate-100 text-xs bg-white">
             ${divKPIs.map(k => {
               const ev = evaluateKPI(k, period);
               const w = Number(k.weight) || 0;
               const earned = ev.status === 'none' ? 0 : w * (Math.min(100, ev.pct) / 100);
               const bscBadge = getPerspectiveStyle(k.bsc).badge;
               return `
-                <tr class="hover:bg-teal-50/40 transition">
+                <tr class="hover:bg-[#fff5ee]/60 transition">
                   <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${bscBadge} whitespace-nowrap">${escapeHtml(k.bsc)}</span></td>
-                  <td class="py-2.5 px-4 font-bold text-slate-800">${escapeHtml(k.name)}</td>
+                  <td class="py-2.5 px-4 font-bold text-slate-800">${escapeHtml(k.name)}${k.id === 'BSC-L1' && period !== 'YTD' ? ' <span class="text-[10px] font-normal text-slate-400">(สะสมถึงเดือนล่าสุดในช่วง)</span>' : ''}</td>
                   <td class="py-2.5 px-3 text-center font-semibold text-slate-700 whitespace-nowrap tabular-nums">${escapeHtml(formatTargetText(k))}</td>
                   <td class="py-2.5 px-3 text-center text-slate-500 text-[11px]">${escapeHtml(k.baseline || '-')}</td>
                   <td class="py-2.5 px-3 text-right font-extrabold text-slate-900 tabular-nums whitespace-nowrap">${ev.actual !== null ? formatNumber(ev.actual, k.unit) + ' ' + escapeHtml(k.unit || '') : '-'}</td>
@@ -1429,10 +1532,10 @@ function renderDivisionDashboard(period) {
                       <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
                         <div class="h-full rounded-full ${ev.status === 'green' ? 'bg-emerald-500' : ev.status === 'yellow' ? 'bg-amber-400' : ev.status === 'red' ? 'bg-rose-500' : 'bg-slate-300'}" style="width:${Math.min(100, ev.pct)}%"></div>
                       </div>
-                      <span class="text-[11px] font-bold tabular-nums w-10 text-right">${ev.status === 'none' ? '-' : Math.round(ev.pct) + '%'}</span>
+                      <span class="text-[11px] font-bold tabular-nums w-12 text-right">${ev.status === 'none' ? '-' : pctText(ev.pct)}</span>
                     </div>
                   </td>
-                  <td class="py-2.5 px-3 text-center font-extrabold tabular-nums text-teal-700">${earned.toFixed(1)} <span class="text-slate-400 font-normal">/ ${w}</span></td>
+                  <td class="py-2.5 px-3 text-center font-extrabold tabular-nums text-[#003463]">${earned.toFixed(1)} <span class="text-slate-400 font-normal">/ ${w}</span></td>
                   <td class="py-2.5 px-3 text-center">${getStatusBadge(ev.status)}</td>
                 </tr>
               `;
@@ -1511,7 +1614,7 @@ function buildCheckList(name, options, selected) {
   if (!options.length) return '<div class="text-slate-400 font-semibold">ไม่มีรายการให้เลือก</div>';
   return options.map(o => `
     <label class="flex items-start gap-2 font-medium text-slate-700 cursor-pointer">
-      <input type="checkbox" name="${name}" value="${escapeHtml(o.value)}" ${selected.includes(o.value) ? 'checked' : ''} class="mt-0.5 rounded border-teal-300 text-teal-600 focus:ring-teal-400" />
+      <input type="checkbox" name="${name}" value="${escapeHtml(o.value)}" ${selected.includes(o.value) ? 'checked' : ''} class="mt-0.5 rounded border-[#003463]/30 text-[#003463] focus:ring-[#ff8f48]" />
       <span><strong>${escapeHtml(o.value)}</strong> ${escapeHtml(o.label)}</span>
     </label>`).join('');
 }
@@ -1576,8 +1679,8 @@ function jumpToKPIEntryRow(kpiId) {
     const row = document.querySelector(`tr[data-kpi-row="${kpiId}"]`);
     if (row) {
       row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      row.classList.add('ring-2', 'ring-teal-400', 'bg-teal-50/80');
-      setTimeout(() => row.classList.remove('ring-2', 'ring-teal-400', 'bg-teal-50/80'), 2000);
+      row.classList.add('ring-2', 'ring-[#ff8f48]', 'bg-[#fff5ee]');
+      setTimeout(() => row.classList.remove('ring-2', 'ring-[#ff8f48]', 'bg-[#fff5ee]'), 2000);
     }
   }, 150);
 }
@@ -1619,7 +1722,7 @@ function renderHospitalAlignmentSection(period = 'YTD') {
   ];
 
   const chipCls = (key, activeCls, baseCls) =>
-    `px-2.5 py-1 rounded-full border transition cursor-pointer ${alignStatusFilter === key ? `${activeCls} ring-2 ring-offset-1 ring-teal-300 shadow-sm` : `${baseCls} hover:opacity-85`}`;
+    `px-2.5 py-1 rounded-full border transition cursor-pointer ${alignStatusFilter === key ? `${activeCls} ring-2 ring-offset-1 ring-[#ff8f48]/60 shadow-sm` : `${baseCls} hover:opacity-85`}`;
 
   const headerHTML = `
     <div class="px-5 py-4 bg-gradient-to-r from-[#fff5ee] via-white to-slate-50 border-b border-[#003463]/10 space-y-3.5">
@@ -1671,7 +1774,7 @@ function renderHospitalAlignmentSection(period = 'YTD') {
           <i class="fa-solid fa-triangle-exclamation mr-1"></i>มี KPI ยังไม่ผ่าน ${hasFailDimCnt} ด้าน
         </button>
         <button type="button" onclick="setAlignmentStatusFilter('green')"
-          class="${chipCls('green', 'bg-teal-600 text-white border-teal-600', 'bg-white text-emerald-700 border-emerald-200')}">
+          class="${chipCls('green', 'bg-emerald-600 text-white border-emerald-600', 'bg-white text-emerald-700 border-emerald-200')}">
           เป้าหลักผ่าน ${greenCnt}
         </button>
         <button type="button" onclick="setAlignmentStatusFilter('yellow')"
@@ -1696,14 +1799,14 @@ function renderHospitalAlignmentSection(period = 'YTD') {
           ${perspPills.map(p => `
             <button type="button" onclick="setAlignmentPerspective('${p.k}')"
               class="px-2.5 py-1 rounded-xl text-[11px] font-bold border transition ${
-                alignPerspective === p.k ? 'tab-pill-active border-transparent' : 'bg-white text-slate-600 border-slate-200 hover:bg-teal-50 hover:text-teal-700'
+                alignPerspective === p.k ? 'tab-pill-active border-transparent' : 'bg-white text-slate-600 border-slate-200 hover:bg-[#fff5ee] hover:text-[#003463]'
               }">${p.label}</button>
           `).join('')}
         </div>
         <div class="flex items-center gap-1.5">
           <span class="text-[11px] font-bold text-slate-500">กรองแผนก:</span>
           <select onchange="setAlignmentDeptFilter(this.value)"
-            class="px-2.5 py-1 rounded-xl bg-white border border-teal-200 text-[11px] font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-400">
+            class="px-2.5 py-1 rounded-xl bg-white border border-[#003463]/20 text-[11px] font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50">
             <option value="ALL" ${alignDeptFilter === 'ALL' ? 'selected' : ''}>ทุกแผนก (5 แผนก + ฝ่าย)</option>
             <option value="DIV" ${alignDeptFilter === 'DIV' ? 'selected' : ''}>ระดับฝ่าย (DIV)</option>
             <option value="PHA" ${alignDeptFilter === 'PHA' ? 'selected' : ''}>เภสัชกรรม (PHA)</option>
@@ -1719,7 +1822,7 @@ function renderHospitalAlignmentSection(period = 'YTD') {
 
   let bodyHTML = '';
   if (filtered.length === 0) {
-    bodyHTML = `<div class="p-10 text-center text-sm font-semibold text-slate-400">ไม่พบรายการที่ตรงกับตัวกรอง <button type="button" onclick="alignPerspective='ALL';alignDeptFilter='ALL';alignStatusFilter='ALL';renderHospitalAlignmentSection('${period}');" class="ml-2 text-teal-600 underline text-xs font-bold">ล้างตัวกรอง</button></div>`;
+    bodyHTML = `<div class="p-10 text-center text-sm font-semibold text-slate-400">ไม่พบรายการที่ตรงกับตัวกรอง <button type="button" onclick="alignPerspective='ALL';alignDeptFilter='ALL';alignStatusFilter='ALL';renderHospitalAlignmentSection('${period}');" class="ml-2 text-[#003463] hover:text-[#ff8f48] underline text-xs font-bold">ล้างตัวกรอง</button></div>`;
   } else if (alignViewMode === 'matrix') {
     bodyHTML = `
       <div class="overflow-x-auto">
@@ -1737,13 +1840,13 @@ function renderHospitalAlignmentSection(period = 'YTD') {
               <th class="py-3 px-3 text-center w-20 no-print">ดู KPI</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-teal-50 text-xs bg-white">
+          <tbody class="divide-y divide-slate-100 text-xs bg-white">
             ${filtered.map(item => {
               const ps = getPerspectiveStyle(item.perspective);
               const bd = item.breakdown;
               const valTxt = item.ev.actual !== null && item.linked ? `${formatNumber(item.ev.actual, item.linked.unit)} ${item.linked.unit || ''}` : '-';
               return `
-                <tr class="hover:bg-teal-50/50 transition cursor-pointer" onclick="openAlignmentModal(${item.idx}, 'all')">
+                <tr class="hover:bg-[#fff5ee]/60 transition cursor-pointer" onclick="openAlignmentModal(${item.idx}, 'all')">
                   <td class="py-3 px-3 text-center font-extrabold text-slate-500 tabular-nums">${String(item.no).padStart(2, '0')}</td>
                   <td class="py-3 px-4">
                     <div class="flex items-center gap-2">
@@ -1782,7 +1885,7 @@ function renderHospitalAlignmentSection(period = 'YTD') {
                   <td class="py-3 px-3 text-center">${getStatusBadge(item.ev.status)}</td>
                   <td class="py-3 px-3 text-center no-print">
                     <button type="button" onclick="event.stopPropagation(); openAlignmentModal(${item.idx}, 'all');"
-                      class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-600 text-teal-700 hover:text-white border border-teal-200 text-[10px] font-bold transition">
+                      class="px-2.5 py-1 rounded-lg bg-[#fff5ee] hover:bg-[#003463] text-[#003463] hover:text-white border border-[#ff8f48]/35 text-[10px] font-bold transition">
                       ขยายดู
                     </button>
                   </td>
@@ -1795,7 +1898,7 @@ function renderHospitalAlignmentSection(period = 'YTD') {
     `;
   } else {
     bodyHTML = `
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 p-4 sm:p-5 bg-gradient-to-b from-white to-teal-50/20">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 p-4 sm:p-5 bg-gradient-to-b from-white to-[#fff5ee]/35">
         ${filtered.map(item => {
           const ps = getPerspectiveStyle(item.perspective);
           const bd = item.breakdown;
@@ -1823,7 +1926,7 @@ function renderHospitalAlignmentSection(period = 'YTD') {
                         <span class="text-[10px] font-extrabold text-slate-400 tabular-nums">#${String(item.no).padStart(2, '0')}</span>
                         <span class="px-1.5 py-0.2 rounded text-[9px] font-bold border ${ps.badge}">${escapeHtml(item.perspective)}</span>
                       </div>
-                      <h4 class="text-xs sm:text-[13px] font-extrabold text-slate-900 leading-snug group-hover:text-teal-700 transition mt-0.5">${escapeHtml(item.hospKpi)}</h4>
+                      <h4 class="text-xs sm:text-[13px] font-extrabold text-slate-900 leading-snug group-hover:text-[#003463] transition mt-0.5">${escapeHtml(item.hospKpi)}</h4>
                     </div>
                   </div>
                   ${getStatusBadge(item.ev.status)}
@@ -1874,7 +1977,7 @@ function renderHospitalAlignmentSection(period = 'YTD') {
                   ${item.depts.slice(0, 5).map(dc => `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold border ${(DEPARTMENTS[dc] || DEPARTMENTS.DIV).badgeClass}">${dc}</span>`).join('')}
                   ${item.depts.length > 5 ? `<span class="text-[9px] font-bold text-slate-400">+${item.depts.length - 5}</span>` : ''}
                 </div>
-                <span class="text-[10px] font-extrabold text-teal-600 group-hover:translate-x-0.5 transition-transform whitespace-nowrap shrink-0">
+                <span class="text-[10px] font-extrabold text-[#003463] group-hover:text-[#ff8f48] group-hover:translate-x-0.5 transition-transform whitespace-nowrap shrink-0">
                   คลิกดูรายตัว <i class="fa-solid fa-chevron-right text-[8px] ml-0.5"></i>
                 </span>
               </div>
@@ -1952,7 +2055,7 @@ function buildAlignmentKPIRowHTML(entry, period) {
           <div class="flex-1 bg-slate-200/70 rounded-full h-1.5 overflow-hidden">
             <div class="h-full rounded-full ${ev.status === 'green' ? 'bg-emerald-500' : ev.status === 'yellow' ? 'bg-amber-400' : ev.status === 'red' ? 'bg-rose-500' : 'bg-slate-300'}" style="width:${ev.status === 'none' ? 0 : Math.min(100, ev.pct)}%"></div>
           </div>
-          <span class="text-[10px] font-extrabold tabular-nums w-9 text-right">${ev.status === 'none' ? '-' : Math.round(ev.pct) + '%'}</span>
+          <span class="text-[10px] font-extrabold tabular-nums w-11 text-right">${ev.status === 'none' ? '-' : pctText(ev.pct)}</span>
         </div>
       </td>
       <td class="py-2.5 px-3 text-center align-top whitespace-nowrap">
@@ -1960,7 +2063,7 @@ function buildAlignmentKPIRowHTML(entry, period) {
       </td>
       <td class="py-2.5 px-2.5 text-center align-top">
         <button type="button" onclick="jumpToKPIEntryRow('${k.id}')" title="ไปกรอกหรือแก้ไขตัวเลข KPI นี้"
-          class="px-2 py-1 rounded-lg bg-white hover:bg-teal-600 text-teal-700 hover:text-white border border-teal-200 text-[10px] font-bold transition whitespace-nowrap">
+          class="px-2 py-1 rounded-lg bg-white hover:bg-[#003463] text-[#003463] hover:text-white border border-[#003463]/20 text-[10px] font-bold transition whitespace-nowrap">
           <i class="fa-solid fa-pen text-[9px] mr-0.5"></i>กรอก/แก้
         </button>
       </td>
@@ -2195,22 +2298,24 @@ function renderAlignmentModalContent() {
       <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h4 class="text-xs font-extrabold text-emerald-900"><i class="fa-solid fa-sitemap mr-1.5 text-emerald-600"></i>สรุปผ่าน / ยังไม่ผ่านเป้า KPI รายแผนก (คลิกแผนกเพื่อกรองตารางด้านล่าง)</h4>
-          ${deptFilterActive !== 'ALL' ? `<button type="button" onclick="setAlignmentModalKpiDept('ALL')" class="text-[11px] font-bold text-teal-700 hover:underline">แสดงครบทั้ง 5 แผนก</button>` : ''}
+          ${deptFilterActive !== 'ALL' ? `<button type="button" onclick="setAlignmentModalKpiDept('ALL')" class="text-[11px] font-bold text-[#003463] hover:text-[#ff8f48] hover:underline">แสดงครบทั้ง 5 แผนก</button>` : ''}
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
           ${['PHA', 'LAB', 'XRY', 'PHT', 'NUT'].map(code => {
             const d = DEPARTMENTS[code];
             const dk = appData.kpis.filter(k => k.dept === code);
-            const g = dk.filter(k => evaluateKPI(k, period).status === 'green').length;
-            const np = dk.filter(k => ['yellow', 'red'].includes(evaluateKPI(k, period).status)).length;
-            const pct = dk.length ? Math.round((g / dk.length) * 100) : 0;
+            const evs = dk.map(k => evaluateKPI(k, period));
+            const measured = evs.filter(e => e.status !== 'none');
+            const g = measured.filter(e => e.status === 'green').length;
+            const np = measured.filter(e => ['yellow', 'red'].includes(e.status)).length;
+            const pct = measured.length ? Math.round((g / measured.length) * 100) : 0;
             const isSel = deptFilterActive === code;
             return `
               <div onclick="setAlignmentModalKpiDept('${code}')"
-                class="cursor-pointer bg-white rounded-xl p-3 border transition space-y-1.5 ${isSel ? 'border-teal-500 ring-2 ring-teal-200 shadow-sm' : 'border-slate-200 hover:border-teal-400'}">
+                class="cursor-pointer bg-white rounded-xl p-3 border transition space-y-1.5 ${isSel ? 'border-[#003463] ring-2 ring-[#ff8f48]/40 shadow-sm' : 'border-slate-200 hover:border-[#ff8f48]'}">
                 <div class="flex items-center justify-between">
                   <span class="px-1.5 py-0.5 rounded text-[9px] font-bold border ${d.badgeClass}">${code}</span>
-                  <span class="text-xs font-extrabold tabular-nums ${pct >= 80 ? 'text-emerald-600' : 'text-amber-600'}">${pct}%</span>
+                  <span class="text-xs font-extrabold tabular-nums ${!measured.length ? 'text-slate-400' : pct >= 80 ? 'text-emerald-600' : 'text-amber-600'}">${measured.length ? pct + '%' : 'รอข้อมูล'}</span>
                 </div>
                 <div class="text-[10px] font-bold flex items-center justify-between gap-1 tabular-nums">
                   <span class="text-emerald-600">✓ ${g}</span>
@@ -2220,7 +2325,7 @@ function renderAlignmentModalContent() {
                   <div class="h-full rounded-full" style="width:${pct}%; background: linear-gradient(90deg, ${d.gradFrom}, ${d.gradTo});"></div>
                 </div>
                 <button type="button" onclick="event.stopPropagation(); closeModal('modal-alignment-detail'); setDashScope('${code}');"
-                  class="text-[9px] font-bold text-slate-400 hover:text-teal-600 underline block pt-0.5">
+                  class="text-[9px] font-bold text-slate-400 hover:text-[#003463] underline block pt-0.5">
                   เปิดหน้าแผนก <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i>
                 </button>
               </div>
@@ -2264,7 +2369,7 @@ function renderAlignmentModalContent() {
     <!-- Scrollable Body -->
     <div id="align-modal-scroll" class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5 bg-gradient-to-b from-slate-50/40 to-white text-xs">
       <!-- Headline Live Status Bar -->
-      <div class="rounded-2xl bg-white border border-teal-100 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="rounded-2xl bg-white border border-[#003463]/15 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="space-y-1">
           <div class="text-[11px] font-bold text-slate-400">ตัวชี้วัดหลักอ้างอิง (${escapeHtml(periodLabel)}): <span class="text-slate-700">${mainKPI ? escapeHtml(mainKPI.id + ' — ' + mainKPI.name) : '-'}</span></div>
           <div class="flex items-baseline flex-wrap gap-2">
@@ -2276,7 +2381,7 @@ function renderAlignmentModalContent() {
         <div class="w-full sm:w-52 space-y-1">
           <div class="flex justify-between text-[11px] font-bold">
             <span class="text-slate-500">อัตราบรรลุเป้า</span>
-            <span class="tabular-nums ${mainEv.status === 'green' ? 'text-emerald-600' : mainEv.status === 'yellow' ? 'text-amber-600' : 'text-rose-600'}">${mainEv.status === 'none' ? '-' : Math.round(mainEv.pct) + '%'}</span>
+            <span class="tabular-nums ${mainEv.status === 'green' ? 'text-emerald-600' : mainEv.status === 'yellow' ? 'text-amber-600' : 'text-rose-600'}">${mainEv.status === 'none' ? '-' : pctText(mainEv.pct)}</span>
           </div>
           <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
             <div class="h-full rounded-full ${mainEv.status === 'green' ? 'bg-emerald-500' : mainEv.status === 'yellow' ? 'bg-amber-400' : mainEv.status === 'red' ? 'bg-rose-500' : 'bg-slate-300'}" style="width:${Math.min(100, mainEv.pct)}%"></div>
@@ -2292,8 +2397,8 @@ function renderAlignmentModalContent() {
           <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
             <i class="fa-solid fa-gauge-high text-sky-500"></i>สรุป KPI ที่ผ่านเป้า vs ยังไม่ผ่านเป้า (${escapeHtml(periodLabel)})
           </h4>
-          <button type="button" onclick="closeModal('modal-alignment-detail'); switchMainTab('kpi-entry'); setKPIEntryDept('${deptFilterActive}');"
-            class="text-[11px] font-bold text-sky-600 hover:underline">
+          <button type="button" onclick="closeModal('modal-alignment-detail'); switchMainTab('kpi-entry', { kpiDept: '${deptFilterActive}' });"
+            class="text-[11px] font-bold text-[#003463] hover:text-[#ff8f48] hover:underline">
             ไปแก้ไขตัวเลขในแท็บ 2 <i class="fa-solid fa-arrow-right text-[9px]"></i>
           </button>
         </div>
@@ -2308,7 +2413,7 @@ function renderAlignmentModalContent() {
           <button type="button" onclick="setAlignmentModalKpiFilter('passed')"
             class="rounded-2xl p-3 border text-left transition ${activeAlignmentKpiFilter === 'passed' ? 'bg-emerald-600 text-white border-emerald-600 shadow-md' : 'bg-emerald-50/80 text-emerald-900 border-emerald-200 hover:border-emerald-400'}">
             <div class="text-[10px] font-bold ${activeAlignmentKpiFilter === 'passed' ? 'text-emerald-100' : 'text-emerald-700'}"><i class="fa-solid fa-circle-check mr-1"></i>ผ่านเป้า</div>
-            <div class="text-xl font-extrabold tabular-nums mt-0.5">${passedList.length} <span class="text-[10px] font-semibold opacity-80">(${scopedEntries.length ? Math.round((passedList.length / scopedEntries.length) * 100) : 0}%)</span></div>
+            <div class="text-xl font-extrabold tabular-nums mt-0.5">${passedList.length} <span class="text-[10px] font-semibold opacity-80">(${(passedList.length + notPassedList.length) ? Math.round((passedList.length / (passedList.length + notPassedList.length)) * 100) + '% ของที่กรอก' : 'รอข้อมูล'})</span></div>
           </button>
           <button type="button" onclick="setAlignmentModalKpiFilter('not_passed')"
             class="rounded-2xl p-3 border text-left transition ${activeAlignmentKpiFilter === 'not_passed' ? 'bg-rose-600 text-white border-rose-600 shadow-md' : 'bg-rose-50/80 text-rose-900 border-rose-200 hover:border-rose-400'}">
@@ -2341,7 +2446,7 @@ function renderAlignmentModalContent() {
                 <span class="text-slate-400 mr-0.5">กรองแผนก:</span>
                 ${['ALL', ...deptCodesPresent].map(dc => `
                   <button type="button" onclick="setAlignmentModalKpiDept('${dc}')"
-                    class="px-2 py-0.5 rounded-lg border text-[10px] font-bold transition ${deptFilterActive === dc ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-teal-50'}">
+                    class="px-2 py-0.5 rounded-lg border text-[10px] font-bold transition ${deptFilterActive === dc ? 'bg-[#003463] text-white border-[#003463]' : 'bg-white text-slate-600 border-slate-200 hover:bg-[#fff5ee]'}">
                     ${dc === 'ALL' ? 'ทั้งหมด' : dc}
                   </button>
                 `).join('')}
@@ -2357,9 +2462,9 @@ function renderAlignmentModalContent() {
       </div>
 
       <!-- Strategic Mechanism -->
-      <div class="rounded-2xl bg-gradient-to-r from-teal-50/80 via-cyan-50/50 to-sky-50/80 border border-teal-200/70 p-4 space-y-1">
-        <h4 class="font-extrabold text-teal-900 flex items-center gap-1.5">
-          <i class="fa-solid fa-compass text-teal-600"></i>กลไกการผลักดันสู่เป้าหมายโรงพยาบาล
+      <div class="rounded-2xl bg-gradient-to-r from-[#fff5ee] via-white to-slate-50 border border-[#ff8f48]/30 p-4 space-y-1">
+        <h4 class="font-extrabold text-[#003463] flex items-center gap-1.5">
+          <i class="fa-solid fa-compass text-[#ff8f48]"></i>กลไกการผลักดันสู่เป้าหมายโรงพยาบาล
         </h4>
         <p class="text-slate-700 leading-relaxed text-[12px]">${escapeHtml(item.mechanism)}</p>
       </div>
@@ -2367,13 +2472,13 @@ function renderAlignmentModalContent() {
       <!-- Department Contributors -->
       <div class="space-y-2.5">
         <h4 class="font-extrabold text-slate-900 flex items-center gap-2">
-          <i class="fa-solid fa-layer-group text-cyan-600"></i>การผลักดันแยกตามแผนก (คลิกชื่อแผนกเพื่อเข้าดู Dashboard แผนก)
+          <i class="fa-solid fa-layer-group text-[#ff8f48]"></i>การผลักดันแยกตามแผนก (คลิกชื่อแผนกเพื่อเข้าดู Dashboard แผนก)
         </h4>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
           ${(item.deptDrivers || []).map(dd => {
             const d = DEPARTMENTS[dd.dept] || DEPARTMENTS.DIV;
             return `
-              <div class="rounded-2xl border border-slate-200/80 bg-white p-3.5 flex items-start gap-3 hover:border-teal-300 transition">
+              <div class="rounded-2xl border border-slate-200/80 bg-white p-3.5 flex items-start gap-3 hover:border-[#ff8f48]/50 transition">
                 <button type="button" onclick="closeModal('modal-alignment-detail'); setDashScope('${dd.dept}');"
                   class="px-2 py-1 rounded-xl text-[10px] font-extrabold border ${d.badgeClass} shrink-0 hover:opacity-80 transition">
                   <i class="fa-solid ${d.icon} mr-1"></i>${dd.dept}
@@ -2415,12 +2520,12 @@ function renderAlignmentModalContent() {
                 <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-100">
                   <div class="flex items-center gap-2 flex-1">
                     <div class="flex-1 bg-slate-100 rounded-full h-1.5 overflow-hidden">
-                      <div class="h-full rounded-full" style="width:${ap.progress}%; background: linear-gradient(90deg, ${d.gradFrom}, ${d.gradTo});"></div>
+                      <div class="h-full rounded-full" style="width:${getAPProgress(ap)}%; background: linear-gradient(90deg, ${d.gradFrom}, ${d.gradTo});"></div>
                     </div>
-                    <span class="text-[11px] font-extrabold tabular-nums" style="color:${d.color}">${ap.progress}%</span>
+                    <span class="text-[11px] font-extrabold tabular-nums" style="color:${d.color}">${getAPProgress(ap)}%</span>
                   </div>
                   <button type="button" onclick="closeModal('modal-alignment-detail'); jumpToAPTimeline('${ap.id}');"
-                    class="text-[10px] font-bold text-teal-600 hover:underline whitespace-nowrap shrink-0">
+                    class="text-[10px] font-bold text-[#003463] hover:text-[#ff8f48] hover:underline whitespace-nowrap shrink-0">
                     <i class="fa-solid fa-timeline mr-0.5"></i>Timeline (${logsCount})
                   </button>
                 </div>
@@ -2444,14 +2549,14 @@ function renderAlignmentModalContent() {
     <!-- Footer Prev / Next Presentation Navigation -->
     <div class="bg-slate-50 border-t border-slate-200 px-5 sm:px-6 py-3 flex items-center justify-between gap-2 shrink-0">
       <button type="button" onclick="openAlignmentModal(${prevIdx}, 'all')"
-        class="px-3.5 py-2 rounded-xl bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 text-xs font-bold transition flex items-center gap-1.5">
+        class="px-3.5 py-2 rounded-xl bg-white hover:bg-[#fff5ee] text-slate-700 hover:text-[#003463] border border-slate-200 text-xs font-bold transition flex items-center gap-1.5">
         <i class="fa-solid fa-chevron-left text-[10px]"></i>
         <span class="hidden sm:inline">#${String(HOSPITAL_ALIGNMENT[prevIdx].no).padStart(2, '0')} ${escapeHtml(HOSPITAL_ALIGNMENT[prevIdx].hospKpi.split('(')[0].trim())}</span>
         <span class="sm:hidden">ก่อนหน้า</span>
       </button>
       <span class="text-[11px] font-bold text-slate-500 tabular-nums">${safeIdx + 1} / ${HOSPITAL_ALIGNMENT.length}</span>
       <button type="button" onclick="openAlignmentModal(${nextIdx}, 'all')"
-        class="px-3.5 py-2 rounded-xl bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 text-xs font-bold transition flex items-center gap-1.5">
+        class="px-3.5 py-2 rounded-xl bg-white hover:bg-[#fff5ee] text-slate-700 hover:text-[#003463] border border-slate-200 text-xs font-bold transition flex items-center gap-1.5">
         <span class="hidden sm:inline">#${String(HOSPITAL_ALIGNMENT[nextIdx].no).padStart(2, '0')} ${escapeHtml(HOSPITAL_ALIGNMENT[nextIdx].hospKpi.split('(')[0].trim())}</span>
         <span class="sm:hidden">ถัดไป</span>
         <i class="fa-solid fa-chevron-right text-[10px]"></i>
@@ -2592,29 +2697,41 @@ function buildDivisionCharts(period, revKPIs, costKPIs, totalRevTarget) {
 
   // 3. Cost Saving Breakdown Doughnut
   const ctx3 = document.getElementById('chart-cost-donut');
+  const wrap3 = document.getElementById('chart-cost-donut-wrap');
   if (ctx3) {
-    chartInstances.cost = new Chart(ctx3, {
-      type: 'doughnut',
-      data: {
-        labels: costKPIs.map(k => `${k.dept}: ${k.name.replace('ผลประหยัดจากการ', '').replace('ผลประหยัดจาก', '').replace('ผลประหยัด', '').trim().slice(0, 20)}`),
-        datasets: [{
-          data: costKPIs.map(k => evaluateKPI(k, period).actual || (Number(k.target) || 0) * 0.01),
-          backgroundColor: ['#0ea5e9', '#38bdf8', '#8b5cf6', '#a78bfa', '#22d3ee', '#10b981', '#fbbf24'],
-          borderWidth: 3,
-          borderColor: '#ffffff',
-          hoverOffset: 8
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        cutout: '58%',
-        plugins: {
-          legend: { position: 'right', labels: { font: { ...baseFont, size: 10 }, boxWidth: 12, padding: 8 } },
-          tooltip: { callbacks: { label: ctx => `${ctx.label}: ${Number(ctx.parsed).toLocaleString('th-TH')} บาท` } }
+    const costVals = costKPIs.map(k => evaluateKPI(k, period).actual ?? 0);
+    const hasCostData = costVals.some(v => v > 0);
+    if (!hasCostData && wrap3) {
+      wrap3.innerHTML = `
+        <div class="h-full w-full flex flex-col items-center justify-center text-center rounded-2xl bg-[#fff5ee]/60 border border-dashed border-[#ff8f48]/40 p-6 text-slate-500">
+          <i class="fa-solid fa-piggy-bank text-3xl text-[#ff8f48]/70 mb-2"></i>
+          <div class="text-xs font-bold text-[#003463]">ยังไม่มีข้อมูลผลประหยัดต้นทุนในช่วงเวลานี้</div>
+          <div class="text-[11px] text-slate-500 mt-1">กรอกตัวเลขในแท็บ 2 เพื่อแสดงสัดส่วนจริง (เป้าหมายรวม ${formatNumber(costKPIs.reduce((s, k) => s + (Number(k.target) || 0), 0), 'บาท')} บ.)</div>
+        </div>`;
+    } else {
+      chartInstances.cost = new Chart(ctx3, {
+        type: 'doughnut',
+        data: {
+          labels: costKPIs.map(k => `${k.dept}: ${k.name.replace('ผลประหยัดจากการ', '').replace('ผลประหยัดจาก', '').replace('ผลประหยัด', '').trim().slice(0, 20)}`),
+          datasets: [{
+            data: costVals,
+            backgroundColor: ['#0ea5e9', '#38bdf8', '#8b5cf6', '#a78bfa', '#22d3ee', '#10b981', '#fbbf24'],
+            borderWidth: 3,
+            borderColor: '#ffffff',
+            hoverOffset: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '58%',
+          plugins: {
+            legend: { position: 'right', labels: { font: { ...baseFont, size: 10 }, boxWidth: 12, padding: 8 } },
+            tooltip: { callbacks: { label: ctx => `${ctx.label}: ${Number(ctx.parsed).toLocaleString('th-TH')} บาท` } }
+          }
         }
-      }
-    });
+      });
+    }
   }
 
   // 4. 6 Strategies Progress
@@ -2623,7 +2740,7 @@ function buildDivisionCharts(period, revKPIs, costKPIs, totalRevTarget) {
     const sCodes = Object.keys(STRATEGIES);
     const sAvgs = sCodes.map(sc => {
       const aps = appData.actionPlans.filter(a => a.strategy === sc);
-      return aps.length ? Math.round(aps.reduce((s, a) => s + (Number(a.progress) || 0), 0) / aps.length) : 0;
+      return aps.length ? Math.round(aps.reduce((s, a) => s + getAPProgress(a), 0) / aps.length) : 0;
     });
     chartInstances.strat = new Chart(ctx4, {
       type: 'bar',
@@ -2660,8 +2777,9 @@ function renderDepartmentDashboard(deptCode, period) {
   const deptAPs = appData.actionPlans.filter(a => a.dept === deptCode);
 
   const evals = deptKPIs.map(k => evaluateKPI(k, period));
-  const gCount = evals.filter(e => e.status === 'green').length;
-  const passRate = evals.length ? Math.round((gCount / evals.length) * 100) : 0;
+  const measuredEvals = evals.filter(e => e.status !== 'none');
+  const gCount = measuredEvals.filter(e => e.status === 'green').length;
+  const passRate = measuredEvals.length ? Math.round((gCount / measuredEvals.length) * 100) : 0;
 
   const revKPIs = deptKPIs.filter(k => k.isRevenue);
   const revAct = revKPIs.reduce((s, k) => s + (evaluateKPI(k, period).actual || 0), 0);
@@ -2674,7 +2792,7 @@ function renderDepartmentDashboard(deptCode, period) {
   const costPct = costTgt > 0 ? (costAct / costTgt) * 100 : 0;
 
   const apDone = deptAPs.filter(a => a.status === 'Completed').length;
-  const apAvg = deptAPs.length ? Math.round(deptAPs.reduce((s, a) => s + (Number(a.progress) || 0), 0) / deptAPs.length) : 0;
+  const apAvg = deptAPs.length ? Math.round(deptAPs.reduce((s, a) => s + getAPProgress(a), 0) / deptAPs.length) : 0;
 
   // Hospital KPIs that this department drives
   const deptAlignments = HOSPITAL_ALIGNMENT
@@ -2707,11 +2825,11 @@ function renderDepartmentDashboard(deptCode, period) {
           </div>
         </div>
         <div class="flex flex-wrap gap-2 no-print">
-          <button type="button" onclick="switchMainTab('kpi-entry'); setKPIEntryDept('${deptCode}');"
+          <button type="button" onclick="switchMainTab('kpi-entry', { kpiDept: '${deptCode}' })"
             class="px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-50 text-xs font-bold shadow-md transition">
             <i class="fa-solid fa-pen-to-square mr-1" style="color:${dept.color}"></i> กรอก KPI แผนกนี้
           </button>
-          <button type="button" onclick="switchMainTab('action-plan'); document.getElementById('ap-filter-dept').value='${deptCode}'; renderActionPlans();"
+          <button type="button" onclick="switchMainTab('action-plan', { apDept: '${deptCode}' })"
             class="px-4 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white border border-white/35 text-xs font-bold transition">
             <i class="fa-solid fa-list-check mr-1"></i> Action Plan (${deptAPs.length})
           </button>
@@ -2749,14 +2867,15 @@ function renderDepartmentDashboard(deptCode, period) {
     <!-- 4 Department Metric Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="surface-card card-lift rounded-3xl p-5">
-        <div class="text-xs font-bold text-slate-500">KPI บรรลุเป้าหมาย</div>
+        <div class="text-xs font-bold text-slate-500">KPI ผ่านเป้า (จากที่กรอกแล้ว)</div>
         <div class="mt-2 flex items-baseline gap-2">
-          <span class="text-3xl font-extrabold text-slate-900 tabular-nums">${gCount}/${deptKPIs.length}</span>
-          <span class="text-xs font-bold ${passRate >= 80 ? 'text-emerald-600' : 'text-amber-600'}">(${passRate}%)</span>
+          <span class="text-3xl font-extrabold text-slate-900 tabular-nums">${gCount}/${measuredEvals.length}</span>
+          <span class="text-xs font-bold ${!measuredEvals.length ? 'text-slate-400' : passRate >= 80 ? 'text-emerald-600' : 'text-amber-600'}">${measuredEvals.length ? `(${passRate}%)` : '(รอข้อมูล)'}</span>
         </div>
         <div class="mt-3 w-full bg-slate-100 rounded-full h-2 overflow-hidden">
           <div class="h-full rounded-full" style="width:${passRate}%; background: linear-gradient(90deg, ${dept.gradFrom}, ${dept.gradTo});"></div>
         </div>
+        <p class="text-[11px] text-slate-500 mt-1.5">กรอกแล้ว ${measuredEvals.length} / ${deptKPIs.length} ตัวชี้วัด</p>
       </div>
       <div class="surface-card card-lift rounded-3xl p-5">
         <div class="text-xs font-bold text-slate-500">รายได้โครงการสะสม</div>
@@ -2800,7 +2919,7 @@ function renderDepartmentDashboard(deptCode, period) {
           <p class="text-xs text-slate-500">${selKPI ? `เป้าหมาย 2570: ${formatTargetText(selKPI)} • ปีฐาน 2569: ${selKPI.baseline || '-'}` : ''}</p>
         </div>
         <select onchange="deptSelectedKPI['${deptCode}'] = this.value; renderDashboard();"
-          class="px-3.5 py-2 rounded-xl bg-teal-50/70 border border-teal-200 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-400 max-w-full sm:max-w-sm">
+          class="px-3.5 py-2 rounded-xl bg-[#fff5ee]/70 border border-[#ff8f48]/35 text-xs font-bold text-[#003463] focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50 max-w-full sm:max-w-sm">
           ${deptKPIs.map(k => `<option value="${k.id}" ${selKPI && k.id === selKPI.id ? 'selected' : ''}>${escapeHtml(k.name)}</option>`).join('')}
         </select>
       </div>
@@ -2825,11 +2944,11 @@ function renderDepartmentDashboard(deptCode, period) {
               <th class="py-3 px-3 text-center">สถานะ</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-teal-50 text-xs bg-white">
+          <tbody class="divide-y divide-slate-100 text-xs bg-white">
             ${deptKPIs.map(k => {
               const ev = evaluateKPI(k, period);
               return `
-                <tr class="hover:bg-teal-50/40 transition cursor-pointer" onclick="deptSelectedKPI['${deptCode}']='${k.id}'; renderDashboard();">
+                <tr class="hover:bg-[#fff5ee]/60 transition cursor-pointer" onclick="deptSelectedKPI['${deptCode}']='${k.id}'; renderDashboard();">
                   <td class="py-3 px-4 font-bold text-slate-800">${escapeHtml(k.name)}</td>
                   <td class="py-3 px-3 text-center text-[11px] text-slate-500">${escapeHtml(k.bsc)}</td>
                   <td class="py-3 px-3 text-center text-[11px] text-slate-500">${escapeHtml(k.baseline || '-')}</td>
@@ -2840,7 +2959,7 @@ function renderDepartmentDashboard(deptCode, period) {
                       <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
                         <div class="h-full rounded-full ${ev.status === 'green' ? 'bg-emerald-500' : ev.status === 'yellow' ? 'bg-amber-400' : ev.status === 'red' ? 'bg-rose-500' : 'bg-slate-300'}" style="width:${Math.min(100, ev.pct)}%"></div>
                       </div>
-                      <span class="text-[11px] font-bold tabular-nums w-10 text-right">${ev.status === 'none' ? '-' : Math.round(ev.pct) + '%'}</span>
+                      <span class="text-[11px] font-bold tabular-nums w-12 text-right">${ev.status === 'none' ? '-' : pctText(ev.pct)}</span>
                     </div>
                   </td>
                   <td class="py-3 px-3 text-center">${getStatusBadge(ev.status)}</td>
@@ -2874,17 +2993,17 @@ function renderDepartmentDashboard(deptCode, period) {
                 </div>
                 <h4 class="text-sm font-extrabold text-slate-900 leading-snug">${escapeHtml(ap.title)}</h4>
                 <p class="text-[11px] text-slate-600"><strong>KR:</strong> ${escapeHtml(ap.kr)}</p>
-                ${ap.notes ? `<p class="text-[11px] text-slate-500 bg-slate-50 rounded-xl p-2 border border-slate-100"><i class="fa-regular fa-comment-dots mr-1 text-teal-500"></i>${escapeHtml(ap.notes)}</p>` : ''}
+                ${ap.notes ? `<p class="text-[11px] text-slate-500 bg-slate-50 rounded-xl p-2 border border-slate-100"><i class="fa-regular fa-comment-dots mr-1 text-[#ff8f48]"></i>${escapeHtml(ap.notes)}</p>` : ''}
               </div>
               <div class="space-y-2.5 pt-2 border-t border-slate-100">
                 <div class="flex items-center gap-2">
                   <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
-                    <div class="h-full rounded-full" style="width:${ap.progress}%; background: linear-gradient(90deg, ${dept.gradFrom}, ${dept.gradTo});"></div>
+                    <div class="h-full rounded-full" style="width:${getAPProgress(ap)}%; background: linear-gradient(90deg, ${dept.gradFrom}, ${dept.gradTo});"></div>
                   </div>
-                  <span class="text-xs font-extrabold tabular-nums" style="color:${dept.color}">${ap.progress}%</span>
+                  <span class="text-xs font-extrabold tabular-nums" style="color:${dept.color}">${getAPProgress(ap)}%</span>
                 </div>
                 <div class="flex items-center justify-between gap-2 text-[11px] no-print">
-                  <button type="button" onclick="jumpToAPTimeline('${ap.id}')" class="font-bold text-teal-600 hover:text-teal-800 hover:underline">
+                  <button type="button" onclick="jumpToAPTimeline('${ap.id}')" class="font-bold text-[#003463] hover:text-[#ff8f48] hover:underline">
                     <i class="fa-solid fa-clock-rotate-left mr-1"></i>เปิดดู Timeline (${logCount})
                   </button>
                   <button type="button" onclick="openActionPlanModal('${ap.id}')" class="font-bold text-slate-500 hover:text-slate-800">
@@ -2971,7 +3090,7 @@ function renderKPIEntrySection() {
       { code: 'ALL', label: `ทั้งหมด (${appData.kpis.length})` },
       ...['DIV', 'PHA', 'LAB', 'XRY', 'PHT', 'NUT'].map(c => ({
         code: c,
-        label: `${c} (${appData.kpis.filter(k => k.dept === c).length})`
+        label: `${DEPT_LABELS[c]} (${appData.kpis.filter(k => k.dept === c).length})`
       }))
     ];
     pillsEl.innerHTML = list.map(p => `
@@ -2979,17 +3098,17 @@ function renderKPIEntrySection() {
         class="px-3 py-1.5 rounded-xl text-xs font-bold transition border ${
           currentKPIEntryDept === p.code
             ? 'tab-pill-active border-transparent'
-            : 'bg-white text-slate-600 border-slate-200 hover:bg-teal-50 hover:text-teal-700 hover:border-teal-200'
+            : 'bg-white text-slate-600 border-slate-200 hover:bg-[#fff5ee] hover:text-[#003463] hover:border-[#ff8f48]/40'
         }">${p.label}</button>
     `).join('');
   }
-  updateBackButton('kpi-back-label', currentKPIEntryDept);
-  document.getElementById('kpi-entry-full-link').href = `kpi-entry.html#${currentKPIEntryDept}`;
+  const fullLink = document.getElementById('kpi-entry-full-link');
+  if (fullLink) fullLink.href = `kpi-entry.html#${currentKPIEntryDept}`;
   renderKPIEntryTable();
 }
 
 /* ค่าและสถานะของช่องเดือนหนึ่งช่อง ใช้ทั้งตอนสร้างตารางและตอนปรับค่าในที่เดิม */
-const KPI_INPUT_CLASS = 'kpi-input w-full min-w-[54px] px-1.5 py-1.5 rounded-lg border focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-200 text-right font-semibold tabular-nums text-[11px] outline-none transition ';
+const KPI_INPUT_CLASS = 'kpi-input w-full min-w-[54px] px-1.5 py-1.5 rounded-lg border focus:border-[#003463] focus:bg-white focus:ring-2 focus:ring-[#ff8f48]/40 text-right font-semibold tabular-nums text-[11px] outline-none transition ';
 function getMonthCell(kpi, m, derived) {
   const own = kpi.monthly?.[m] ?? null;
   if (derived[m] !== null) {
@@ -2999,7 +3118,7 @@ function getMonthCell(kpi, m, derived) {
     };
   }
   const issue = checkKPIValue(kpi, own);
-  if (!issue) return { value: own ?? '', auto: false, tone: 'border-transparent hover:border-teal-200 bg-slate-50/70', title: '' };
+  if (!issue) return { value: own ?? '', auto: false, tone: 'border-transparent hover:border-[#ff8f48]/50 bg-slate-50/70', title: '' };
   const open = getUnconfirmedIssue(kpi, m);
   return open
     ? { value: own, auto: false, tone: 'border-rose-300 bg-rose-50 text-rose-700', title: `ตรวจสอบค่า: ${issue.message}${issue.level === 'block' ? ' (ยังไม่นับคะแนน)' : ''}` }
@@ -3013,7 +3132,7 @@ function buildKPIReviewHTML(kpi, derived) {
   }).join('');
 }
 function buildKPIStatusHTML(kpi, ev) {
-  return getStatusBadge(ev.status, ev.status === 'none' ? null : (kpi.direction === 'zero' ? (ev.actual === 0 ? 'ผ่าน (0)' : 'เกิดเหตุ') : Math.round(ev.pct) + '%'));
+  return getStatusBadge(ev.status, ev.status === 'none' ? null : (kpi.direction === 'zero' ? (ev.actual === 0 ? 'ผ่าน (0)' : 'เกิดเหตุ') : pctText(ev.pct)));
 }
 
 /* ปรับแถวในที่เดิม ไม่สร้างใหม่ เพื่อไม่ให้เคอร์เซอร์หลุดจากช่องที่กำลังกรอก */
@@ -3077,15 +3196,15 @@ function renderKPIEntryTable() {
     const info = getDerivedInfo(k);
     const derived = getDerivedMonthly(k);
     return `
-      <tr class="hover:bg-teal-50/40 transition group" data-kpi-row="${k.id}">
-        <td class="py-2.5 px-3 sticky left-0 bg-white group-hover:bg-teal-50/70 z-10 border-r border-teal-100">
+      <tr class="hover:bg-[#fff5ee]/60 transition group" data-kpi-row="${k.id}">
+        <td class="py-2.5 px-3 sticky left-0 bg-white group-hover:bg-[#fff5ee] z-10 border-r border-[#003463]/10">
           <div class="flex items-start gap-2">
             <span class="px-1.5 py-0.5 rounded-md text-[9px] font-extrabold border ${d.badgeClass} shrink-0 mt-0.5">${k.dept}</span>
             <div class="min-w-0">
               <div class="font-bold text-slate-800 leading-snug">${escapeHtml(k.name)}</div>
               <div class="text-[10px] text-slate-400 mt-0.5 flex items-center gap-1.5 flex-wrap">
-                <span>${escapeHtml(k.bsc)}</span>
-                ${k.weight ? `<span class="text-teal-600 font-bold">• น้ำหนัก ${k.weight}</span>` : ''}
+                <span>${escapeHtml(BSC_LABELS[k.bsc] || k.bsc)}</span>
+                ${k.weight ? `<span class="text-[#003463] font-bold">• น้ำหนัก ${k.weight}</span>` : ''}
                 ${k.isRevenue ? '<span class="text-sky-600 font-bold">• รายได้</span>' : ''}
                 ${k.isCostSaving ? '<span class="text-emerald-600 font-bold">• ลดต้นทุน</span>' : ''}
                 ${info ? `<span class="text-sky-600 font-bold" title="${escapeHtml(info.source)}">• คำนวณอัตโนมัติ</span>` : ''}
@@ -3111,13 +3230,13 @@ function renderKPIEntryTable() {
             </td>
           `;
         }).join('')}
-        <td class="py-2 px-2.5 text-right font-extrabold text-slate-900 bg-sky-50/40 border-l border-teal-100 tabular-nums whitespace-nowrap" id="ytd-${k.id}">
+        <td class="py-2 px-2.5 text-right font-extrabold text-slate-900 bg-[#fff5ee]/50 border-l border-[#003463]/10 tabular-nums whitespace-nowrap" id="ytd-${k.id}">
           ${ev.actual !== null ? formatNumber(ev.actual, k.unit) : '-'}
         </td>
-        <td class="py-2 px-2 text-center bg-sky-50/40" id="status-${k.id}">
+        <td class="py-2 px-2 text-center bg-[#fff5ee]/50" id="status-${k.id}">
           ${buildKPIStatusHTML(k, ev)}
         </td>
-        <td class="py-2 px-2 text-center bg-sky-50/40">
+        <td class="py-2 px-2 text-center bg-[#fff5ee]/50">
           <div class="flex items-center justify-center gap-1">
             <button type="button" onclick="openEditKPIModal('${k.id}')" title="แก้ไข KPI"
               class="w-7 h-7 rounded-lg bg-white hover:bg-sky-50 text-sky-600 border border-slate-200 hover:border-sky-300 transition flex items-center justify-center">
@@ -3199,11 +3318,45 @@ function reviewKPIMonth(kpiId, monthIdx) {
   if (kpi) updateKPIMonth(kpiId, monthIdx, kpi.monthly?.[monthIdx]);
 }
 
+function syncKPIModalFields(changedField = '') {
+  const dirEl = document.getElementById('kpi-direction');
+  const tgtEl = document.getElementById('kpi-target');
+  const aggEl = document.getElementById('kpi-agg');
+  const deptEl = document.getElementById('kpi-dept');
+  const wEl = document.getElementById('kpi-weight');
+  const hintEl = document.getElementById('kpi-weight-hint');
+  const editId = document.getElementById('kpi-id')?.value.trim() || null;
+  if (!dirEl || !tgtEl || !aggEl || !deptEl || !wEl) return;
+
+  const isZero = dirEl.value === 'zero';
+  if (isZero) {
+    tgtEl.value = '0';
+    aggEl.value = 'sum';
+  } else if (changedField === 'direction' && tgtEl.value === '0') {
+    tgtEl.value = '';
+  }
+  tgtEl.disabled = isZero;
+  aggEl.disabled = isZero;
+
+  const isDiv = deptEl.value === 'DIV';
+  if (!isDiv) wEl.value = '0';
+  wEl.disabled = !isDiv;
+  if (hintEl) {
+    const others = appData.kpis
+      .filter(k => k.dept === 'DIV' && k.id !== editId)
+      .reduce((s, k) => s + (Number(k.weight) || 0), 0);
+    const total = cleanFloat(others + (parseFloat(wEl.value) || 0));
+    hintEl.textContent = !isDiv
+      ? 'ใช้เฉพาะระดับฝ่าย (DIV)'
+      : `รวมระดับฝ่าย ${total}${total === 100 ? ' (ครบ 100)' : ' (ควรรวมได้ 100)'}`;
+  }
+}
+
 function openAddKPIModal() {
   document.getElementById('modal-kpi-title').innerHTML = '<i class="fa-solid fa-plus-circle"></i> เพิ่มตัวชี้วัด (KPI) ใหม่';
   document.getElementById('kpi-id').value = '';
   document.getElementById('kpi-name').value = '';
-  document.getElementById('kpi-dept').value = currentKPIEntryDept === 'ALL' ? 'PHA' : currentKPIEntryDept;
+  document.getElementById('kpi-dept').value = currentKPIEntryDept === 'ALL' ? 'DIV' : currentKPIEntryDept;
   document.getElementById('kpi-bsc').value = 'Financial';
   document.getElementById('kpi-target').value = '';
   document.getElementById('kpi-unit').value = '%';
@@ -3214,6 +3367,7 @@ function openAddKPIModal() {
   document.getElementById('kpi-is-revenue').checked = false;
   document.getElementById('kpi-is-cost').checked = false;
   renderAlignmentPicker('kpi-align-list', 'kpi-align', [], false);
+  syncKPIModalFields();
   openModal('modal-kpi');
 }
 
@@ -3234,26 +3388,34 @@ function openEditKPIModal(id) {
   document.getElementById('kpi-is-revenue').checked = Boolean(k.isRevenue);
   document.getElementById('kpi-is-cost').checked = Boolean(k.isCostSaving);
   renderAlignmentPicker('kpi-align-list', 'kpi-align', getKPIAlignCodes(k), false);
+  syncKPIModalFields();
   openModal('modal-kpi');
 }
 
 function saveKPIForm(e) {
   e.preventDefault();
   const id = document.getElementById('kpi-id').value.trim();
-  const obj = {
+  const res = validateKPIFormData({
     dept: document.getElementById('kpi-dept').value,
     bsc: document.getElementById('kpi-bsc').value,
-    name: document.getElementById('kpi-name').value.trim(),
-    target: parseFloat(document.getElementById('kpi-target').value) || 0,
-    unit: document.getElementById('kpi-unit').value.trim(),
+    name: document.getElementById('kpi-name').value,
+    target: document.getElementById('kpi-target').value,
+    unit: document.getElementById('kpi-unit').value,
     direction: document.getElementById('kpi-direction').value,
     agg: document.getElementById('kpi-agg').value,
-    weight: parseFloat(document.getElementById('kpi-weight').value) || 0,
+    weight: document.getElementById('kpi-weight').value,
     baseline: document.getElementById('kpi-baseline').value.trim() || '-',
     isRevenue: document.getElementById('kpi-is-revenue').checked,
     isCostSaving: document.getElementById('kpi-is-cost').checked,
     alignCodes: getCheckedValues('kpi-align')
-  };
+  }, appData.kpis, id || null);
+  if (!res.ok) {
+    showToast(res.error, 'warning');
+    const fieldEl = document.getElementById(`kpi-${res.field}`);
+    if (fieldEl && !fieldEl.disabled) fieldEl.focus();
+    return;
+  }
+  const obj = res.value;
   if (id) {
     const idx = appData.kpis.findIndex(k => k.id === id);
     if (idx !== -1) appData.kpis[idx] = { ...appData.kpis[idx], ...obj };
@@ -3319,27 +3481,28 @@ function openClearMonthlyModal() {
 /* =========================================================================
    7. TAB 3: ACTION PLAN + EXPANDABLE MONTHLY TIMELINE
 ========================================================================= */
-function setActionPlanView(view) {
-  currentAPView = view;
+function updateAPViewToggleButtons() {
   const tBtn = document.getElementById('ap-view-table-btn');
   const rBtn = document.getElementById('ap-view-roadmap-btn');
   if (tBtn && rBtn) {
-    if (view === 'table') {
-      tBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-teal-700 shadow-sm transition';
-      rBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-teal-700 transition';
+    if (currentAPView === 'table') {
+      tBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-[#003463] shadow-sm transition';
+      rBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#003463] transition';
     } else {
-      rBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-teal-700 shadow-sm transition';
-      tBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-teal-700 transition';
+      rBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-[#003463] shadow-sm transition';
+      tBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#003463] transition';
     }
   }
+}
+
+function setActionPlanView(view) {
+  currentAPView = view;
+  updateAPViewToggleButtons();
   renderActionPlans();
 }
 
 function jumpToAPTimeline(apId) {
   expandedAPIds.add(apId);
-  currentAPView = 'table';
-  const apFilterDept = document.getElementById('ap-filter-dept');
-  if (apFilterDept) apFilterDept.value = 'ALL';
   const apSearch = document.getElementById('ap-search');
   if (apSearch) apSearch.value = '';
   ['ap-filter-strategy', 'ap-filter-status', 'ap-filter-quarter'].forEach(id => {
@@ -3348,8 +3511,7 @@ function jumpToAPTimeline(apId) {
   });
   const fg = document.getElementById('ap-only-flagship'); if (fg) fg.checked = false;
   const it = document.getElementById('ap-only-it'); if (it) it.checked = false;
-  switchMainTab('action-plan');
-  setActionPlanView('table');
+  switchMainTab('action-plan', { apDept: 'ALL', apView: 'table' });
   setTimeout(() => {
     const row = document.getElementById(`ap-row-${apId}`);
     if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -3404,10 +3566,9 @@ function getFilteredActionPlans() {
 }
 
 function renderActionPlans() {
-  updateBackButton('ap-back-label', document.getElementById('ap-filter-dept')?.value);
   const list = getFilteredActionPlans();
   const total = list.length;
-  const avgProg = total ? Math.round(list.reduce((s, a) => s + (Number(a.progress) || 0), 0) / total) : 0;
+  const avgProg = total ? Math.round(list.reduce((s, a) => s + getAPProgress(a), 0) / total) : 0;
   const completed = list.filter(a => a.status === 'Completed').length;
   const inProg = list.filter(a => a.status === 'In Progress').length;
   const atRisk = list.filter(a => a.status === 'At Risk').length;
@@ -3418,9 +3579,9 @@ function renderActionPlans() {
       <div class="text-[11px] font-bold text-slate-500">แผนงานที่แสดง</div>
       <div class="text-2xl font-extrabold text-slate-900 tabular-nums mt-0.5">${total}</div>
     </div>
-    <div class="surface-card card-lift rounded-2xl p-3.5 text-center bg-gradient-to-br from-white to-teal-50 border-b-2 border-b-teal-400">
-      <div class="text-[11px] font-bold text-teal-700">ความคืบหน้าเฉลี่ย</div>
-      <div class="text-2xl font-extrabold text-teal-600 tabular-nums mt-0.5">${avgProg}%</div>
+    <div class="surface-card card-lift rounded-2xl p-3.5 text-center bg-gradient-to-br from-white to-[#fff5ee] border-b-2 border-b-[#ff8f48]">
+      <div class="text-[11px] font-bold text-[#003463]">ความคืบหน้าเฉลี่ย</div>
+      <div class="text-2xl font-extrabold text-[#003463] tabular-nums mt-0.5">${avgProg}%</div>
     </div>
     <div class="surface-card card-lift rounded-2xl p-3.5 text-center bg-gradient-to-br from-white to-emerald-50 border-b-2 border-b-emerald-400">
       <div class="text-[11px] font-bold text-emerald-700">เสร็จสิ้น</div>
@@ -3462,12 +3623,13 @@ function buildExpandedTimelineHTML(ap) {
   let visibleLogs = filterM === 'ALL' ? ordered : ordered.filter(l => Number(l.month) === Number(filterM));
   if (sortOrder === 'desc') visibleLogs = [...visibleLogs].reverse();
 
-  const defaultMonth = editingLog ? Number(editingLog.month) : (filterM !== 'ALL' ? Number(filterM) : (ordered.length ? Number(ordered[ordered.length - 1].month) : 0));
-  const defaultDate = editingLog ? editingLog.date : defaultDateForMonth(defaultMonth);
-  const defaultStatus = editingLog ? editingLog.status : (ap.status === 'Not Started' ? 'In Progress' : ap.status);
-  const defaultProg = editingLog ? editingLog.progress : (ap.progress || 0);
-  const defaultAuthor = editingLog ? (editingLog.author || '') : (userProfile.name || ap.owner || '');
-  const defaultNote = editingLog ? (editingLog.note || '') : '';
+  const draft = apTimelineDrafts[ap.id] || null;
+  const defaultMonth = draft ? Number(draft.month) : (editingLog ? Number(editingLog.month) : (filterM !== 'ALL' ? Number(filterM) : (ordered.length ? Number(ordered[ordered.length - 1].month) : planMonthOf())));
+  const defaultDate = draft ? draft.date : (editingLog ? editingLog.date : defaultDateForMonth(defaultMonth));
+  const defaultStatus = draft ? draft.status : (editingLog ? editingLog.status : (ap.status === 'Not Started' ? 'In Progress' : ap.status));
+  const defaultProg = draft ? draft.progress : (editingLog ? editingLog.progress : (ap.status === 'Not Started' && defaultStatus === 'In Progress' ? 15 : getAPProgress(ap)));
+  const defaultAuthor = draft ? draft.author : (editingLog ? (editingLog.author || '') : (userProfile.name || ap.owner || ''));
+  const defaultNote = draft ? draft.note : (editingLog ? (editingLog.note || '') : '');
 
   return `
     <div class="bg-gradient-to-br from-[#fff5ee]/70 via-white to-slate-50/70 border-t border-b border-[#003463]/15 p-4 sm:p-5 space-y-4">
@@ -3478,10 +3640,10 @@ function buildExpandedTimelineHTML(ap) {
             <i class="fa-solid fa-clock-rotate-left mr-1 text-[#ff8f48]"></i>Timeline รายเดือน (ปี 2570)
           </span>
           <span class="text-xs font-bold text-slate-700">${escapeHtml(ap.title)}</span>
-          ${filterM !== 'ALL' ? `<button type="button" onclick="setAPTimelineMonthFilter('${ap.id}', 'ALL')" class="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800 text-[10px] font-bold hover:bg-cyan-200">ล้างตัวกรอง (${MONTHS_TH[filterM]}) <i class="fa-solid fa-xmark ml-0.5"></i></button>` : ''}
+          ${filterM !== 'ALL' ? `<button type="button" onclick="setAPTimelineMonthFilter('${ap.id}', 'ALL')" class="px-2 py-0.5 rounded-full bg-[#fff5ee] text-[#003463] border border-[#ff8f48]/40 text-[10px] font-bold hover:bg-[#ffeadc]">ล้างตัวกรอง (${MONTHS_TH[filterM]}) <i class="fa-solid fa-xmark ml-0.5"></i></button>` : ''}
         </div>
         <button type="button" onclick="toggleAPTimelineSort('${ap.id}')"
-          class="px-2.5 py-1 rounded-xl bg-white border border-teal-200 text-[11px] font-bold text-teal-700 hover:bg-teal-50 transition">
+          class="px-2.5 py-1 rounded-xl bg-white border border-[#003463]/20 text-[11px] font-bold text-[#003463] hover:bg-[#fff5ee] transition">
           <i class="fa-solid fa-arrow-down-short-wide mr-1"></i>${sortOrder === 'asc' ? 'เรียง: ม.ค. → ธ.ค.' : 'เรียง: ล่าสุดก่อน'}
         </button>
       </div>
@@ -3496,14 +3658,14 @@ function buildExpandedTimelineHTML(ap) {
             <button type="button" onclick="setAPTimelineMonthFilter('${ap.id}', ${m.monthIdx})"
               class="rounded-xl p-2 text-center border transition-all relative ${
                 isSel
-                  ? 'bg-gradient-to-br from-teal-500 to-sky-500 text-white border-transparent shadow-md ring-2 ring-cyan-200'
+                  ? 'bg-gradient-to-br from-[#003463] to-[#0b4a82] text-white border-transparent shadow-md ring-2 ring-[#ff8f48]/50'
                   : hasLog
-                  ? 'bg-white text-slate-800 border-teal-300 hover:border-teal-500 shadow-sm'
+                  ? 'bg-white text-slate-800 border-[#003463]/30 hover:border-[#003463] shadow-sm'
                   : isPlanned
-                  ? 'bg-teal-50/50 text-slate-500 border-dashed border-teal-200 hover:bg-white'
+                  ? 'bg-[#fff5ee]/70 text-slate-500 border-dashed border-[#ff8f48]/45 hover:bg-white'
                   : 'bg-white/60 text-slate-400 border-slate-200 hover:bg-white'
               }">
-              ${hasLog && m.logs.length > 1 ? `<span class="absolute -top-1.5 -right-1.5 px-1.5 py-0.5 rounded-full bg-teal-600 text-white text-[9px] font-bold leading-none shadow">${m.logs.length}</span>` : ''}
+              ${hasLog && m.logs.length > 1 ? `<span class="absolute -top-1.5 -right-1.5 px-1.5 py-0.5 rounded-full bg-[#ff8f48] text-white text-[9px] font-bold leading-none shadow">${m.logs.length}</span>` : ''}
               <div class="text-[11px] font-bold">${MONTHS_TH[m.monthIdx]}</div>
               ${hasLog ? `
                 <div class="mt-0.5 flex items-center justify-center gap-1">
@@ -3518,20 +3680,20 @@ function buildExpandedTimelineHTML(ap) {
 
       <!-- Split Panel: Vertical Timeline Feed + Inline Add/Edit Monthly Log Form -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-teal-100 p-4 shadow-sm max-h-[360px] overflow-y-auto">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-[#003463]/15 p-4 shadow-sm max-h-[360px] overflow-y-auto">
           ${visibleLogs.length === 0 ? `
             <div class="py-8 text-center text-slate-400 text-xs">
               <i class="fa-regular fa-calendar-xmark text-2xl mb-2 block text-slate-300"></i>
               ยังไม่มีการบันทึกความคืบหน้า${filterM !== 'ALL' ? `ในเดือน ${MONTHS_FULL_TH[filterM]}` : ''}
             </div>
           ` : `
-            <div class="relative pl-6 space-y-3.5 before:content-[''] before:absolute before:left-[9px] before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-teal-300 before:via-cyan-300 before:to-sky-200">
+            <div class="relative pl-6 space-y-3.5 before:content-[''] before:absolute before:left-[9px] before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-[#003463]/40 before:via-[#ff8f48]/50 before:to-slate-200">
               ${visibleLogs.map(log => `
-                <div class="relative bg-slate-50/70 hover:bg-teal-50/50 rounded-2xl border border-slate-200/70 p-3 transition">
+                <div class="relative bg-slate-50/70 hover:bg-[#fff5ee]/70 rounded-2xl border border-slate-200/70 p-3 transition">
                   <span class="absolute -left-[22px] top-3.5 w-3.5 h-3.5 rounded-full ${getAPStatusDotClass(log.status)} ring-4 ring-white shadow-sm"></span>
                   <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
                     <div class="flex items-center flex-wrap gap-1.5">
-                      <span class="px-2 py-0.5 rounded-lg bg-teal-600 text-white text-[10px] font-bold">${MONTHS_TH[log.month]} 2570</span>
+                      <span class="px-2 py-0.5 rounded-lg bg-[#003463] text-white text-[10px] font-bold">${MONTHS_TH[log.month]} 2570</span>
                       <span class="text-[10px] text-slate-500 font-medium">${escapeHtml(log.date || '-')}</span>
                       <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${getAPStatusBadgeClass(log.status)}">${getAPStatusLabelTH(log.status)}</span>
                       <span class="text-xs font-extrabold text-slate-900 tabular-nums">${log.progress}%</span>
@@ -3556,26 +3718,26 @@ function buildExpandedTimelineHTML(ap) {
           `}
         </div>
 
-        <form onsubmit="submitAPMonthlyLog(event, '${ap.id}')" class="lg:col-span-5 bg-white rounded-2xl border border-teal-200/80 p-4 shadow-sm space-y-3 text-xs">
+        <form onsubmit="submitAPMonthlyLog(event, '${ap.id}')" data-tl-form="${ap.id}" class="lg:col-span-5 bg-white rounded-2xl border border-[#003463]/15 p-4 shadow-sm space-y-3 text-xs">
           <div class="flex items-center justify-between">
-            <h4 class="font-extrabold text-teal-800 flex items-center gap-1.5">
-              <i class="fa-solid ${editingLog ? 'fa-pen-to-square text-sky-500' : 'fa-circle-plus text-emerald-500'}"></i>
+            <h4 class="font-extrabold text-[#003463] flex items-center gap-1.5">
+              <i class="fa-solid ${editingLog ? 'fa-pen-to-square text-sky-500' : 'fa-circle-plus text-[#ff8f48]'}"></i>
               ${editingLog ? 'แก้ไขบันทึกประจำเดือน' : 'เพิ่มบันทึกความคืบหน้ารายเดือน'}
             </h4>
             ${editingLog ? `<button type="button" onclick="cancelEditAPMonthlyLog('${ap.id}')" class="text-[11px] font-bold text-slate-500 hover:underline">ยกเลิกแก้ไข</button>` : ''}
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <label class="font-bold text-slate-600 text-[11px]">เดือน
-              <select id="log-month-${ap.id}" class="mt-0.5 w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-teal-400">
+              <select id="log-month-${ap.id}" onchange="onTimelineMonthChange(this, 'log-date-${ap.id}', '${ap.id}')" class="mt-0.5 w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50">
                 ${MONTHS_FULL_TH.map((mn, i) => `<option value="${i}" ${defaultMonth === i ? 'selected' : ''}>${mn} 2570</option>`).join('')}
               </select>
             </label>
             <label class="font-bold text-slate-600 text-[11px]">วันที่บันทึก
-              <input type="date" id="log-date-${ap.id}" value="${escapeHtml(defaultDate)}" required
-                class="mt-0.5 w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-teal-400" />
+              <input type="date" id="log-date-${ap.id}" value="${escapeHtml(defaultDate)}" required onchange="captureTimelineDraft('${ap.id}')"
+                class="mt-0.5 w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50" />
             </label>
             <label class="font-bold text-slate-600 text-[11px]">สถานะ
-              <select id="log-status-${ap.id}" class="mt-0.5 w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-teal-400">
+              <select id="log-status-${ap.id}" onchange="syncTimelineFormStatusProgress('${ap.id}', 'status')" class="mt-0.5 w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50">
                 <option value="Not Started" ${defaultStatus === 'Not Started' ? 'selected' : ''}>ยังไม่เริ่ม</option>
                 <option value="In Progress" ${defaultStatus === 'In Progress' ? 'selected' : ''}>กำลังดำเนินการ</option>
                 <option value="At Risk" ${defaultStatus === 'At Risk' ? 'selected' : ''}>ล่าช้า/เสี่ยง</option>
@@ -3583,17 +3745,17 @@ function buildExpandedTimelineHTML(ap) {
               </select>
             </label>
             <label class="font-bold text-slate-600 text-[11px]">ความคืบหน้า (%)
-              <input type="number" min="0" max="100" id="log-prog-${ap.id}" value="${defaultProg}" required
-                class="mt-0.5 w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-400" />
+              <input type="number" min="0" max="100" id="log-prog-${ap.id}" value="${defaultProg}" required oninput="syncTimelineFormStatusProgress('${ap.id}', 'progress')"
+                class="mt-0.5 w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold tabular-nums focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50" />
             </label>
           </div>
           <label class="block font-bold text-slate-600 text-[11px]">ผู้บันทึก
-            <input type="text" id="log-author-${ap.id}" value="${escapeHtml(defaultAuthor)}"
-              class="mt-0.5 w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-teal-400" />
+            <input type="text" id="log-author-${ap.id}" value="${escapeHtml(defaultAuthor)}" oninput="captureTimelineDraft('${ap.id}')"
+              class="mt-0.5 w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50" />
           </label>
           <label class="block font-bold text-slate-600 text-[11px]">รายละเอียดความคืบหน้า / อุปสรรค <span class="text-rose-500">*</span>
-            <textarea id="log-note-${ap.id}" rows="2" required placeholder="ระบุกิจกรรมที่ทำสำเร็จ ผลลัพธ์ หรือปัญหาที่พบ..."
-              class="mt-0.5 w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-teal-400">${escapeHtml(defaultNote)}</textarea>
+            <textarea id="log-note-${ap.id}" rows="2" required placeholder="ระบุกิจกรรมที่ทำสำเร็จ ผลลัพธ์ หรือปัญหาที่พบ..." oninput="captureTimelineDraft('${ap.id}')"
+              class="mt-0.5 w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-[#ff8f48]/50">${escapeHtml(defaultNote)}</textarea>
           </label>
           <button type="submit" class="w-full btn-primary py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
             <i class="fa-solid fa-floppy-disk"></i> ${editingLog ? 'อัปเดตบันทึกนี้' : 'บันทึกลง Timeline รายเดือน'}
@@ -3634,7 +3796,7 @@ function buildAPTableHTML(list) {
               <th class="py-3.5 px-3 text-center w-24">จัดการ</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-teal-50 text-xs bg-white">
+          <tbody class="divide-y divide-slate-100 text-xs bg-white">
             ${list.map(ap => {
               const d = DEPARTMENTS[ap.dept] || DEPARTMENTS.DIV;
               const st = STRATEGIES[ap.strategy] || STRATEGIES.S1;
@@ -3642,11 +3804,11 @@ function buildAPTableHTML(list) {
               const logs = ap.monthlyLogs || [];
               const loggedMonthsCount = new Set(logs.map(l => Number(l.month))).size;
               return `
-                <tr id="ap-row-${ap.id}" class="hover:bg-teal-50/40 transition ${expanded ? 'bg-teal-50/40' : ''}">
+                <tr id="ap-row-${ap.id}" class="hover:bg-[#fff5ee]/60 transition ${expanded ? 'bg-[#fff5ee]/60' : ''}">
                   <td class="py-3 px-2 text-center align-top">
                     <button type="button" onclick="toggleAPExpand('${ap.id}')" title="เปิด/ปิด Timeline รายเดือน"
                       class="w-7 h-7 rounded-xl border transition flex items-center justify-center ${
-                        expanded ? 'bg-teal-600 text-white border-teal-600' : 'bg-white hover:bg-teal-50 text-teal-600 border-teal-200'
+                        expanded ? 'bg-[#003463] text-white border-[#003463]' : 'bg-white hover:bg-[#fff5ee] text-[#003463] border-[#003463]/20'
                       }">
                       <i class="fa-solid fa-chevron-right text-[10px] transition-transform ${expanded ? 'rotate-90' : ''}"></i>
                     </button>
@@ -3665,12 +3827,12 @@ function buildAPTableHTML(list) {
                     </div>
                     <div class="text-[11px] text-slate-600 mt-1"><strong>KR:</strong> ${escapeHtml(ap.kr || '-')}</div>
                     ${buildAPLinksHTML(ap)}
-                    ${ap.notes ? `<div class="text-[11px] text-slate-500 mt-1"><i class="fa-regular fa-comment-dots text-teal-500 mr-1"></i>${escapeHtml(ap.notes)}</div>` : ''}
+                    ${ap.notes ? `<div class="text-[11px] text-slate-500 mt-1"><i class="fa-regular fa-comment-dots text-[#ff8f48] mr-1"></i>${escapeHtml(ap.notes)}</div>` : ''}
                     <button type="button" onclick="toggleAPExpand('${ap.id}')"
                       class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold border transition ${
                         expanded
-                          ? 'bg-teal-600 text-white border-teal-600'
-                          : 'bg-teal-50 hover:bg-teal-100 text-teal-700 border-teal-200'
+                          ? 'bg-[#003463] text-white border-[#003463]'
+                          : 'bg-[#fff5ee] hover:bg-[#ffeadc] text-[#003463] border-[#ff8f48]/35'
                       }">
                       <i class="fa-solid fa-timeline"></i>
                       <span>${expanded ? 'ซ่อน Timeline' : `ดู Timeline (${loggedMonthsCount} เดือน • ${logs.length} บันทึก)`}</span>
@@ -3691,11 +3853,11 @@ function buildAPTableHTML(list) {
                   </td>
                   <td class="py-3 px-3 align-top">
                     <div class="flex items-center gap-2">
-                      <input type="range" min="0" max="100" step="5" value="${ap.progress}"
+                      <input type="range" min="0" max="100" step="1" value="${getAPProgress(ap)}"
                         oninput="document.getElementById('ap-pct-${ap.id}').textContent = this.value + '%'"
                         onchange="quickUpdateAPProgress('${ap.id}', this.value)"
                         class="w-full ap-slider" />
-                      <span id="ap-pct-${ap.id}" class="text-xs font-extrabold text-teal-700 tabular-nums w-10 text-right">${ap.progress}%</span>
+                      <span id="ap-pct-${ap.id}" class="text-xs font-extrabold text-[#003463] tabular-nums w-10 text-right">${getAPProgress(ap)}%</span>
                     </div>
                   </td>
                   <td class="py-3 px-3 text-center align-top">
@@ -3732,19 +3894,19 @@ function buildRoadmapHTML(list) {
           <thead class="table-head-grad text-white text-xs">
             <tr>
               <th class="py-3.5 px-4 w-80">แผนงาน / แผนก</th>
-              <th class="py-3.5 px-3 text-center">Q1 Foundation<br><span class="text-[10px] font-normal text-cyan-100">ม.ค. – มี.ค.</span></th>
-              <th class="py-3.5 px-3 text-center">Q2 Implementation<br><span class="text-[10px] font-normal text-cyan-100">เม.ย. – มิ.ย.</span></th>
-              <th class="py-3.5 px-3 text-center">Q3 Expansion<br><span class="text-[10px] font-normal text-cyan-100">ก.ค. – ก.ย.</span></th>
-              <th class="py-3.5 px-3 text-center">Q4 Evaluation<br><span class="text-[10px] font-normal text-cyan-100">ต.ค. – ธ.ค.</span></th>
+              <th class="py-3.5 px-3 text-center">Q1 Foundation<br><span class="text-[10px] font-normal text-white/75">ม.ค. – มี.ค.</span></th>
+              <th class="py-3.5 px-3 text-center">Q2 Implementation<br><span class="text-[10px] font-normal text-white/75">เม.ย. – มิ.ย.</span></th>
+              <th class="py-3.5 px-3 text-center">Q3 Expansion<br><span class="text-[10px] font-normal text-white/75">ก.ค. – ก.ย.</span></th>
+              <th class="py-3.5 px-3 text-center">Q4 Evaluation<br><span class="text-[10px] font-normal text-white/75">ต.ค. – ธ.ค.</span></th>
               <th class="py-3.5 px-3 text-center w-24">ความคืบหน้า</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-teal-50 text-xs bg-white">
+          <tbody class="divide-y divide-slate-100 text-xs bg-white">
             ${list.map(ap => {
               const d = DEPARTMENTS[ap.dept] || DEPARTMENTS.DIV;
               const planned = getPlannedMonthsForQuarter(ap.quarter);
               return `
-                <tr class="hover:bg-teal-50/40 transition cursor-pointer" onclick="jumpToAPTimeline('${ap.id}')">
+                <tr class="hover:bg-[#fff5ee]/60 transition cursor-pointer" onclick="jumpToAPTimeline('${ap.id}')">
                   <td class="py-3 px-4">
                     <div class="flex items-center gap-2">
                       <span class="px-1.5 py-0.5 rounded text-[9px] font-bold border ${d.badgeClass} shrink-0">${ap.dept}</span>
@@ -3766,7 +3928,7 @@ function buildRoadmapHTML(list) {
                       </td>
                     `;
                   }).join('')}
-                  <td class="py-3 px-3 text-center font-extrabold tabular-nums" style="color:${d.color}">${ap.progress}%</td>
+                  <td class="py-3 px-3 text-center font-extrabold tabular-nums" style="color:${d.color}">${getAPProgress(ap)}%</td>
                 </tr>
               `;
             }).join('')}
@@ -3780,31 +3942,28 @@ function buildRoadmapHTML(list) {
 function quickUpdateAPStatus(id, status) {
   const ap = appData.actionPlans.find(a => a.id === id);
   if (!ap) return;
-  ap.status = status;
-  if (status === 'Completed' && ap.progress < 100) ap.progress = 100;
-  if (status === 'Not Started') ap.progress = 0;
-  if (status === 'In Progress' && ap.progress === 0) ap.progress = 15;
+  const synced = normalizeAPStatusProgress(status, ap.progress, 'status');
+  ap.status = synced.status;
+  ap.progress = synced.progress;
   saveData('อัปเดตสถานะแผนงานแล้ว');
-  logBackendActivity('UPDATE_AP', 'ActionPlan', ap.id, `${ap.title}: เปลี่ยนสถานะเป็น ${getAPStatusLabelTH(status)} (${ap.progress}%)`);
-  queueGSheetAPUpsert(ap, `เปลี่ยนสถานะเป็น ${getAPStatusLabelTH(status)} (${ap.progress}%)`, true);
+  logBackendActivity('UPDATE_AP', 'ActionPlan', ap.id, `${ap.title}: เปลี่ยนสถานะเป็น ${getAPStatusLabelTH(ap.status)} (${ap.progress}%)`);
+  queueGSheetAPUpsert(ap, `เปลี่ยนสถานะเป็น ${getAPStatusLabelTH(ap.status)} (${ap.progress}%)`, true);
   renderActionPlans();
-  showToast(`อัปเดตสถานะเป็น "${getAPStatusLabelTH(status)}"`);
+  showToast(`อัปเดตสถานะเป็น "${getAPStatusLabelTH(ap.status)}" (${ap.progress}%)`);
 }
 
 function quickUpdateAPProgress(id, progress) {
   const ap = appData.actionPlans.find(a => a.id === id);
   if (!ap) return;
-  const p = Math.max(0, Math.min(100, Math.round(Number(progress) || 0)));
-  ap.progress = p;
-  if (p >= 100) ap.status = 'Completed';
-  else if (p === 0) ap.status = 'Not Started';
-  else if (ap.status !== 'At Risk') ap.status = 'In Progress';
+  const synced = normalizeAPStatusProgress(ap.status, progress, 'progress');
+  ap.progress = synced.progress;
+  ap.status = synced.status;
   saveData('อัปเดตความคืบหน้าแล้ว');
-  logBackendActivity('UPDATE_AP', 'ActionPlan', ap.id, `${ap.title}: ปรับความคืบหน้าเป็น ${p}% (${getAPStatusLabelTH(ap.status)})`, {
+  logBackendActivity('UPDATE_AP', 'ActionPlan', ap.id, `${ap.title}: ปรับความคืบหน้าเป็น ${ap.progress}% (${getAPStatusLabelTH(ap.status)})`, {
     debounceKey: `AP_PROG_${ap.id}`,
     delay: 600
   });
-  queueGSheetAPUpsert(ap, `ปรับความคืบหน้าเป็น ${p}%`, false);
+  queueGSheetAPUpsert(ap, `ปรับความคืบหน้าเป็น ${ap.progress}%`, false);
   renderActionPlans();
 }
 
@@ -3817,13 +3976,22 @@ function submitAPMonthlyLog(e, apId) {
 
   const month = Number(document.getElementById(`log-month-${apId}`).value) || 0;
   const date = document.getElementById(`log-date-${apId}`).value || defaultDateForMonth(month);
-  const status = document.getElementById(`log-status-${apId}`).value;
-  const progress = Math.max(0, Math.min(100, Number(document.getElementById(`log-prog-${apId}`).value) || 0));
+  const rawStatus = document.getElementById(`log-status-${apId}`).value;
+  const rawProg = Math.max(0, Math.min(100, Math.round(Number(document.getElementById(`log-prog-${apId}`).value) || 0)));
+  const synced = normalizeAPStatusProgress(rawStatus, rawProg, 'status');
+  const status = synced.status;
+  const progress = synced.progress;
   const author = document.getElementById(`log-author-${apId}`).value.trim() || userProfile.name;
-  const note = document.getElementById(`log-note-${apId}`).value.trim();
-  if (!note) return;
+  const noteEl = document.getElementById(`log-note-${apId}`);
+  const note = noteEl.value.trim();
+  if (!note) {
+    showToast('กรุณากรอกรายละเอียดความคืบหน้า', 'warning');
+    noteEl.focus();
+    return;
+  }
 
   const editId = apEditingLogId[apId];
+  let savedId = editId;
   if (editId) {
     const idx = ap.monthlyLogs.findIndex(l => l.id === editId);
     if (idx !== -1) {
@@ -3832,14 +4000,22 @@ function submitAPMonthlyLog(e, apId) {
     apEditingLogId[apId] = null;
     showToast('แก้ไขบันทึกประจำเดือนเรียบร้อย');
   } else {
+    savedId = `LOG-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
     ap.monthlyLogs.push({
-      id: `LOG-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      id: savedId,
       month, date, status, progress, author, note, createdAt: Date.now()
     });
     showToast(`เพิ่มบันทึกเดือน ${MONTHS_TH[month]} เรียบร้อยแล้ว`);
   }
 
-  syncActionPlanFromLogs(ap);
+  // ซิงค์สถานะ/ความคืบหน้าหลักของแผนเฉพาะเมื่อบันทึกนี้เป็นรายการล่าสุดตามลำดับเวลา
+  // เพื่อไม่ให้การเพิ่มบันทึกย้อนหลังทำให้ความคืบหน้าที่อัปเดตไว้แล้วถอยหลังกลับ
+  const orderedAfter = getSortedLogsWithDelta(ap.monthlyLogs);
+  const latestAfter = orderedAfter[orderedAfter.length - 1];
+  if (latestAfter && latestAfter.id === savedId) {
+    syncActionPlanFromLogs(ap);
+  }
+  clearTimelineDraft(apId);
   saveData('บันทึก Timeline แล้ว');
   logBackendActivity(editId ? 'UPDATE_LOG' : 'ADD_LOG', 'TimelineLog', ap.id, `${ap.title}: ${editId ? 'แก้ไข' : 'เพิ่ม'}บันทึกเดือน ${MONTHS_TH[month]} (${progress}%) — ${note}`);
   queueGSheetAPUpsert(ap, `${editId ? 'แก้ไข' : 'เพิ่ม'}บันทึก Timeline เดือน ${MONTHS_TH[month]} (${progress}%)`, true);
@@ -3847,10 +4023,12 @@ function submitAPMonthlyLog(e, apId) {
 }
 
 function editAPMonthlyLog(apId, logId) {
+  clearTimelineDraft(apId);
   apEditingLogId[apId] = logId;
   renderActionPlans();
 }
 function cancelEditAPMonthlyLog(apId) {
+  clearTimelineDraft(apId);
   apEditingLogId[apId] = null;
   renderActionPlans();
 }
@@ -3858,9 +4036,22 @@ function deleteAPMonthlyLog(apId, logId) {
   const ap = appData.actionPlans.find(a => a.id === apId);
   if (!ap) return;
   openConfirm('ลบบันทึกประจำเดือน?', 'ต้องการลบประวัตินี้ออกจาก Timeline ใช่หรือไม่', 'ลบบันทึก', () => {
+    const orderedBefore = getSortedLogsWithDelta(ap.monthlyLogs || []);
+    const wasLatest = orderedBefore.length > 0 && orderedBefore[orderedBefore.length - 1].id === logId;
     ap.monthlyLogs = (ap.monthlyLogs || []).filter(l => l.id !== logId);
-    if (apEditingLogId[apId] === logId) apEditingLogId[apId] = null;
-    syncActionPlanFromLogs(ap);
+    if (apEditingLogId[apId] === logId) {
+      apEditingLogId[apId] = null;
+      clearTimelineDraft(apId);
+    }
+    if (wasLatest) {
+      if (ap.monthlyLogs.length === 0) {
+        ap.status = 'Not Started';
+        ap.progress = 0;
+        ap.notes = '';
+      } else {
+        syncActionPlanFromLogs(ap);
+      }
+    }
     saveData('ลบบันทึก Timeline แล้ว');
     logBackendActivity('DELETE_LOG', 'TimelineLog', ap.id, `${ap.title}: ลบบันทึก Timeline (${logId})`);
     queueGSheetAPUpsert(ap, 'ลบบันทึกออกจาก Timeline รายเดือน', true);
@@ -3890,9 +4081,11 @@ function openActionPlanModal(id = null) {
   if (mSel && mSel.options.length === 0) {
     mSel.innerHTML = MONTHS_FULL_TH.map((m, i) => `<option value="${i}">${m} 2570</option>`).join('');
   }
+  const initMonth = planMonthOf();
+  if (mSel) mSel.value = String(initMonth);
   document.getElementById('ap-log-timeline').checked = false;
   document.getElementById('ap-log-month-wrap').classList.add('hidden');
-  document.getElementById('ap-log-date').value = new Date().toISOString().slice(0, 10);
+  document.getElementById('ap-log-date').value = new Date().getFullYear() === PLAN_YEAR ? getLocalDateISO() : defaultDateForMonth(initMonth);
 
   if (id) {
     const ap = appData.actionPlans.find(a => a.id === id);
@@ -3905,7 +4098,15 @@ function openActionPlanModal(id = null) {
     document.getElementById('ap-strategy').value = ap.strategy || 'S1';
     document.getElementById('ap-priority').value = ap.priority || 'High';
     document.getElementById('ap-owner').value = ap.owner || '';
-    document.getElementById('ap-quarter').value = ap.quarter || 'Q1-Q4';
+    const qSel = document.getElementById('ap-quarter');
+    const qVal = String(ap.quarter || 'Q1-Q4').replace(/[–—]/g, '-');
+    if (qSel && !Array.from(qSel.options).some(o => o.value === qVal)) {
+      const opt = document.createElement('option');
+      opt.value = qVal;
+      opt.textContent = qVal.replace('-', '–');
+      qSel.appendChild(opt);
+    }
+    if (qSel) qSel.value = qVal;
     document.getElementById('ap-status').value = ap.status || 'In Progress';
     document.getElementById('ap-progress').value = ap.progress ?? 0;
     document.getElementById('ap-progress-label').textContent = `${ap.progress ?? 0}%`;
@@ -3940,17 +4141,32 @@ function openActionPlanModal(id = null) {
 function saveActionPlanForm(e) {
   e.preventDefault();
   const id = document.getElementById('ap-id').value.trim();
+  const titleEl = document.getElementById('ap-title');
+  const apTitle = titleEl.value.trim();
+  if (!apTitle) {
+    showToast('กรุณากรอกชื่อโครงการ / Action Plan', 'warning');
+    titleEl.focus();
+    return;
+  }
   const notes = document.getElementById('ap-notes').value.trim();
-  // เสร็จสิ้น = 100% และ 100% = เสร็จสิ้น เหมือนการปรับในตาราง
-  let status = document.getElementById('ap-status').value;
-  let prog = Math.max(0, Math.min(100, Number(document.getElementById('ap-progress').value) || 0));
-  if (status === 'Completed') prog = 100;
-  else if (prog >= 100) status = 'Completed';
+  const wantsTimeline = Boolean(document.getElementById('ap-log-timeline')?.checked);
+  if (wantsTimeline && !notes) {
+    showToast('กรุณากรอกหมายเหตุเพื่อบันทึกลง Timeline รายเดือน', 'warning');
+    document.getElementById('ap-notes')?.focus();
+    return;
+  }
+  const synced = normalizeAPStatusProgress(
+    document.getElementById('ap-status').value,
+    document.getElementById('ap-progress').value,
+    'status'
+  );
+  const status = synced.status;
+  const prog = synced.progress;
 
   const obj = {
     dept: document.getElementById('ap-dept').value,
     strategy: document.getElementById('ap-strategy').value,
-    title: document.getElementById('ap-title').value.trim(),
+    title: apTitle,
     kr: document.getElementById('ap-kr').value.trim() || '-',
     owner: document.getElementById('ap-owner').value.trim(),
     quarter: document.getElementById('ap-quarter').value,
@@ -3978,7 +4194,8 @@ function saveActionPlanForm(e) {
     showToast('เพิ่ม Action Plan ใหม่เรียบร้อยแล้ว');
   }
 
-  if (target && document.getElementById('ap-log-timeline').checked && notes) {
+  let addedTimelineMonth = null;
+  if (target && wantsTimeline && notes) {
     const lm = Number(document.getElementById('ap-log-month').value) || 0;
     const ld = document.getElementById('ap-log-date').value || defaultDateForMonth(lm);
     if (!Array.isArray(target.monthlyLogs)) target.monthlyLogs = [];
@@ -3986,11 +4203,15 @@ function saveActionPlanForm(e) {
       id: `LOG-${Date.now()}`, month: lm, date: ld, status, progress: prog,
       author: userProfile.name, note: notes, createdAt: Date.now()
     });
+    addedTimelineMonth = lm;
   }
 
   saveData('บันทึก Action Plan แล้ว');
   if (target) {
     logBackendActivity(id ? 'UPDATE_AP' : 'ADD_AP', 'ActionPlan', target.id, `${id ? 'แก้ไข' : 'เพิ่ม'}แผนงาน: ${target.title} (${target.dept}, ${target.progress}%)`);
+    if (addedTimelineMonth !== null) {
+      logBackendActivity('ADD_LOG', 'TimelineLog', target.id, `${target.title}: เพิ่มบันทึกเดือน ${MONTHS_TH[addedTimelineMonth]} (${prog}%) — ${notes}`);
+    }
     queueGSheetAPUpsert(target, `${id ? 'แก้ไขแผนงาน' : 'เพิ่มแผนงานใหม่'} (${target.progress}%)`, true);
   }
   updateNavCounts();
@@ -4004,6 +4225,7 @@ function deleteActionPlan(id) {
   openConfirm('ลบ Action Plan?', `คุณต้องการลบโครงการ "${ap.title}" และ Timeline ทั้งหมดใช่หรือไม่`, 'ลบแผนงาน', () => {
     appData.actionPlans = appData.actionPlans.filter(a => a.id !== id);
     expandedAPIds.delete(id);
+    clearTimelineDraft(id);
     saveData('ลบ Action Plan แล้ว');
     logBackendActivity('DELETE_AP', 'ActionPlan', id, `ลบ Action Plan: ${ap.title} (${ap.dept})`);
     enqueueGSheetRequest('deleteAP', { apId: id, apTitle: ap.title, detail: `ลบ Action Plan แผนก ${ap.dept}` });
@@ -4143,24 +4365,24 @@ function exportAlignmentToXLSX() {
   const period = document.getElementById('dash-period-select')?.value || 'YTD';
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, makeSheet(buildAlignmentSheetAOA(period), [8, 8, 16, 30, 16, 44, 16, 16, 22, 11, 16, 10, 14, 12, 15, 50, 56, 48]), 'Hospital_Alignment_11');
-  XLSX.writeFile(wb, `MedSupport_Hospital_KPI_Alignment_2570_${new Date().toISOString().slice(0, 10)}.xlsx`);
+  XLSX.writeFile(wb, `MedSupport_Hospital_KPI_Alignment_2570_${getLocalDateISO()}.xlsx`);
   showToast('ส่งออกตาราง Hospital KPI Alignment 11 ด้าน (.xlsx) เรียบร้อย');
 }
 
 function exportKPIsToXLSX() {
   if (!ensureXLSX()) return;
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, makeSheet(buildKPISheetAOA(true), [12, 8, 18, 42, 14, 10, 12, 10, 10, 18, ...Array(12).fill(10), 12, 10, 13, 14]), 'KPI_2570');
-  XLSX.writeFile(wb, `MedSupport_KPI_2570_${new Date().toISOString().slice(0, 10)}.xlsx`);
+  XLSX.utils.book_append_sheet(wb, makeSheet(buildKPISheetAOA(true), [12, 8, 18, 42, 14, 10, 12, 10, 10, 18, ...Array(12).fill(10), 12, 10, 13, 14, 18]), 'KPI_2570');
+  XLSX.writeFile(wb, `MedSupport_KPI_2570_${getLocalDateISO()}.xlsx`);
   showToast('ส่งออกตาราง KPI (.xlsx) เรียบร้อยแล้ว');
 }
 
 function exportActionPlansToXLSX() {
   if (!ensureXLSX()) return;
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, makeSheet(buildAPSheetAOA(true), [11, 8, 8, 38, 36, 22, 11, 11, 14, 14, 10, 10, 42]), 'ActionPlan_2570');
+  XLSX.utils.book_append_sheet(wb, makeSheet(buildAPSheetAOA(true), [11, 8, 8, 38, 36, 22, 11, 11, 14, 14, 10, 10, 42, 22, 20]), 'ActionPlan_2570');
   XLSX.utils.book_append_sheet(wb, makeSheet(buildTimelineSheetAOA(), [16, 11, 8, 34, 8, 12, 13, 13, 22, 48]), 'Timeline_Logs');
-  XLSX.writeFile(wb, `MedSupport_ActionPlan_2570_${new Date().toISOString().slice(0, 10)}.xlsx`);
+  XLSX.writeFile(wb, `MedSupport_ActionPlan_2570_${getLocalDateISO()}.xlsx`);
   showToast('ส่งออก Action Plan & Timeline (.xlsx) เรียบร้อยแล้ว');
 }
 
@@ -4177,34 +4399,34 @@ function exportFullWorkbookXLSX() {
     ['5. Activity_Log', `ประวัติการแก้ไขในเบราว์เซอร์นี้ (ล่าสุดไม่เกิน ${ACTIVITY_LOG_MAX} รายการ)`],
     ['6. รหัสแผนก', 'DIV, PHA, LAB, XRY, PHT, NUT']
   ];
-  XLSX.utils.book_append_sheet(wb, makeSheet(buildKPISheetAOA(true), [12, 8, 18, 42, 14, 10, 12, 10, 10, 18, ...Array(12).fill(10), 12, 10, 13, 14]), 'KPI_2570');
-  XLSX.utils.book_append_sheet(wb, makeSheet(buildAPSheetAOA(true), [11, 8, 8, 38, 36, 22, 11, 11, 14, 14, 10, 10, 42]), 'ActionPlan_2570');
+  XLSX.utils.book_append_sheet(wb, makeSheet(buildKPISheetAOA(true), [12, 8, 18, 42, 14, 10, 12, 10, 10, 18, ...Array(12).fill(10), 12, 10, 13, 14, 18]), 'KPI_2570');
+  XLSX.utils.book_append_sheet(wb, makeSheet(buildAPSheetAOA(true), [11, 8, 8, 38, 36, 22, 11, 11, 14, 14, 10, 10, 42, 22, 20]), 'ActionPlan_2570');
   XLSX.utils.book_append_sheet(wb, makeSheet(buildTimelineSheetAOA(), [16, 11, 8, 34, 8, 12, 13, 13, 22, 48]), 'Timeline_Logs');
   XLSX.utils.book_append_sheet(wb, makeSheet(buildAlignmentSheetAOA(period), [8, 8, 16, 30, 16, 44, 16, 16, 22, 11, 16, 10, 14, 12, 15, 50, 56, 48]), 'Hospital_Alignment_11');
   const logs = getActivityLogs().map(l => [new Date(l.at).toLocaleString('th-TH'), l.author, l.action, l.entityType, l.entityId, l.detail]);
   XLSX.utils.book_append_sheet(wb, makeSheet([['วันเวลา', 'ผู้บันทึก', 'การดำเนินการ', 'หมวดข้อมูล', 'รหัส/รายการ', 'รายละเอียด'], ...logs], [22, 24, 20, 14, 18, 70]), 'Activity_Log');
   XLSX.utils.book_append_sheet(wb, makeSheet(guide, [24, 90]), 'คำแนะนำ');
-  XLSX.writeFile(wb, `MedSupport_2027_FullData_${new Date().toISOString().slice(0, 10)}.xlsx`);
+  XLSX.writeFile(wb, `MedSupport_2027_FullData_${getLocalDateISO()}.xlsx`);
   showToast('ส่งออกสมุดงาน Excel ครบ 6 ชีตเรียบร้อยแล้ว');
 }
 
 function exportKPIsToCSV() {
   const aoa = buildKPISheetAOA(true);
-  const csv = '\uFEFF' + aoa.map(row => row.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+  const csv = '\uFEFF' + aoa.map(row => row.map(formatCsvCell).join(',')).join('\r\n');
   downloadBlob(csv, 'MedSupport_KPI_2570.csv', 'text/csv;charset=utf-8;');
   showToast('ส่งออกตาราง KPI เป็น CSV เรียบร้อย');
 }
 
 function exportActionPlansToCSV() {
   const aoa = buildAPSheetAOA(true);
-  const csv = '\uFEFF' + aoa.map(row => row.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+  const csv = '\uFEFF' + aoa.map(row => row.map(formatCsvCell).join(',')).join('\r\n');
   downloadBlob(csv, 'MedSupport_ActionPlan_2570.csv', 'text/csv;charset=utf-8;');
   showToast('ส่งออก Action Plan เป็น CSV เรียบร้อย');
 }
 
 function exportAllJSON() {
   const payload = JSON.stringify({ exportedAt: new Date().toISOString(), ...appData }, null, 2);
-  downloadBlob(payload, `MedSupport_Backup_2027_${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+  downloadBlob(payload, `MedSupport_Backup_2027_${getLocalDateISO()}.json`, 'application/json');
   showToast('สำรองข้อมูลทั้งหมดเป็นไฟล์ JSON เรียบร้อย');
 }
 
@@ -4334,8 +4556,8 @@ function applyGSheetData(res) {
   };
   const oldKPIs = new Map(appData.kpis.map(k => [k.id, k]));
   const oldAPs = new Map(appData.actionPlans.map(a => [a.id, a]));
-  if (src.actionPlans.length) appData.actionPlans = src.actionPlans.map(a => keep(a, oldAPs.get(a.id), ['kpiIds', 'alignCodes', 'progressByMonth']));
-  if (src.kpis.length) {
+  if (Array.isArray(res.actionPlans)) appData.actionPlans = src.actionPlans.map(a => keep(a, oldAPs.get(a.id), ['kpiIds', 'alignCodes', 'progressByMonth']));
+  if (Array.isArray(res.kpis)) {
     appData.kpis = src.kpis.map(k => keep(k, oldKPIs.get(k.id), ['alignCodes', 'confirmedMonths']));
     // ช่องที่คำนวณอัตโนมัติใน Sheet เป็นผลคำนวณ ไม่ใช่ค่าที่กรอกเอง จึงไม่นำมาทับค่าที่กรอกไว้
     appData.kpis.filter(getDerivedInfo).forEach(k => {
@@ -4442,8 +4664,8 @@ function switchGSheetTab(tab) {
     if (p) p.classList.toggle('hidden', t !== tab);
     if (b) {
       b.className = t === tab
-        ? 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition'
-        : 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 transition';
+        ? 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#003463] text-white shadow-sm transition'
+        : 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-[#fff5ee] hover:text-[#003463] transition';
     }
   });
 }
@@ -4576,7 +4798,7 @@ function disconnectGSheet() {
 
 function buildKPIPayload(kpi) {
   const ev = evaluateKPI(kpi, 'YTD');
-  const statusText = ev.status === 'green' ? 'บรรลุเป้า' : ev.status === 'yellow' ? 'เฝ้าระวัง' : ev.status === 'red' ? 'ต่ำกว่าเป้า' : 'รอข้อมูล';
+  const statusText = STATUS_LABELS[ev.status] || STATUS_LABELS.none;
   return {
     ...kpi,
     monthly: getEffectiveMonthly(kpi).map(v => isFilled(v) ? Number(v) : ''),
@@ -4743,7 +4965,7 @@ async function pullFromGSheet(silent = false) {
     gsheetState.lastSyncAt = Date.now();
     gsheetState.status = 'connected';
     gsheetState.lastError = '';
-    saveData('ดึงจาก Google Sheet แล้ว');
+    saveData('ดึงจาก Google Sheet แล้ว', { skipAPSnapshot: true, markDirty: false });
     markGSheetInSync();
     updateNavCounts();
     renderCurrentTab();
@@ -4796,7 +5018,7 @@ function getAppsScriptCode(sheetName) {
     '',
     "var KPI_HEADERS = ['รหัส KPI','แผนก','มุมมอง BSC','ชื่อตัวชี้วัด (KPI)','เป้าหมาย 2570','หน่วยวัด','ทิศทางเป้าหมาย','วิธีคำนวณ','น้ำหนักคะแนน','ปีฐาน 2569','ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.','ผล YTD','สถานะ','รายได้โครงการ','ผลประหยัดต้นทุน','ด้าน Alignment','ค่าที่ยืนยันแล้ว'];",
     "var AP_HEADERS = ['รหัสแผนงาน','แผนก','กลยุทธ์','ชื่อโครงการ / Action Plan','ผลลัพธ์ (Key Result)','ผู้รับผิดชอบ','ช่วงเวลา','ความสำคัญ','สถานะ','ความคืบหน้า (%)','Flagship','IT/Digital','หมายเหตุ / ความคืบหน้าล่าสุด','KPI ที่เกี่ยวข้อง','ด้าน Alignment','ความคืบหน้ารายเดือน'];",
-    "var TL_HEADERS = ['รหัสบันทึก','รหัสแผนงาน','แผนก','ชื่อโครงการ / Action Plan','เดือน','วันที่บันทึก','สถานะ','ความคืบหน้า (%)','ผู้บันทึก','รายละเอียดความคืบหน้า'];",
+    "var TL_HEADERS = ['รหัสบันทึก','รหัสแผนงาน','แผนก','ชื่อโครงการ / Action Plan','เดือน','วันที่บันทึก','สถานะ','ความคืบหน้า (%)','ผู้บันทึก','รายละเอียดความคืบหน้า','เวลาสร้าง'];",
     "var ALIGN_HEADERS = ['ลำดับ','รหัส','มุมมอง BSC','Hospital KPI 2027','เป้าหมาย รพ.','บทบาทและเป้าหมายฝ่ายสนับสนุนฯ','น้ำหนัก BSC','ประเภทพิเศษ','แผนกหลัก','KPI อ้างอิง','ผลจริงล่าสุด','สถานะหลัก','จำนวน KPI เชื่อมโยง','ผ่านเป้า (ตัว)','ยังไม่ผ่านเป้า (ตัว)','รายชื่อ KPI ที่ยังไม่ผ่านเป้า','กลไกการผลักดัน','ข้อสังเกตเชิงบริหาร'];",
     "var LOG_HEADERS = ['วันเวลา (ไทย)','ผู้บันทึก','การดำเนินการ','หมวดข้อมูล','รหัส/รายการ','รายละเอียด'];",
     '',
@@ -4985,7 +5207,8 @@ function getAppsScriptCode(sheetName) {
     '      logsByAp[apId].push({',
     "        id: String(tr[0] || ('LOG-' + t)), month: monthToIdx_(tr[4]), date: formatDateCell_(tr[5]),",
     "        status: String(tr[6] || 'In Progress'), progress: Number(tr[7]) || 0,",
-    "        author: String(tr[8] || ''), note: String(tr[9] || '')",
+    "        author: String(tr[8] || ''), note: String(tr[9] || ''),",
+    '        createdAt: Number(tr[10]) || undefined',
     '      });',
     '      totalLogs++;',
     '    }',
@@ -5057,7 +5280,7 @@ function getAppsScriptCode(sheetName) {
     '      (body.actionPlans || []).forEach(function(a) {',
     '        (a.monthlyLogs || []).forEach(function(l) {',
     '          var mName = MONTHS_TH[Number(l.month) || 0] || "ม.ค.";',
-    "          tRows.push([safeCell_(l.id), safeCell_(a.id), safeCell_(a.dept), safeCell_(a.title), mName, safeCell_(l.date || ''), safeCell_(l.status || 'In Progress'), Number(l.progress) || 0, safeCell_(l.author || ''), safeCell_(l.note || '')]);",
+    "          tRows.push([safeCell_(l.id), safeCell_(a.id), safeCell_(a.dept), safeCell_(a.title), mName, safeCell_(l.date || ''), safeCell_(l.status || 'In Progress'), Number(l.progress) || 0, safeCell_(l.author || ''), safeCell_(l.note || ''), Number(l.createdAt) || '']);",
     '        });',
     '      });',
     "      replaceTabRows_(ss, 'KPI_2570', KPI_HEADERS, '#0f766e', kRows);",
@@ -5097,7 +5320,7 @@ function getAppsScriptCode(sheetName) {
     '        for (var c = 0; c < rows.length; c++) {',
     '          if (scope === "ALL" || String(rows[c][1]) === String(scope)) {',
     '            for (var cm = 10; cm < 22; cm++) rows[c][cm] = "";',
-    '            rows[c][22] = ""; rows[c][23] = "รอข้อมูล";',
+    '            rows[c][22] = ""; rows[c][23] = "รอข้อมูล"; rows[c][27] = "";',
     '          }',
     '        }',
     '        ckSh.getRange(2, 1, rows.length, KPI_HEADERS.length).setValues(rows);',
@@ -5122,7 +5345,7 @@ function getAppsScriptCode(sheetName) {
     '      }',
     '      (body.ap.monthlyLogs || []).forEach(function(l) {',
     '        var mName = MONTHS_TH[Number(l.month) || 0] || "ม.ค.";',
-    "        kept.push([safeCell_(l.id), safeCell_(body.ap.id), safeCell_(body.ap.dept), safeCell_(body.ap.title), mName, safeCell_(l.date || ''), safeCell_(l.status || 'In Progress'), Number(l.progress) || 0, safeCell_(l.author || ''), safeCell_(l.note || '')]);",
+    "        kept.push([safeCell_(l.id), safeCell_(body.ap.id), safeCell_(body.ap.dept), safeCell_(body.ap.title), mName, safeCell_(l.date || ''), safeCell_(l.status || 'In Progress'), Number(l.progress) || 0, safeCell_(l.author || ''), safeCell_(l.note || ''), Number(l.createdAt) || '']);",
     '      });',
     "      replaceTabRows_(ss, 'Timeline_Logs', TL_HEADERS, '#7c3aed', kept);",
     "      appendActivity_(ss, author, af > 0 ? 'UPDATE_AP' : 'ADD_AP', 'ActionPlan', body.ap.id + ' ' + body.ap.title, body.detail || '');",
@@ -5186,12 +5409,12 @@ async function initGSheetIntegration() {
         const full = hasGSheetUnsynced() ? null : await gsheetFetchGET('getAll');
         if (full && !hasGSheetUnsynced()) {
           applyGSheetData(full);
-          saveData('ดึงจาก Google Sheet แล้ว');
+          saveData('ดึงจาก Google Sheet แล้ว', { skipAPSnapshot: true, markDirty: false });
           markGSheetInSync();
           addGSheetLog('เชื่อมต่ออัตโนมัติ', `โหลดข้อมูลจาก "${gsheetState.sheetName}" เรียบร้อย`, true);
         } else {
           addGSheetLog('เชื่อมต่ออัตโนมัติ', 'ไม่ได้ดึงข้อมูล เพราะในเครื่องนี้มีการแก้ไขที่ยังไม่ขึ้น Sheet', true);
-          showToast('มีการแก้ไขในเครื่องที่ยังไม่ขึ้น Google Sheet เปิดปุ่ม Google Sheet เพื่อเลือกส่งขึ้นหรือดึงลง', 'warning');
+          showToast('มีการแก้ไขในเครื่องที่ยังไม่ขึ้น Google Sheet เปิดเมนูเครื่องมือ (⚙) → เชื่อมต่อ Google Sheet เพื่อเลือกส่งขึ้นหรือดึงลง', 'warning');
         }
       }
       updateNavCounts();
